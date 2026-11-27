@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { X } from "lucide-react"
+import { Loader2, X } from "lucide-react"
 
 // Shared between iplweb websites (web-page-bpp, web-page-iplweb, web-page-dspace,
 // web-page-ai) — keep the copies identical.
@@ -22,6 +22,7 @@ type BookingLabels = { title?: string; close?: string }
 export function useBookingDialog({ title = "Umów spotkanie", close = "Zamknij" }: BookingLabels = {}) {
   const dialogRef = React.useRef<HTMLDialogElement>(null)
   const [loaded, setLoaded] = React.useState(false)
+  const [ready, setReady] = React.useState(false)
   const [mounted, setMounted] = React.useState(false)
   React.useEffect(() => setMounted(true), [])
 
@@ -55,7 +56,31 @@ export function useBookingDialog({ title = "Umów spotkanie", close = "Zamknij" 
         >
           <X className="h-5 w-5" />
         </button>
-        {loaded && <iframe src={BOOKING_EMBED_URL} title={title} className="h-full w-full border-0 bg-white" />}
+        {!ready && (
+          <div className="absolute inset-0 flex items-center justify-center text-neutral-400">
+            <Loader2 className="h-8 w-8 animate-spin" />
+          </div>
+        )}
+        {loaded && (
+          <iframe
+            src={BOOKING_EMBED_URL}
+            title={title}
+            onLoad={(event) => {
+              // Firefox: Google's page lays out wrongly on its first load (a stray
+              // "Umów spotkanie" button stays visible) until the iframe is laid out
+              // again — which closing and reopening the dialog did by hand. Force
+              // that re-layout once, while the iframe is still hidden.
+              const frame = event.currentTarget
+              window.setTimeout(() => {
+                frame.style.display = "none"
+                void frame.offsetHeight
+                frame.style.display = ""
+                setReady(true)
+              }, 300)
+            }}
+            className={`h-full w-full border-0 bg-white ${ready ? "visible" : "invisible"}`}
+          />
+        )}
       </div>
     </dialog>,
     document.body,
