@@ -45,7 +45,7 @@ export function useBookingDialog({ title = "Umów spotkanie", close = "Zamknij" 
         // Click on the backdrop (the dialog element itself) closes it.
         if (event.target === event.currentTarget) event.currentTarget.close()
       }}
-      className="m-auto h-[90vh] w-[min(960px,95vw)] max-h-none max-w-none overflow-hidden rounded-lg bg-white p-0 text-black shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+      className="m-auto h-[90vh] w-[min(1140px,96vw)] max-h-none max-w-none overflow-hidden rounded-lg bg-white p-0 text-black shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-sm"
     >
       <div className="relative h-full w-full">
         <button
