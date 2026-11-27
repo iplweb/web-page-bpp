@@ -59,7 +59,7 @@ export default function ContactPage() {
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6 animate-stagger">
                   <Link
-                    href="https://calendly.com/mpasternak/bpp-ewaluacja"
+                    href="https://spotkanie.iplweb.pl"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex flex-col items-center text-center p-4 rounded-lg bg-muted/30 card-hover hover:bg-muted/50 transition-colors"
@@ -200,7 +200,7 @@ export default function ContactPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
-                <Link href="https://calendly.com/mpasternak/bpp-ewaluacja" target="_blank" rel="noopener noreferrer">
+                <Link href="https://spotkanie.iplweb.pl" target="_blank" rel="noopener noreferrer">
                   <Calendar className="mr-2 h-5 w-5" />
                   Umów spotkanie
                 </Link>

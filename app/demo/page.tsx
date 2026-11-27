@@ -367,7 +367,7 @@ export default function DemoPage() {
                 <Link href="/kontakt">Skontaktuj się z nami</Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link href="https://calendly.com/mpasternak/bpp-ewaluacja" target="_blank" rel="noopener noreferrer">
+                <Link href="https://spotkanie.iplweb.pl" target="_blank" rel="noopener noreferrer">
                   <Calendar className="mr-2 h-4 w-4" />
                   Umów spotkanie
                 </Link>
