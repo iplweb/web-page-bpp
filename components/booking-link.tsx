@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import { X } from "lucide-react"
 
 // Shared between iplweb websites (web-page-bpp, web-page-iplweb, web-page-dspace,
@@ -21,13 +22,20 @@ type BookingLabels = { title?: string; close?: string }
 export function useBookingDialog({ title = "Umów spotkanie", close = "Zamknij" }: BookingLabels = {}) {
   const dialogRef = React.useRef<HTMLDialogElement>(null)
   const [loaded, setLoaded] = React.useState(false)
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
 
   const open = React.useCallback(() => {
+    // Drop focus/hover styling from the clicked trigger so it can't show through.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
     setLoaded(true)
     dialogRef.current?.showModal()
   }, [])
 
-  const dialog = (
+  // Rendered into <body> via a portal: the trigger often sits inside animated
+  // containers (e.g. `.animate-stagger > *`), whose styles would otherwise apply
+  // to the dialog itself and replay on every open.
+  const dialog = mounted && createPortal(
     <dialog
       ref={dialogRef}
       aria-label={title}
@@ -49,7 +57,8 @@ export function useBookingDialog({ title = "Umów spotkanie", close = "Zamknij" 
         </button>
         {loaded && <iframe src={BOOKING_EMBED_URL} title={title} className="h-full w-full border-0 bg-white" />}
       </div>
-    </dialog>
+    </dialog>,
+    document.body,
   )
 
   return [open, dialog] as const
