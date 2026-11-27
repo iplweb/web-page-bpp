@@ -1,3 +1,4 @@
+import { BookingLink } from "@/components/booking-link"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { AnnouncementBanner } from "@/components/announcement-banner"
@@ -295,10 +296,10 @@ export default function HomePage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
-                <a href="https://spotkanie.iplweb.pl" target="_blank" rel="noopener noreferrer">
+                <BookingLink>
                   <Calendar className="mr-2 h-5 w-5" />
                   Umów spotkanie
-                </a>
+                </BookingLink>
               </Button>
               <Button size="lg" variant="outline" asChild>
                 <Link href="/demo">Wypróbuj demo</Link>

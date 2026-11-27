@@ -1,3 +1,4 @@
+import { BookingLink } from "@/components/booking-link"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { Navigation } from "@/components/navigation"
@@ -623,10 +624,10 @@ export default function BppAiPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
-                <Link href="https://spotkanie.iplweb.pl" target="_blank" rel="noopener noreferrer">
+                <BookingLink>
                   <Calendar className="mr-2 h-5 w-5" />
                   Umów spotkanie
-                </Link>
+                </BookingLink>
               </Button>
               <Button size="lg" variant="outline" asChild>
                 <Link href="/kontakt">Napisz do nas</Link>

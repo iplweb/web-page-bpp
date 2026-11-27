@@ -1,3 +1,4 @@
+import { BookingLink } from "@/components/booking-link"
 import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -58,10 +59,7 @@ export default function ContactPage() {
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-6 animate-stagger">
-                  <Link
-                    href="https://spotkanie.iplweb.pl"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <BookingLink
                     className="flex flex-col items-center text-center p-4 rounded-lg bg-muted/30 card-hover hover:bg-muted/50 transition-colors"
                   >
                     <Calendar className="h-8 w-8 text-primary mb-3" />
@@ -69,7 +67,7 @@ export default function ContactPage() {
                     <div className="text-sm text-primary hover:underline">
                       Umów spotkanie
                     </div>
-                  </Link>
+                  </BookingLink>
 
                   <Link
                     href="tel:+48793668733"
@@ -200,10 +198,10 @@ export default function ContactPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
-                <Link href="https://spotkanie.iplweb.pl" target="_blank" rel="noopener noreferrer">
+                <BookingLink>
                   <Calendar className="mr-2 h-5 w-5" />
                   Umów spotkanie
-                </Link>
+                </BookingLink>
               </Button>
               <Button size="lg" variant="outline" asChild>
                 <Link href="mailto:bpp@iplweb.pl">Napisz e-mail</Link>

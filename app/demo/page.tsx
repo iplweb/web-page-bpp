@@ -1,5 +1,6 @@
 "use client"
 
+import { BookingLink } from "@/components/booking-link"
 import type React from "react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -367,10 +368,10 @@ export default function DemoPage() {
                 <Link href="/kontakt">Skontaktuj się z nami</Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link href="https://spotkanie.iplweb.pl" target="_blank" rel="noopener noreferrer">
+                <BookingLink>
                   <Calendar className="mr-2 h-4 w-4" />
                   Umów spotkanie
-                </Link>
+                </BookingLink>
               </Button>
             </div>
           </div>
