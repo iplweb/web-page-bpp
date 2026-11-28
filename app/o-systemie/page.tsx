@@ -386,7 +386,7 @@ export default function AboutPage() {
                 <Link href="/demo">Wypróbuj demo</Link>
               </Button>
               <Button variant="outline" asChild>
-                <Link href="/zrodla">Zobacz kod źródłowy</Link>
+                <Link href="/deweloperzy">Zobacz kod źródłowy</Link>
               </Button>
             </div>
           </div>

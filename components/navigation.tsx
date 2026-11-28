@@ -51,11 +51,19 @@ const navigation: NavEntry[] = [
       { name: "Wsparcie techniczne", href: "/wsparcie", description: "Pomoc, utrzymanie i rozwój instalacji" },
     ],
   },
-  { name: "Pobierz", href: "/zrodla" },
+  {
+    name: "Pobierz",
+    items: [
+      { name: "Pobierz BPP", href: "/zrodla", description: "Instalacja: Windows, Linux, macOS, VirtualBox" },
+      { name: "Pobierz dane z PBN", href: "/dane-z-pbn", description: "Publikacje, autorzy i źródła z PBN w Twoim BPP" },
+      { name: "Zasoby dla deweloperów", href: "/deweloperzy", description: "Kod źródłowy, biblioteki i dokumentacja" },
+    ],
+  },
   { name: "Demo", href: "/demo" },
 ]
 
 const isGroup = (entry: NavEntry): entry is { name: string; items: NavItem[] } => "items" in entry
+const lastGroup = navigation.filter(isGroup).at(-1)
 
 export function Navigation() {
   const pathname = usePathname()
@@ -106,7 +114,10 @@ export function Navigation() {
                       >
                         {entry.name}
                       </NavigationMenuTrigger>
-                      <NavigationMenuContent>
+                      {/* the last group sits near the right edge: a centred panel would leave the screen */}
+                      <NavigationMenuContent
+                        className={cn(entry === lastGroup && "left-auto right-0 translate-x-0")}
+                      >
                         <ul className="w-[320px] p-2">
                           {entry.items.map((item) => (
                             <li key={item.href}>

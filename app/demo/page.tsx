@@ -149,8 +149,8 @@ export default function DemoPage() {
                     <p className="text-sm text-amber-800">
                       Szczegółowe informacje o konfiguracji integracji z Polską Bibliografią Naukową znajdziesz na
                       stronie{" "}
-                      <Link href="/zrodla" className="text-amber-600 hover:text-amber-700 underline">
-                        "Pobierz"
+                      <Link href="/dane-z-pbn" className="text-amber-600 hover:text-amber-700 underline">
+                        &bdquo;Pobierz dane z PBN&rdquo;
                       </Link>
                     </p>
                   </div>

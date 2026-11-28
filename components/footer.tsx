@@ -52,6 +52,16 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/zrodla" className="text-muted-foreground hover:text-foreground">
+                  Pobierz BPP
+                </Link>
+              </li>
+              <li>
+                <Link href="/dane-z-pbn" className="text-muted-foreground hover:text-foreground">
+                  Dane z PBN
+                </Link>
+              </li>
+              <li>
+                <Link href="/deweloperzy" className="text-muted-foreground hover:text-foreground">
                   Kod źródłowy
                 </Link>
               </li>
