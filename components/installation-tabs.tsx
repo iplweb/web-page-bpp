@@ -713,107 +713,103 @@ export function InstallationTabs() {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
-            <div className="min-w-0 rounded-lg border border-border bg-card p-4 text-sm">
-              <p className="font-semibold text-foreground">Skąd wziąć VirtualBox</p>
-              <p className="mt-2 text-muted-foreground">
-                VirtualBox jest darmowy, działa na Windows, Linuksie i macOS z procesorem Intel.
-                Pobierzesz go ze strony{" "}
-                <Link
-                  href="https://www.virtualbox.org/wiki/Downloads"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary underline underline-offset-4 hover:text-primary/80 font-medium"
-                >
-                  virtualbox.org
-                </Link>
-                .
-              </p>
-              <p className="mt-3 text-muted-foreground">Potrzebujesz:</p>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-muted-foreground">
-                <li>komputera x86-64 z włączoną wirtualizacją sprzętową (VT-x / AMD-V),</li>
-                <li>dla maszyny: 4 GB RAM i 2 rdzeni procesora,</li>
-                <li>
-                  na start ok. 15 GB miejsca na dysku — dysk maszyny rośnie w miarę zapisu,
-                  najwyżej do 40 GB.
-                </li>
-              </ul>
-              <div className="mt-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg p-3">
-                <p className="text-amber-800 dark:text-amber-200 font-medium text-xs">
-                  Nie dla Maców z procesorem Apple M (M1, M2, …) — obraz maszyny jest
-                  dla procesorów x86-64.
-                </p>
-              </div>
-              <p className="mt-3 text-muted-foreground">
-                Masz Windows 10 lub 11? Wygodniej będzie z gotowym{" "}
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("windows")}
-                  className="text-primary underline underline-offset-4 hover:text-primary/80 font-medium"
-                >
-                  instalatorem BPP dla Windows
-                </button>{" "}
-                (bpp-wsl) — bez VirtualBoxa.
+          <Step number={1} title="Skąd wziąć VirtualBox">
+            <p>
+              VirtualBox jest darmowy, działa na Windows, Linuksie i macOS z procesorem Intel.
+              Pobierzesz go ze strony{" "}
+              <Link
+                href="https://www.virtualbox.org/wiki/Downloads"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline underline-offset-4 hover:text-primary/80 font-medium"
+              >
+                virtualbox.org
+              </Link>
+              .
+            </p>
+            <p className="mt-3">Potrzebujesz:</p>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              <li>komputera x86-64 z włączoną wirtualizacją sprzętową (VT-x / AMD-V),</li>
+              <li>dla maszyny: 4 GB RAM i 2 rdzeni procesora,</li>
+              <li>
+                na start ok. 15 GB miejsca na dysku — dysk maszyny rośnie w miarę zapisu,
+                najwyżej do 40 GB.
+              </li>
+            </ul>
+            <div className="mt-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg p-3">
+              <p className="text-amber-800 dark:text-amber-200 font-medium text-xs">
+                Nie dla Maców z procesorem Apple M (M1, M2, …) — obraz maszyny jest
+                dla procesorów x86-64.
               </p>
             </div>
+            <p className="mt-3">
+              Masz Windows 10 lub 11? Wygodniej będzie z gotowym{" "}
+              <button
+                type="button"
+                onClick={() => setActiveTab("windows")}
+                className="text-primary underline underline-offset-4 hover:text-primary/80 font-medium"
+              >
+                instalatorem BPP dla Windows
+              </button>{" "}
+              (bpp-wsl) — bez VirtualBoxa.
+            </p>
+          </Step>
 
-            <div className="min-w-0 rounded-lg border border-border bg-card p-4">
-              <Step number={1} title="Zaimportuj maszynę">
-                <p>
-                  W VirtualBoxie: <strong>Plik → Importuj urządzenie wirtualne…</strong>,
-                  wskaż pobrany plik <code className="bg-muted px-1.5 py-0.5 rounded text-xs">.ova</code>,
-                  potem <strong>Dalej → Zakończ</strong>.
-                </p>
-              </Step>
+          <Step number={2} title="Zaimportuj maszynę">
+            <p>
+              W VirtualBoxie: <strong>Plik → Importuj urządzenie wirtualne…</strong>,
+              wskaż pobrany plik <code className="bg-muted px-1.5 py-0.5 rounded text-xs">.ova</code>,
+              potem <strong>Dalej → Zakończ</strong>.
+            </p>
+          </Step>
 
-              <Step number={2} title="Uruchom maszynę BPP">
-                <p>
-                  Pierwszy start trwa kilka minut: maszyna tworzy własne hasła, certyfikat
-                  i bazę danych. BPP jest już w obrazie, więc nic nie pobiera z internetu.
-                </p>
-              </Step>
+          <Step number={3} title="Uruchom maszynę BPP">
+            <p>
+              Pierwszy start trwa kilka minut: maszyna tworzy własne hasła, certyfikat
+              i bazę danych. BPP jest już w obrazie, więc nic nie pobiera z internetu.
+            </p>
+          </Step>
 
-              <Step number={3} title="Odczytaj adres">
-                <p>
-                  Ekran konsoli maszyny pokazuje stan i adres BPP. W sieci lokalnej maszyna
-                  jest widoczna też jako{" "}
-                  <code className="bg-muted px-1.5 py-0.5 rounded text-xs">https://bpp.local/</code>{" "}
-                  oraz w <strong>Eksploratorze Windows → Sieć</strong>.
-                </p>
-              </Step>
+          <Step number={4} title="Odczytaj adres">
+            <p>
+              Ekran konsoli maszyny pokazuje stan i adres BPP. W sieci lokalnej maszyna
+              jest widoczna też jako{" "}
+              <code className="bg-muted px-1.5 py-0.5 rounded text-xs">https://bpp.local/</code>{" "}
+              oraz w <strong>Eksploratorze Windows → Sieć</strong>.
+            </p>
+          </Step>
 
-              <Step number={4} title="Otwórz BPP w przeglądarce">
-                <p>
-                  Kreator konfiguracji poprowadzi Cię dalej — załóż w nim od razu konto
-                  administratora. Zaraz potem kreator zaproponuje dane demo (fikcyjną
-                  uczelnię w wybranym motywie) — albo wpiszesz dane swojej uczelni.
-                </p>
-              </Step>
-            </div>
-          </div>
+          <Step number={5} title="Otwórz BPP w przeglądarce">
+            <p>
+              Kreator konfiguracji poprowadzi Cię dalej — załóż w nim od razu konto
+              administratora. Zaraz potem kreator zaproponuje dane demo (fikcyjną
+              uczelnię w wybranym motywie) — albo wpiszesz dane swojej uczelni.
+            </p>
+          </Step>
 
-          <div className="mt-6">
-            <Step number={5} title="Sieć">
-              <p>
-                Maszyna ma domyślnie mostkową kartę sieciową i dostaje własny adres w sieci
-                lokalnej, więc BPP otworzysz z każdego komputera w tej sieci. Jeśli sieć
-                nie przydziela adresu (sieć firmowa, Wi-Fi z ograniczeniami), przełącz kartę
-                na NAT z przekierowaniem portu (przy wyłączonej maszynie):
-              </p>
-              <CodeBlock>{"VBoxManage modifyvm BPP --nic1 nat --natpf1 \"bpp,tcp,127.0.0.1,8443,,8443\""}</CodeBlock>
-              <p>
-                BPP będzie wtedy pod{" "}
-                <code className="bg-muted px-1.5 py-0.5 rounded text-xs">https://localhost:8443/</code>,
-                tylko na tym komputerze.
-              </p>
-            </Step>
-            <p className="text-xs text-muted-foreground">
+          <Step number={6} title="Sieć">
+            <p>
+              Maszyna ma domyślnie mostkową kartę sieciową i dostaje własny adres w sieci
+              lokalnej, więc BPP otworzysz z każdego komputera w tej sieci. Jeśli sieć
+              nie przydziela adresu (sieć firmowa, Wi-Fi z ograniczeniami), przełącz kartę
+              na NAT z przekierowaniem portu (przy wyłączonej maszynie):
+            </p>
+            <CodeBlock>{"VBoxManage modifyvm BPP --nic1 nat --natpf1 \"bpp,tcp,127.0.0.1,8443,,8443\""}</CodeBlock>
+            <p>
+              BPP będzie wtedy pod{" "}
+              <code className="bg-muted px-1.5 py-0.5 rounded text-xs">https://localhost:8443/</code>,
+              tylko na tym komputerze.
+            </p>
+          </Step>
+
+          <Step number={7} title="Ostrzeżenie o certyfikacie">
+            <p>
               Przeglądarka na początku ostrzeże o certyfikacie — wystawia go sama maszyna.
               Kliknij <strong>Zaawansowane → Przejdź do…</strong> albo zainstaluj certyfikat CA
-              z <code className="bg-muted px-1 rounded">{"http://<adres>/bpp-ca.crt"}</code>{" "}
+              z <code className="bg-muted px-1.5 py-0.5 rounded text-xs">{"http://<adres>/bpp-ca.crt"}</code>{" "}
               jako zaufany urząd.
             </p>
-          </div>
+          </Step>
         </TabsContent>
       </Tabs>
     </div>
