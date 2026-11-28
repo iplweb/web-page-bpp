@@ -5,6 +5,7 @@ import { Footer } from "@/components/footer"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { ROK_STARTU, latRozwojuBpp, odmienLata } from "@/lib/staz"
 import Link from "next/link"
 import { Server, Monitor, HardDrive, Cpu, Calendar, ChevronDown } from "lucide-react"
 
@@ -91,9 +92,7 @@ const faqs = [
 ]
 
 export default function AboutPage() {
-  // Staż systemu liczony od 2004 r. — po przyimku „od" liczebnik zawsze łączy
-  // się z formą „lat", więc wystarczy sama liczba.
-  const latRozwoju = new Date().getFullYear() - 2004
+  const latRozwoju = latRozwojuBpp()
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -107,8 +106,11 @@ export default function AboutPage() {
             </Badge>
             <h1 className="text-4xl font-bold mb-6">Bibliografia Publikacji Pracowników</h1>
             <p className="text-xl text-muted-foreground text-pretty">
-              System informatyczny rozwijany od {latRozwoju} lat, przeznaczony do katalogowania informacji o
-              publikacjach pracowników jednostek naukowych.
+              System informatyczny rozwijany od {ROK_STARTU} roku (
+              <span suppressHydrationWarning>
+                {latRozwoju} {odmienLata(latRozwoju)}
+              </span>
+              ), przeznaczony do katalogowania informacji o publikacjach pracowników jednostek naukowych.
             </p>
           </div>
 

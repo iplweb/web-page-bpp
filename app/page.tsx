@@ -8,20 +8,10 @@ import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import { BookOpen, Users, BarChart3, Download, Upload, Network, Award, Globe, Shield, Calendar, Sparkles, ArrowRight, Search, Unlock } from "lucide-react"
 import Image from "next/image"
-
-// Rok rozpoczęcia prac nad BPP — staż systemu liczymy dynamicznie, żeby nie trzeba
-// go było poprawiać co Nowy Rok.
-const ROK_STARTU = 2004
-
-// "22 lata", ale "25 lat" — polska odmiana liczebnika przy rzeczowniku "rok".
-function odmienLata(n: number) {
-  const jednosci = n % 10
-  const dziesiatki = n % 100
-  return jednosci >= 2 && jednosci <= 4 && !(dziesiatki >= 12 && dziesiatki <= 14) ? "lata" : "lat"
-}
+import { latRozwojuBpp, odmienLata } from "@/lib/staz"
 
 export default function HomePage() {
-  const latRozwoju = new Date().getFullYear() - ROK_STARTU
+  const latRozwoju = latRozwojuBpp()
 
   return (
     <div className="min-h-screen flex flex-col">
