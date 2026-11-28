@@ -1,6 +1,6 @@
 // Rok rozpoczęcia prac nad BPP — staż systemu liczymy dynamicznie, żeby nie trzeba
 // go było poprawiać co Nowy Rok.
-export const ROK_STARTU = 2003
+export const ROK_STARTU = 2004
 
 export const latRozwojuBpp = () => new Date().getFullYear() - ROK_STARTU
 
