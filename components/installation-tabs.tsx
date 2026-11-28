@@ -240,41 +240,78 @@ export function InstallationTabs() {
         </TabsContent>
 
         <TabsContent value="linux" className="mt-4">
-          <Step number={1} title="Zainstaluj narzędzia systemowe">
-            <p>Na Debian/Ubuntu otwórz terminal i wpisz:</p>
-            <CodeBlock>sudo apt update && sudo apt install -y git make openssl</CodeBlock>
+          <Step number={1} title="Zainstaluj narzędzia i Docker Engine">
+            <p>Wybierz swoją dystrybucję i wpisz polecenia w terminalu:</p>
+            <Tabs defaultValue="debian" className="mt-3 w-full">
+              <TabsList className="grid !h-auto w-full grid-cols-3">
+                <TabsTrigger value="debian">Debian / Ubuntu</TabsTrigger>
+                <TabsTrigger value="fedora">Fedora</TabsTrigger>
+                <TabsTrigger value="opensuse">openSUSE</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="debian" className="mt-3">
+                <CodeBlock>sudo apt update && sudo apt install -y git make openssl</CodeBlock>
+                <p>
+                  Docker Engine zainstaluj według oficjalnej instrukcji dla{" "}
+                  <Link
+                    href="https://docs.docker.com/engine/install/debian/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary underline underline-offset-4 hover:text-primary/80"
+                  >
+                    Debiana
+                  </Link>{" "}
+                  lub{" "}
+                  <Link
+                    href="https://docs.docker.com/engine/install/ubuntu/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary underline underline-offset-4 hover:text-primary/80"
+                  >
+                    Ubuntu
+                  </Link>
+                  . Możesz też teraz to pominąć: po kroku 3 wpisz w katalogu bpp-deploy{" "}
+                  <code className="bg-muted px-1.5 py-0.5 rounded text-xs">make install-docker</code>
+                  {" "}i dopiero potem dodaj się do grupy docker (krok 2).
+                </p>
+              </TabsContent>
+
+              <TabsContent value="fedora" className="mt-3">
+                <CodeBlock>
+                  {"sudo dnf install -y git make openssl dnf5-plugins\nsudo dnf config-manager addrepo --from-repofile https://download.docker.com/linux/fedora/docker-ce.repo\nsudo dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin\nsudo systemctl enable --now docker"}
+                </CodeBlock>
+                <p>
+                  Szczegóły:{" "}
+                  <Link
+                    href="https://docs.docker.com/engine/install/fedora/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary underline underline-offset-4 hover:text-primary/80"
+                  >
+                    instrukcja Dockera dla Fedory
+                  </Link>
+                  .
+                </p>
+              </TabsContent>
+
+              <TabsContent value="opensuse" className="mt-3">
+                <p>Leap 16 i Tumbleweed — Docker z pakietów dystrybucji:</p>
+                <CodeBlock>
+                  {"sudo zypper install -y git make openssl docker docker-compose docker-buildx\nsudo systemctl enable --now docker"}
+                </CodeBlock>
+                <p>
+                  Przy włączonym SELinux Docker z openSUSE może blokować kontenerom dostęp do
+                  plików konfiguracji BPP. Na serwer produkcyjny wybierz raczej Debiana lub Ubuntu.
+                </p>
+              </TabsContent>
+            </Tabs>
           </Step>
 
-          <Step number={2} title="Zainstaluj Docker Engine">
+          <Step number={2} title="Dodaj się do grupy docker">
+            <CodeBlock>sudo usermod -aG docker $USER</CodeBlock>
             <p>
-              Postępuj zgodnie z oficjalną instrukcją dla{" "}
-              <Link
-                href="https://docs.docker.com/engine/install/ubuntu/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-4 hover:text-primary/80"
-              >
-                Ubuntu
-              </Link>
-              ,{" "}
-              <Link
-                href="https://docs.docker.com/engine/install/debian/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-4 hover:text-primary/80"
-              >
-                Debian
-              </Link>
-              {" "}lub{" "}
-              <Link
-                href="https://docs.docker.com/engine/install/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-4 hover:text-primary/80"
-              >
-                innych dystrybucji
-              </Link>
-              .
+              Wyloguj się i zaloguj ponownie. Grupa docker daje uprawnienia równe rootowi,
+              więc dodawaj do niej tylko zaufane konta.
             </p>
           </Step>
 
@@ -625,6 +662,57 @@ export function InstallationTabs() {
         </TabsContent>
 
         <TabsContent value="virtualbox" className="mt-4">
+          <div className="mb-6 rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm">
+            <p className="font-semibold text-foreground">Pobierz BPP dla VirtualBoxa</p>
+            <p className="mt-2 text-muted-foreground">
+              Gotowa maszyna wirtualna z BPP — do testów, szkoleń i pokazów, nie do pracy
+              produkcyjnej.
+            </p>
+            <Button asChild className="mt-3 h-auto max-w-full whitespace-normal py-2">
+              <a href="https://github.com/iplweb/bpp-vm/releases/download/v0.1.0/bpp-vm-0.1.0.ova">
+                <Download className="!h-4 !w-4" />
+                Pobierz bpp-vm-0.1.0.ova (ok. 1,7 GB)
+              </a>
+            </Button>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Wydanie{" "}
+              <Link
+                href="https://github.com/iplweb/bpp-vm/releases/tag/v0.1.0"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline underline-offset-4 hover:text-primary/80"
+              >
+                BPP VM 0.1.0
+              </Link>{" "}
+              ·{" "}
+              <Link
+                href="https://github.com/iplweb/bpp-vm/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline underline-offset-4 hover:text-primary/80"
+              >
+                wszystkie wydania
+              </Link>{" "}
+              ·{" "}
+              <Link
+                href="https://github.com/iplweb/bpp-vm#readme"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline underline-offset-4 hover:text-primary/80"
+              >
+                README
+              </Link>
+            </p>
+            <InstallerScreenshot
+              src="/images/bpp-virtualbox-firefox.webp"
+              alt="Okno VirtualBoxa z konsolą maszyny wirtualnej BPP, a obok Firefox z BPP wypełnionym danymi demo"
+              subject="maszyny wirtualnej BPP"
+              caption="Maszyna BPP w VirtualBoxie i BPP z danymi demo w przeglądarce."
+              width={2020}
+              height={902}
+            />
+          </div>
+
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
             <div className="min-w-0 rounded-lg border border-border bg-card p-4 text-sm">
               <p className="font-semibold text-foreground">Skąd wziąć VirtualBox</p>
@@ -669,113 +757,63 @@ export function InstallationTabs() {
               </p>
             </div>
 
-            <div className="min-w-0 rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm">
-              <p className="font-semibold text-foreground">Pobierz BPP dla VirtualBoxa</p>
-              <p className="mt-2 text-muted-foreground">
-                Gotowa maszyna wirtualna z BPP — do testów, szkoleń i pokazów, nie do pracy
-                produkcyjnej.
-              </p>
-              <Button asChild className="mt-3 h-auto max-w-full whitespace-normal py-2">
-                <a href="https://github.com/iplweb/bpp-vm/releases/download/v0.1.0/bpp-vm-0.1.0.ova">
-                  <Download className="!h-4 !w-4" />
-                  Pobierz bpp-vm-0.1.0.ova (ok. 1,7 GB)
-                </a>
-              </Button>
-              <p className="mt-2 text-xs text-muted-foreground">
-                Wydanie{" "}
-                <Link
-                  href="https://github.com/iplweb/bpp-vm/releases/tag/v0.1.0"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary underline underline-offset-4 hover:text-primary/80"
-                >
-                  BPP VM 0.1.0
-                </Link>{" "}
-                ·{" "}
-                <Link
-                  href="https://github.com/iplweb/bpp-vm/releases"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary underline underline-offset-4 hover:text-primary/80"
-                >
-                  wszystkie wydania
-                </Link>{" "}
-                ·{" "}
-                <Link
-                  href="https://github.com/iplweb/bpp-vm#readme"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary underline underline-offset-4 hover:text-primary/80"
-                >
-                  README
-                </Link>
-              </p>
+            <div className="min-w-0 rounded-lg border border-border bg-card p-4">
+              <Step number={1} title="Zaimportuj maszynę">
+                <p>
+                  W VirtualBoxie: <strong>Plik → Importuj urządzenie wirtualne…</strong>,
+                  wskaż pobrany plik <code className="bg-muted px-1.5 py-0.5 rounded text-xs">.ova</code>,
+                  potem <strong>Dalej → Zakończ</strong>.
+                </p>
+              </Step>
 
-              <div className="mt-5">
-                <Step number={1} title="Zaimportuj maszynę">
-                  <p>
-                    W VirtualBoxie: <strong>Plik → Importuj urządzenie wirtualne…</strong>,
-                    wskaż pobrany plik <code className="bg-muted px-1.5 py-0.5 rounded text-xs">.ova</code>,
-                    potem <strong>Dalej → Zakończ</strong>.
-                  </p>
-                </Step>
+              <Step number={2} title="Uruchom maszynę BPP">
+                <p>
+                  Pierwszy start trwa kilka minut: maszyna tworzy własne hasła, certyfikat
+                  i bazę danych. BPP jest już w obrazie, więc nic nie pobiera z internetu.
+                </p>
+              </Step>
 
-                <Step number={2} title="Uruchom maszynę BPP">
-                  <p>
-                    Pierwszy start trwa kilka minut: maszyna tworzy własne hasła, certyfikat
-                    i bazę danych. BPP jest już w obrazie, więc nic nie pobiera z internetu.
-                  </p>
-                </Step>
+              <Step number={3} title="Odczytaj adres">
+                <p>
+                  Ekran konsoli maszyny pokazuje stan i adres BPP. W sieci lokalnej maszyna
+                  jest widoczna też jako{" "}
+                  <code className="bg-muted px-1.5 py-0.5 rounded text-xs">https://bpp.local/</code>{" "}
+                  oraz w <strong>Eksploratorze Windows → Sieć</strong>.
+                </p>
+              </Step>
 
-                <Step number={3} title="Odczytaj adres">
-                  <p>
-                    Ekran konsoli maszyny pokazuje stan i adres BPP. W sieci lokalnej maszyna
-                    jest widoczna też jako{" "}
-                    <code className="bg-muted px-1.5 py-0.5 rounded text-xs">https://bpp.local/</code>{" "}
-                    oraz w <strong>Eksploratorze Windows → Sieć</strong>.
-                  </p>
-                </Step>
-
-                <Step number={4} title="Otwórz BPP w przeglądarce">
-                  <p>
-                    Kreator konfiguracji poprowadzi Cię dalej — załóż w nim od razu konto
-                    administratora. Zaraz potem kreator zaproponuje dane demo (fikcyjną
-                    uczelnię w wybranym motywie) — albo wpiszesz dane swojej uczelni.
-                  </p>
-                </Step>
-
-                <Step number={5} title="Sieć">
-                  <p>
-                    Maszyna ma domyślnie mostkową kartę sieciową i dostaje własny adres w sieci
-                    lokalnej, więc BPP otworzysz z każdego komputera w tej sieci. Jeśli sieć
-                    nie przydziela adresu (sieć firmowa, Wi-Fi z ograniczeniami), przełącz kartę
-                    na NAT z przekierowaniem portu (przy wyłączonej maszynie):
-                  </p>
-                  <CodeBlock>{"VBoxManage modifyvm BPP --nic1 nat --natpf1 \"bpp,tcp,127.0.0.1,8443,,8443\""}</CodeBlock>
-                  <p>
-                    BPP będzie wtedy pod{" "}
-                    <code className="bg-muted px-1.5 py-0.5 rounded text-xs">https://localhost:8443/</code>,
-                    tylko na tym komputerze.
-                  </p>
-                </Step>
-              </div>
-
-              <p className="text-xs text-muted-foreground">
-                Przeglądarka na początku ostrzeże o certyfikacie — wystawia go sama maszyna.
-                Kliknij <strong>Zaawansowane → Przejdź do…</strong> albo zainstaluj certyfikat CA
-                z <code className="bg-muted px-1 rounded">{"http://<adres>/bpp-ca.crt"}</code>{" "}
-                jako zaufany urząd.
-              </p>
+              <Step number={4} title="Otwórz BPP w przeglądarce">
+                <p>
+                  Kreator konfiguracji poprowadzi Cię dalej — załóż w nim od razu konto
+                  administratora. Zaraz potem kreator zaproponuje dane demo (fikcyjną
+                  uczelnię w wybranym motywie) — albo wpiszesz dane swojej uczelni.
+                </p>
+              </Step>
             </div>
           </div>
-          <InstallerScreenshot
-            src="/images/bpp-virtualbox.webp"
-            alt="Ekran konsoli maszyny wirtualnej BPP z adresem i stanem, a za nim BPP z danymi demo w przeglądarce"
-            subject="maszyny wirtualnej BPP"
-            caption="Konsola maszyny wirtualnej i BPP z danymi demo w przeglądarce."
-            width={1996}
-            height={1248}
-          />
+
+          <div className="mt-6">
+            <Step number={5} title="Sieć">
+              <p>
+                Maszyna ma domyślnie mostkową kartę sieciową i dostaje własny adres w sieci
+                lokalnej, więc BPP otworzysz z każdego komputera w tej sieci. Jeśli sieć
+                nie przydziela adresu (sieć firmowa, Wi-Fi z ograniczeniami), przełącz kartę
+                na NAT z przekierowaniem portu (przy wyłączonej maszynie):
+              </p>
+              <CodeBlock>{"VBoxManage modifyvm BPP --nic1 nat --natpf1 \"bpp,tcp,127.0.0.1,8443,,8443\""}</CodeBlock>
+              <p>
+                BPP będzie wtedy pod{" "}
+                <code className="bg-muted px-1.5 py-0.5 rounded text-xs">https://localhost:8443/</code>,
+                tylko na tym komputerze.
+              </p>
+            </Step>
+            <p className="text-xs text-muted-foreground">
+              Przeglądarka na początku ostrzeże o certyfikacie — wystawia go sama maszyna.
+              Kliknij <strong>Zaawansowane → Przejdź do…</strong> albo zainstaluj certyfikat CA
+              z <code className="bg-muted px-1 rounded">{"http://<adres>/bpp-ca.crt"}</code>{" "}
+              jako zaufany urząd.
+            </p>
+          </div>
         </TabsContent>
       </Tabs>
     </div>
