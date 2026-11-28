@@ -40,6 +40,12 @@ const navigation: NavEntry[] = [
   {
     name: "Nowości",
     items: [
+      {
+        name: "Metryki ewaluacyjne",
+        href: "/metryki-ewaluacyjne",
+        description: "Punkty, sloty i optymalizacja ewaluacji",
+        badge: "nowość",
+      },
       { name: "BPP-CRIS", href: "/bpp-cris", description: "Ewolucja w system informacji o nauce", badge: "nowe" },
       { name: "AI w BPP", href: "/bpp-ai", description: "Serwer MCP i asystent sztucznej inteligencji", badge: "nowe" },
     ],

@@ -49,6 +49,22 @@ const faqs = [
     ),
   },
   {
+    question: "Czy darmowe BPP jest okrojone?",
+    answer:
+      "Nie. Jest jedna wersja BPP, na licencji MIT, z metrykami ewaluacyjnymi, wymianą danych z PBN i serwerem MCP dla asystentów AI. Płaci się za opiekę i pomoc, a nie za odblokowanie funkcji.",
+  },
+  {
+    question: "BPP jest projektem jednoosobowym. Co, gdy Pana zabraknie?",
+    answer: (
+      <>
+        Przez {latRozwojuBpp()} {odmienLata(latRozwojuBpp())} mnie nie zabrakło. A gdyby kiedyś tak się stało: BPP jest projektem otwartym, kod i
+        dokumentacja są publiczne, a system stoi na Waszym serwerze. Nadal działa i może się nim zająć każdy programista
+        Django. Warto zadać to samo pytanie innym dostawcom: co z zamkniętym systemem i danymi w cudzej chmurze, gdy
+        producent zbankrutuje albo wycofa produkt?
+      </>
+    ),
+  },
+  {
     question: "Czy jedna instalacja obsłuży kilka jednostek lub uczelni?",
     answer:
       "Tak. Mechanizm federacji pozwala obsługiwać wiele instytucji na jednej instalacji oprogramowania, co upraszcza utrzymanie i obniża koszty dla grup jednostek.",

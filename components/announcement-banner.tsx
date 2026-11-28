@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
-import { ArrowRight, Globe, MonitorDown, Sparkles } from "lucide-react"
+import { ArrowRight, BarChart3, Globe, MonitorDown, Sparkles } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 /**
@@ -22,6 +22,18 @@ interface Announcement {
 }
 
 const announcements: Announcement[] = [
+  {
+    icon: BarChart3,
+    title: (
+      <>
+        Metryki <span className="text-primary">ewaluacyjne</span>
+      </>
+    ),
+    description:
+      "Punkty i sloty każdego autora w każdej dyscyplinie, optymalizacja wyboru prac i zestawienia dla kierowników jednostek.",
+    href: "/metryki-ewaluacyjne",
+    cta: "Zobacz metryki",
+  },
   {
     icon: Globe,
     title: (
