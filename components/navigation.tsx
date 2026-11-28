@@ -49,6 +49,11 @@ const navigation: NavEntry[] = [
     items: [
       { name: "Kontakt", href: "/kontakt", description: "Napisz do nas w sprawie wdrożenia" },
       { name: "Wsparcie techniczne", href: "/wsparcie", description: "Pomoc, utrzymanie i rozwój instalacji" },
+      {
+        name: "Wsparcie społeczności",
+        href: "https://github.com/iplweb/bpp/discussions",
+        description: "Pytania i pomysły na GitHub Discussions",
+      },
     ],
   },
   {
@@ -63,6 +68,9 @@ const navigation: NavEntry[] = [
 ]
 
 const isGroup = (entry: NavEntry): entry is { name: string; items: NavItem[] } => "items" in entry
+// Links to other sites open in a new tab.
+const externalProps = (href: string) =>
+  href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {}
 const lastGroup = navigation.filter(isGroup).at(-1)
 
 export function Navigation() {
@@ -124,6 +132,7 @@ export function Navigation() {
                               <NavigationMenuLink asChild>
                                 <Link
                                   href={item.href}
+                                  {...externalProps(item.href)}
                                   className={cn(
                                     "group/item block rounded-md p-3 transition-colors focus:outline-none",
                                     "hover:bg-accent hover:text-accent-foreground",
@@ -206,7 +215,12 @@ export function Navigation() {
                       {entry.name}
                     </p>
                     {entry.items.map((item) => (
-                      <Link key={item.href} href={item.href} onClick={() => setIsMobileMenuOpen(false)}>
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        {...externalProps(item.href)}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
                         <Button
                           variant={pathname === item.href ? "default" : "ghost"}
                           size="sm"
