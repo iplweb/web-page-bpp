@@ -4,7 +4,18 @@ import { useRef } from "react"
 import Image from "next/image"
 import { X } from "lucide-react"
 
-export function InstallerScreenshot() {
+type ScreenshotProps = {
+  src: string
+  alt: string
+  /** What the picture shows, in the genitive: "Powiększ zrzut ekranu <subject>" */
+  subject: string
+  caption: string
+  width: number
+  height: number
+}
+
+/** A screenshot that opens enlarged in a dialog when clicked. */
+export function InstallerScreenshot({ src, alt, subject, caption, width, height }: ScreenshotProps) {
   const dialog = useRef<HTMLDialogElement>(null)
 
   return (
@@ -12,24 +23,24 @@ export function InstallerScreenshot() {
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        aria-label="Powiększ zrzut ekranu instalatora BPP dla Windows"
+        aria-label={`Powiększ zrzut ekranu ${subject}`}
         className="block w-full cursor-zoom-in overflow-hidden rounded-lg border shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
       >
         <Image
-          src="/images/bpp-windows-installer.webp"
-          alt="Gotowa instalacja BPP w Windows — okno instalatora i uruchomiony system w przeglądarce"
-          width={1996}
-          height={1248}
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
           sizes="80vw"
           className="h-auto w-full"
         />
       </button>
       <figcaption className="mt-2 text-center text-xs text-muted-foreground">
-        BPP po instalacji w Windows. Kliknij, aby powiększyć.
+        {caption} Kliknij, aby powiększyć.
       </figcaption>
       <dialog
         ref={dialog}
-        aria-label="Powiększony zrzut ekranu BPP w Windows"
+        aria-label={`Powiększony zrzut ekranu ${subject}`}
         onClick={() => dialog.current?.close()}
         className="fixed inset-0 m-auto max-h-[95vh] max-w-[95vw] overflow-auto rounded-lg border bg-background p-0 backdrop:bg-black/80"
       >
@@ -43,8 +54,8 @@ export function InstallerScreenshot() {
         </button>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/bpp-windows-installer.webp"
-          alt="Gotowa instalacja BPP w Windows"
+          src={src}
+          alt={alt}
           className="block max-h-[95vh] max-w-[95vw] cursor-zoom-out object-contain"
         />
       </dialog>

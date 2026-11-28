@@ -323,7 +323,14 @@ export function InstallationTabs() {
               . Plik nie jest podpisany, więc Windows SmartScreen pokaże ostrzeżenie — kliknij{" "}
               <strong>Więcej informacji → Uruchom mimo to</strong>.
             </p>
-            <InstallerScreenshot />
+            <InstallerScreenshot
+              src="/images/bpp-windows-installer.webp"
+              alt="Gotowa instalacja BPP w Windows — okno instalatora i uruchomiony system w przeglądarce"
+              subject="instalatora BPP dla Windows"
+              caption="BPP po instalacji w Windows."
+              width={1996}
+              height={1248}
+            />
           </div>
 
           <details className="rounded-lg border border-border bg-card p-4">
@@ -761,6 +768,14 @@ export function InstallationTabs() {
               </p>
             </div>
           </div>
+          <InstallerScreenshot
+            src="/images/bpp-virtualbox.webp"
+            alt="Ekran konsoli maszyny wirtualnej BPP z adresem i stanem, a za nim BPP z danymi demo w przeglądarce"
+            subject="maszyny wirtualnej BPP"
+            caption="Konsola maszyny wirtualnej i BPP z danymi demo w przeglądarce."
+            width={1996}
+            height={1248}
+          />
         </TabsContent>
       </Tabs>
     </div>
