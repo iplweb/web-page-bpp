@@ -186,11 +186,11 @@ export function InstallationTabs() {
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
         <TabsList className="w-full grid grid-cols-2 sm:grid-cols-4 !h-auto bg-transparent gap-3 p-0">
           <TabsTrigger
-            value="macos"
+            value="windows"
             className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card px-4 py-5 shadow-sm transition-colors data-[state=active]:border-primary data-[state=active]:bg-primary/5 data-[state=active]:shadow-md"
           >
-            <AppleLogo className="!h-16 !w-16" />
-            <span className="text-sm font-semibold">macOS</span>
+            <WindowsLogo className="!h-16 !w-16" />
+            <span className="text-sm font-semibold">Windows</span>
           </TabsTrigger>
           <TabsTrigger
             value="linux"
@@ -200,11 +200,11 @@ export function InstallationTabs() {
             <span className="text-sm font-semibold">Linux</span>
           </TabsTrigger>
           <TabsTrigger
-            value="windows"
+            value="macos"
             className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card px-4 py-5 shadow-sm transition-colors data-[state=active]:border-primary data-[state=active]:bg-primary/5 data-[state=active]:shadow-md"
           >
-            <WindowsLogo className="!h-16 !w-16" />
-            <span className="text-sm font-semibold">Windows</span>
+            <AppleLogo className="!h-16 !w-16" />
+            <span className="text-sm font-semibold">macOS</span>
           </TabsTrigger>
           <TabsTrigger
             value="virtualbox"
