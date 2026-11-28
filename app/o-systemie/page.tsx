@@ -180,7 +180,7 @@ export default function AboutPage() {
                     <ul className="space-y-1 text-sm text-muted-foreground">
                       <li>• 12-16 GB RAM</li>
                       <li>• 64 GB przestrzeni dyskowej</li>
-                      <li>• Możliwość rozdzielenia serwerów</li>
+                      <li>• Celem osiągnięcia najlepszej wydajności, możliwe jest oddzielenie serwera bazodanowego i aplikacyjnego na dwie maszyny</li>
                     </ul>
                   </div>
                 </div>

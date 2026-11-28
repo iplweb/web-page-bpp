@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
-import { ArrowRight, BarChart3, Globe, MonitorDown, Sparkles } from "lucide-react"
+import { ArrowRight, BarChart3, Globe, MonitorDown, Palette, Sparkles } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 /**
@@ -33,6 +33,17 @@ const announcements: Announcement[] = [
       "Punkty i sloty każdego autora w każdej dyscyplinie, optymalizacja wyboru prac i zestawienia dla kierowników jednostek.",
     href: "/metryki-ewaluacyjne",
     cta: "Zobacz metryki",
+  },
+  {
+    icon: Palette,
+    title: (
+      <>
+        Kreator <span className="text-primary">wyglądu</span>
+      </>
+    ),
+    description: "Dopasuj BPP do barw swojej uczelni: kolory, czcionki, logo i tryb ciemny, z podglądem na żywo.",
+    href: "/kreator-wygladu",
+    cta: "Zobacz kreator",
   },
   {
     icon: Globe,

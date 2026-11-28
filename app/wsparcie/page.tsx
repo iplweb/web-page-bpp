@@ -26,8 +26,8 @@ export default function SupportPage() {
             </Badge>
             <h1 className="text-4xl font-bold mb-6">Wsparcie techniczne</h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
-              Oferujemy profesjonalne i szybkie wsparcie techniczne dla wszystkich użytkowników systemu BPP.
-              Nasz zespół zawsze jest gotowy, aby pomóc rozwiązać każdy problem.
+              Klientom ze stałą opieką zapewniamy wsparcie techniczne w uzgodnionym zakresie. Użytkownikom wersji
+              open source pomagają dokumentacja i społeczność.
             </p>
           </div>
 
@@ -75,7 +75,7 @@ export default function SupportPage() {
                       <span className="font-medium">Priorytetowe wsparcie</span>
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      Szybki czas odpowiedzi, bezpośredni kontakt z autorem oprogramowania, gwarancja jakości i cena bez pośredników i rozbudowanego działu marketingu
+                      Czas reakcji zależny od zakresu opieki, bezpośredni kontakt z autorem oprogramowania, gwarancja jakości i cena bez pośredników i rozbudowanego działu marketingu
                     </p>
                   </div>
                 </CardContent>
@@ -152,11 +152,11 @@ export default function SupportPage() {
               <Card className="text-center card-hover">
                 <CardHeader>
                   <Clock className="h-12 w-12 text-primary mx-auto mb-3" />
-                  <CardTitle className="text-lg">Szybka reakcja</CardTitle>
+                  <CardTitle className="text-lg">Uzgodniony zakres</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Odpowiadamy na zgłoszenia w ciągu kilku godzin, a na pilne problemy natychmiast.
+                    Czas reakcji zależy od zakresu opieki. Zgłoszenia klientów ze stałą opieką mają pierwszeństwo.
                   </p>
                 </CardContent>
               </Card>
@@ -202,8 +202,8 @@ export default function SupportPage() {
           <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg p-8 text-center">
             <h2 className="text-2xl font-bold mb-4">Potrzebujesz pomocy?</h2>
             <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Niezależnie od tego, czy jesteś obecnym, czy przyszłym klientem, zapewniamy profesjonalne wsparcie
-              techniczne dostosowane do Twoich potrzeb. Jesteśmy tutaj, aby pomóc!
+              Masz stałą opiekę? Napisz do nas lub zgłoś sprawę w portalu wsparcia. Dopiero się zastanawiasz? Napisz,
+              a ustalimy, jaki zakres ma sens.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
