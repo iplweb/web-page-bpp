@@ -2,8 +2,9 @@
 
 import { useEffect, useState, useCallback } from "react"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
-import { Copy, Check } from "lucide-react"
+import { Copy, Check, Box, Download } from "lucide-react"
 import Link from "next/link"
+import { Button } from "@/components/ui/button"
 import { InstallerScreenshot } from "@/components/installer-screenshot"
 
 function AppleLogo({ className }: { className?: string }) {
@@ -47,7 +48,7 @@ function CodeBlock({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="bg-muted rounded-lg p-4 my-2 relative group">
-      <code className="text-sm whitespace-pre-wrap pr-10">{children}</code>
+      <code className="text-sm whitespace-pre-wrap break-words pr-10">{children}</code>
       <button
         onClick={handleCopy}
         className="absolute top-3 right-3 p-1.5 rounded-md bg-background/80 border border-border opacity-0 group-hover:opacity-100 transition-opacity"
@@ -173,7 +174,7 @@ export function InstallationTabs() {
 
   useEffect(() => {
     const os = new URLSearchParams(window.location.search).get("os")
-    if (os === "windows" || os === "macos" || os === "linux") {
+    if (os === "windows" || os === "macos" || os === "linux" || os === "virtualbox") {
       setActiveTab(os)
     } else {
       setActiveTab(detectOS())
@@ -183,7 +184,7 @@ export function InstallationTabs() {
   return (
     <div className="installation-tabs">
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="w-full grid grid-cols-3 !h-auto bg-transparent gap-3 p-0">
+        <TabsList className="w-full grid grid-cols-2 sm:grid-cols-4 !h-auto bg-transparent gap-3 p-0">
           <TabsTrigger
             value="macos"
             className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card px-4 py-5 shadow-sm transition-colors data-[state=active]:border-primary data-[state=active]:bg-primary/5 data-[state=active]:shadow-md"
@@ -204,6 +205,13 @@ export function InstallationTabs() {
           >
             <WindowsLogo className="!h-16 !w-16" />
             <span className="text-sm font-semibold">Windows</span>
+          </TabsTrigger>
+          <TabsTrigger
+            value="virtualbox"
+            className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card px-4 py-5 shadow-sm transition-colors data-[state=active]:border-primary data-[state=active]:bg-primary/5 data-[state=active]:shadow-md"
+          >
+            <Box className="!h-16 !w-16" strokeWidth={1.25} />
+            <span className="text-sm font-semibold">VirtualBox</span>
           </TabsTrigger>
         </TabsList>
 
@@ -607,6 +615,152 @@ export function InstallationTabs() {
             </div>
           </details>
 
+        </TabsContent>
+
+        <TabsContent value="virtualbox" className="mt-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
+            <div className="min-w-0 rounded-lg border border-border bg-card p-4 text-sm">
+              <p className="font-semibold text-foreground">Skąd wziąć VirtualBox</p>
+              <p className="mt-2 text-muted-foreground">
+                VirtualBox jest darmowy, działa na Windows, Linuksie i macOS z procesorem Intel.
+                Pobierzesz go ze strony{" "}
+                <Link
+                  href="https://www.virtualbox.org/wiki/Downloads"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline underline-offset-4 hover:text-primary/80 font-medium"
+                >
+                  virtualbox.org
+                </Link>
+                .
+              </p>
+              <p className="mt-3 text-muted-foreground">Potrzebujesz:</p>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-muted-foreground">
+                <li>komputera x86-64 z włączoną wirtualizacją sprzętową (VT-x / AMD-V),</li>
+                <li>dla maszyny: 4 GB RAM i 2 rdzeni procesora,</li>
+                <li>
+                  na start ok. 15 GB miejsca na dysku — dysk maszyny rośnie w miarę zapisu,
+                  najwyżej do 40 GB.
+                </li>
+              </ul>
+              <div className="mt-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg p-3">
+                <p className="text-amber-800 dark:text-amber-200 font-medium text-xs">
+                  Nie dla Maców z procesorem Apple M (M1, M2, …) — obraz maszyny jest
+                  dla procesorów x86-64.
+                </p>
+              </div>
+              <p className="mt-3 text-muted-foreground">
+                Masz Windows 10 lub 11? Wygodniej będzie z gotowym{" "}
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("windows")}
+                  className="text-primary underline underline-offset-4 hover:text-primary/80 font-medium"
+                >
+                  instalatorem BPP dla Windows
+                </button>{" "}
+                (bpp-wsl) — bez VirtualBoxa.
+              </p>
+            </div>
+
+            <div className="min-w-0 rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm">
+              <p className="font-semibold text-foreground">Pobierz BPP dla VirtualBoxa</p>
+              <p className="mt-2 text-muted-foreground">
+                Gotowa maszyna wirtualna z BPP — do testów, szkoleń i pokazów, nie do pracy
+                produkcyjnej.
+              </p>
+              <Button asChild className="mt-3 h-auto max-w-full whitespace-normal py-2">
+                <a href="https://github.com/iplweb/bpp-vm/releases/download/v0.1.0/bpp-vm-0.1.0.ova">
+                  <Download className="!h-4 !w-4" />
+                  Pobierz bpp-vm-0.1.0.ova (ok. 1,7 GB)
+                </a>
+              </Button>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Wydanie{" "}
+                <Link
+                  href="https://github.com/iplweb/bpp-vm/releases/tag/v0.1.0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline underline-offset-4 hover:text-primary/80"
+                >
+                  BPP VM 0.1.0
+                </Link>{" "}
+                ·{" "}
+                <Link
+                  href="https://github.com/iplweb/bpp-vm/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline underline-offset-4 hover:text-primary/80"
+                >
+                  wszystkie wydania
+                </Link>{" "}
+                ·{" "}
+                <Link
+                  href="https://github.com/iplweb/bpp-vm#readme"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary underline underline-offset-4 hover:text-primary/80"
+                >
+                  README
+                </Link>
+              </p>
+
+              <div className="mt-5">
+                <Step number={1} title="Zaimportuj maszynę">
+                  <p>
+                    W VirtualBoxie: <strong>Plik → Importuj urządzenie wirtualne…</strong>,
+                    wskaż pobrany plik <code className="bg-muted px-1.5 py-0.5 rounded text-xs">.ova</code>,
+                    potem <strong>Dalej → Zakończ</strong>.
+                  </p>
+                </Step>
+
+                <Step number={2} title="Uruchom maszynę BPP">
+                  <p>
+                    Pierwszy start trwa kilka minut: maszyna tworzy własne hasła, certyfikat
+                    i bazę danych. BPP jest już w obrazie, więc nic nie pobiera z internetu.
+                  </p>
+                </Step>
+
+                <Step number={3} title="Odczytaj adres">
+                  <p>
+                    Ekran konsoli maszyny pokazuje stan i adres BPP. W sieci lokalnej maszyna
+                    jest widoczna też jako{" "}
+                    <code className="bg-muted px-1.5 py-0.5 rounded text-xs">https://bpp.local/</code>{" "}
+                    oraz w <strong>Eksploratorze Windows → Sieć</strong>.
+                  </p>
+                </Step>
+
+                <Step number={4} title="Otwórz BPP w przeglądarce">
+                  <p>
+                    Kreator konfiguracji poprowadzi Cię dalej — załóż w nim od razu konto
+                    administratora. Zaraz potem kreator zaproponuje dane demo (fikcyjną
+                    uczelnię w wybranym motywie) — albo wpiszesz dane swojej uczelni.
+                  </p>
+                </Step>
+
+                <Step number={5} title="Sieć">
+                  <p>
+                    Maszyna ma domyślnie mostkową kartę sieciową i dostaje własny adres w sieci
+                    lokalnej, więc BPP otworzysz z każdego komputera w tej sieci. Jeśli sieć
+                    nie przydziela adresu (sieć firmowa, Wi-Fi z ograniczeniami), przełącz kartę
+                    na NAT z przekierowaniem portu (przy wyłączonej maszynie):
+                  </p>
+                  <CodeBlock>{"VBoxManage modifyvm BPP --nic1 nat --natpf1 \"bpp,tcp,127.0.0.1,8443,,8443\""}</CodeBlock>
+                  <p>
+                    BPP będzie wtedy pod{" "}
+                    <code className="bg-muted px-1.5 py-0.5 rounded text-xs">https://localhost:8443/</code>,
+                    tylko na tym komputerze.
+                  </p>
+                </Step>
+              </div>
+
+              <p className="text-xs text-muted-foreground">
+                Przeglądarka na początku ostrzeże o certyfikacie — wystawia go sama maszyna.
+                Kliknij <strong>Zaawansowane → Przejdź do…</strong> albo zainstaluj certyfikat CA
+                z <code className="bg-muted px-1 rounded">{"http://<adres>/bpp-ca.crt"}</code>{" "}
+                jako zaufany urząd.
+              </p>
+            </div>
+          </div>
         </TabsContent>
       </Tabs>
     </div>
