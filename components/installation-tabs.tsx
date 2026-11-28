@@ -732,10 +732,8 @@ export function InstallationTabs() {
                 <Step number={4} title="Otwórz BPP w przeglądarce">
                   <p>
                     Kreator konfiguracji poprowadzi Cię dalej — załóż w nim od razu konto
-                    administratora. Dane demo (fikcyjną uczelnię) wygenerujesz z konsoli
-                    maszyny poleceniem{" "}
-                    <code className="bg-muted px-1.5 py-0.5 rounded text-xs">sudo bpp-ctl demo</code>;
-                    nowsze wersje BPP proponują je też w kreatorze.
+                    administratora. Zaraz potem kreator zaproponuje dane demo (fikcyjną
+                    uczelnię w wybranym motywie) — albo wpiszesz dane swojej uczelni.
                   </p>
                 </Step>
 
