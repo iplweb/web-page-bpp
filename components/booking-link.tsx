@@ -16,10 +16,11 @@ export const BOOKING_URL = "https://spotkanie.iplweb.pl"
 const BOOKING_EMBED_URL =
   "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1C5MpVhWcN1EdJDzNyTKjIhCoOHMdnZlGfqXUQ4fXUYmi1Gs0W4cwqdiml8uOiY9WFJS-mBgtL?gv=true"
 
-type BookingLabels = { title?: string; close?: string }
+// `language`: language of the Google page (its `hl` parameter); without it Google follows the browser.
+type BookingLabels = { title?: string; close?: string; language?: string }
 
 /** Overlay with the Google booking page. Returns [open, dialogElement]. */
-export function useBookingDialog({ title = "Umów spotkanie", close = "Zamknij" }: BookingLabels = {}) {
+export function useBookingDialog({ title = "Umów spotkanie", close = "Zamknij", language }: BookingLabels = {}) {
   const dialogRef = React.useRef<HTMLDialogElement>(null)
   const [loaded, setLoaded] = React.useState(false)
   const [ready, setReady] = React.useState(false)
@@ -63,7 +64,7 @@ export function useBookingDialog({ title = "Umów spotkanie", close = "Zamknij" 
         )}
         {loaded && (
           <iframe
-            src={BOOKING_EMBED_URL}
+            src={language ? `${BOOKING_EMBED_URL}&hl=${language}` : BOOKING_EMBED_URL}
             title={title}
             onLoad={(event) => {
               // Firefox: Google's page lays out wrongly on its first load (a stray
