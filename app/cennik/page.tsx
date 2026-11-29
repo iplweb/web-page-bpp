@@ -574,6 +574,15 @@ export default function CennikPage() {
             </CardContent>
           </Card>
 
+          <section className="mb-12 rounded-lg border bg-muted/50 p-6 text-center sm:p-8">
+            <h2 className="mb-3 text-2xl font-bold text-balance sm:text-3xl">Każda uczelnia pracuje inaczej</h2>
+            <p className="mx-auto mb-6 max-w-3xl text-pretty">
+              Progi to punkt wyjścia. Zapytamy, jak pracujecie, co już macie i co zrobi Wasz dział IT, a potem dopasujemy
+              zakres, terminy i sposób rozliczenia. Nie płacicie za to, czego nie potrzebujecie.
+            </p>
+            <ActionButton action="book" primary />
+          </section>
+
           <section className="mb-12">
             <h2 className="mb-3 text-center text-3xl font-bold text-balance">Ewaluacja? W każdym progu, także za 0 zł.</h2>
             <p className="mx-auto mb-6 max-w-3xl text-center text-muted-foreground text-pretty">
@@ -593,7 +602,7 @@ export default function CennikPage() {
 
           <section className="mb-12 rounded-lg border border-amber-200 bg-amber-50 p-6 text-center text-amber-900 sm:p-8">
             <h2 className="mb-2 text-2xl font-bold text-balance sm:text-3xl">Kiedy cena może być niższa</h2>
-            <p className="mb-6">Zadzwoń, ustalimy zakres i sposób rozliczenia.</p>
+            <p className="mb-6">Zadzwoń, dobierzemy wariant.</p>
             <dl className="mb-4 grid gap-4 sm:grid-cols-3">
               {DISCOUNTS.map((discount) => (
                 <div key={discount.percent} className="rounded-lg border border-amber-200 bg-white p-4">
