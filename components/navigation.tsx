@@ -76,7 +76,13 @@ const navigation: NavEntry[] = [
       { name: "Zasoby dla deweloperów", href: "/deweloperzy", description: "Kod źródłowy, biblioteki i dokumentacja" },
     ],
   },
-  { name: "Demo", href: "/demo" },
+  {
+    name: "Wdrożenie",
+    items: [
+      { name: "Demo", href: "/demo", description: "Wypróbuj system lub zamów serwis demo" },
+      { name: "Cennik", href: "/cennik", description: "Jaki masz budżet na BPP?" },
+    ],
+  },
 ]
 
 const isGroup = (entry: NavEntry): entry is { name: string; items: NavItem[] } => "items" in entry

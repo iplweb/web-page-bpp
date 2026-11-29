@@ -10,7 +10,7 @@ import { Mail, ExternalLink, Headphones, MessageCircle, Star, Clock, Users, Chec
 
 export const metadata: Metadata = {
   title: "Wsparcie - Bibliografia Publikacji Pracowników",
-  description: "Wsparcie techniczne dla użytkowników systemu BPP — portal pomocy, kontakt z zespołem i umówienie konsultacji.",
+  description: "Wsparcie techniczne dla użytkowników systemu BPP — portal pomocy, kontakt z zespołem i umówienie rozmowy.",
 }
 
 export default function SupportPage() {
@@ -93,6 +93,19 @@ export default function SupportPage() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
+                  <Link
+                    href="https://github.com/iplweb/bpp/discussions"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 p-3 rounded-lg bg-muted/30 card-hover hover:bg-muted/50 transition-colors"
+                  >
+                    <MessageCircle className="h-6 w-6 text-primary" />
+                    <div>
+                      <div className="font-semibold">Zadaj pytanie</div>
+                      <div className="text-sm text-primary hover:underline">GitHub Discussions</div>
+                    </div>
+                  </Link>
+
                   <Link
                     href="https://github.com/iplweb/bpp/issues/new"
                     target="_blank"
@@ -180,7 +193,7 @@ export default function SupportPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Nie tylko rozwiązujemy problemy, ale też doradzamy najlepsze praktyki.
+                    Nie tylko rozwiązujemy problemy, ale też pokazujemy dobre praktyki.
                   </p>
                 </CardContent>
               </Card>

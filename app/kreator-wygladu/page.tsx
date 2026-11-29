@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import Link from "next/link"
 import { Eye, History, MoonStar, Palette } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Navigation } from "@/components/navigation"
@@ -135,6 +136,9 @@ export default function KreatorWygladuPage() {
           <div className="flex flex-wrap justify-center gap-3">
             <Button asChild size="lg">
               <BookingLink>Umów rozmowę</BookingLink>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/cennik">Jaki masz budżet na BPP?</Link>
             </Button>
           </div>
         </div>

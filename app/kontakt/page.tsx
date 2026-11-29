@@ -11,7 +11,7 @@ import { Phone, Mail, Headphones, Code, MessageSquare, Calendar } from "lucide-r
 
 export const metadata: Metadata = {
   title: "Kontakt - Bibliografia Publikacji Pracowników",
-  description: "Skontaktuj się z zespołem BPP — wsparcie techniczne, konsultacje wdrożeniowe i pomoc w konfiguracji systemu.",
+  description: "Skontaktuj się z zespołem BPP — wsparcie techniczne, pomoc we wdrożeniu i konfiguracji systemu.",
 }
 
 export default function ContactPage() {
@@ -179,11 +179,11 @@ export default function ContactPage() {
               <Card className="hover:shadow-lg transition-shadow card-hover">
                 <CardHeader>
                   <MessageSquare className="h-8 w-8 text-primary mb-3" />
-                  <CardTitle className="text-lg">Konsultacje</CardTitle>
+                  <CardTitle className="text-lg">Pomoc we wdrożeniu</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Doradztwo w zakresie optymalizacji procesów bibliograficznych i najlepszych praktyk.
+                    Pomoc w konfiguracji systemu i organizacji pracy z bibliografią.
                   </p>
                 </CardContent>
               </Card>

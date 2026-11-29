@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import Link from "next/link"
 import { BarChart3, FileText, Target, Users } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Navigation } from "@/components/navigation"
@@ -169,6 +170,9 @@ export default function MetrykiEwaluacyjnePage() {
           <div className="flex flex-wrap justify-center gap-3">
             <Button asChild size="lg">
               <BookingLink>Umów rozmowę</BookingLink>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/cennik">Jaki masz budżet na BPP?</Link>
             </Button>
           </div>
         </div>

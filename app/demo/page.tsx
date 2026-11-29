@@ -360,8 +360,8 @@ export default function DemoPage() {
             <Users className="h-12 w-12 text-primary mx-auto mb-4" />
             <h2 className="text-2xl font-bold mb-4">Potrzebujesz więcej informacji?</h2>
             <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Skontaktuj się z nami, aby omówić szczegóły wdrożenia lub uzyskać pomoc w testowaniu systemu. Oferujemy
-              bezpłatne konsultacje.
+              Skontaktuj się z nami, aby omówić szczegóły wdrożenia lub uzyskać pomoc w testowaniu systemu. Rozmowa
+              jest bezpłatna.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg">
