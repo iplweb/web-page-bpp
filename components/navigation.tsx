@@ -34,7 +34,7 @@ const navigation: NavEntry[] = [
     items: [
       { name: "O systemie", href: "/o-systemie", description: "Czym jest BPP i dla kogo powstał" },
       { name: "Możliwości", href: "/mozliwosci", description: "Funkcje, integracje i interfejs" },
-      { name: "Wdrożenia", href: "/wdrozenia", description: "Uczelnie i instytuty korzystające z systemu" },
+      { name: "Kto korzysta", href: "/wdrozenia", description: "Uczelnie i instytuty korzystające z systemu" },
     ],
   },
   {

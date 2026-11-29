@@ -5,7 +5,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import { Copy, Check, Box, Download } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { InstallerScreenshot } from "@/components/installer-screenshot"
+import { HiddenInstallerScreenshot, InstallerScreenshot } from "@/components/installer-screenshot"
 
 function AppleLogo({ className }: { className?: string }) {
   return (
@@ -168,6 +168,9 @@ function CloneAndRun({ stepStart, variant = "default" }: { stepStart: number; va
     </>
   )
 }
+
+const WINDOWS_SCREENSHOT = { src: "/images/bpp-windows-installer.webp", width: 1996, height: 1248 }
+const VIRTUALBOX_SCREENSHOT = { src: "/images/bpp-virtualbox-firefox.webp", width: 2020, height: 902 }
 
 export function InstallationTabs() {
   const [activeTab, setActiveTab] = useState("linux")
@@ -361,12 +364,10 @@ export function InstallationTabs() {
               <strong>Więcej informacji → Uruchom mimo to</strong>.
             </p>
             <InstallerScreenshot
-              src="/images/bpp-windows-installer.webp"
+              {...WINDOWS_SCREENSHOT}
               alt="Gotowa instalacja BPP w Windows — okno instalatora i uruchomiony system w przeglądarce"
               subject="instalatora BPP dla Windows"
               caption="BPP po instalacji w Windows."
-              width={1996}
-              height={1248}
             />
           </div>
 
@@ -704,12 +705,10 @@ export function InstallationTabs() {
               </Link>
             </p>
             <InstallerScreenshot
-              src="/images/bpp-virtualbox-firefox.webp"
+              {...VIRTUALBOX_SCREENSHOT}
               alt="Okno VirtualBoxa z konsolą maszyny wirtualnej BPP, a obok Firefox z BPP wypełnionym danymi demo"
               subject="maszyny wirtualnej BPP"
               caption="Maszyna BPP w VirtualBoxie i BPP z danymi demo w przeglądarce."
-              width={2020}
-              height={902}
             />
           </div>
 
@@ -812,6 +811,8 @@ export function InstallationTabs() {
           </Step>
         </TabsContent>
       </Tabs>
+      <HiddenInstallerScreenshot {...WINDOWS_SCREENSHOT} />
+      <HiddenInstallerScreenshot {...VIRTUALBOX_SCREENSHOT} />
     </div>
   )
 }

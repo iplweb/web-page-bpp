@@ -4,6 +4,8 @@ import { useRef } from "react"
 import Image from "next/image"
 import { X } from "lucide-react"
 
+const SIZES = "80vw"
+
 type ScreenshotProps = {
   src: string
   alt: string
@@ -12,6 +14,20 @@ type ScreenshotProps = {
   caption: string
   width: number
   height: number
+}
+
+/**
+ * Invisible copies of a screenshot that sits in a tab nobody has opened yet. They are lazy,
+ * so BackgroundImageLoader fetches them in advance.
+ */
+export function HiddenInstallerScreenshot({ src, width, height }: Pick<ScreenshotProps, "src" | "width" | "height">) {
+  return (
+    <div hidden>
+      <Image src={src} alt="" width={width} height={height} sizes={SIZES} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" loading="lazy" />
+    </div>
+  )
 }
 
 /** A screenshot that opens enlarged in a dialog when clicked. */
@@ -31,7 +47,7 @@ export function InstallerScreenshot({ src, alt, subject, caption, width, height 
           alt={alt}
           width={width}
           height={height}
-          sizes="80vw"
+          sizes={SIZES}
           className="h-auto w-full"
         />
       </button>
@@ -56,6 +72,7 @@ export function InstallerScreenshot({ src, alt, subject, caption, width, height 
         <img
           src={src}
           alt={alt}
+          loading="lazy"
           className="block max-h-[95vh] max-w-[95vw] cursor-zoom-out object-contain"
         />
       </dialog>

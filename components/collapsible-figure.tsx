@@ -9,10 +9,13 @@ type FigureImage = {
   width: number
   height: number
   alt: string
+  /** Built from made-up demo data rather than from anonymised real data. */
+  fictional?: boolean
 }
 
 const CAPTION =
   "Przykładowa odpowiedź · dane zanonimizowane · odpowiedź uzyskana wprost z modelu językowego"
+const FICTIONAL_CAPTION = "Przykład · dane fikcyjne · przygotowane z pomocą modelu językowego"
 
 // Szerokość kolumny kart (max-w-4xl ≈ 896 px) — do oszacowania pełnej wysokości.
 const COLUMN_WIDTH = 896
@@ -27,7 +30,7 @@ export function CollapsibleFigure({ image }: { image: FigureImage }) {
   return (
     <figure className="mt-5">
       <figcaption className="mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground/80">
-        {CAPTION}
+        {image.fictional ? FICTIONAL_CAPTION : CAPTION}
       </figcaption>
       <div className="relative overflow-hidden rounded-lg border bg-card shadow-sm">
         <div

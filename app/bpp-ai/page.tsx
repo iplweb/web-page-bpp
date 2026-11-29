@@ -197,10 +197,11 @@ const examples = [
     answer:
       "W odpowiedzi: wielostronicowy dokument z wykresem aktywności, rankingiem czasopism, siecią współpracy i uczciwą notą metodyczną — gotowy do wniosku, sprawozdania albo strony jednostki.",
     image: {
-      src: "/images/bpp-ai/sylwetka_naukowca.webp",
+      src: "/images/bpp-ai/sylwetka_naukowca_demo.webp",
       width: 1600,
-      height: 3843,
-      alt: "Sylwetka naukowca złożona z danych BPP: metryki dorobku, wykres aktywności 1988–2026, główne obszary badań, ranking czasopism, najwyżej punktowane prace, sieć współpracy i pozycja autorska.",
+      height: 3738,
+      fictional: true,
+      alt: "Przykładowa sylwetka naukowca z bazy demonstracyjnej BPP (dane fikcyjne): metryki dorobku, wykres aktywności 2008–2026, główne obszary badań, ranking czasopism, najwyżej punktowane prace, sieć współpracy i pozycja autorska.",
     },
   },
   {
