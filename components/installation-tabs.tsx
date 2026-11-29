@@ -669,20 +669,20 @@ export function InstallationTabs() {
               produkcyjnej.
             </p>
             <Button asChild className="mt-3 h-auto max-w-full whitespace-normal py-2">
-              <a href="https://github.com/iplweb/bpp-vm/releases/download/v0.1.0/bpp-vm-0.1.0.ova">
+              <a href="https://github.com/iplweb/bpp-vm/releases/download/v0.2.0/bpp-vm-0.2.0.ova">
                 <Download className="!h-4 !w-4" />
-                Pobierz bpp-vm-0.1.0.ova (ok. 1,7 GB)
+                Pobierz bpp-vm-0.2.0.ova (ok. 1,7 GB)
               </a>
             </Button>
             <p className="mt-2 text-xs text-muted-foreground">
               Wydanie{" "}
               <Link
-                href="https://github.com/iplweb/bpp-vm/releases/tag/v0.1.0"
+                href="https://github.com/iplweb/bpp-vm/releases/tag/v0.2.0"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary underline underline-offset-4 hover:text-primary/80"
               >
-                BPP VM 0.1.0
+                BPP VM 0.2.0
               </Link>{" "}
               ·{" "}
               <Link
