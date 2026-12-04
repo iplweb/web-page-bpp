@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo"
 import { BookingLink } from "@/components/booking-link"
 import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
@@ -23,10 +24,10 @@ import {
   Sparkles,
 } from "lucide-react"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/mozliwosci", {
   title: "Możliwości - Bibliografia Publikacji Pracowników",
   description: "Funkcje systemu BPP — katalogowanie publikacji, integracja z PBN, raporty ewaluacyjne, import danych i wiele więcej.",
-}
+})
 
 export default function FeaturesPage() {
   const features = [

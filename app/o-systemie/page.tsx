@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo"
 import { BookingLink } from "@/components/booking-link"
 import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
@@ -9,10 +10,10 @@ import { ROK_STARTU, latRozwojuBpp, odmienLata } from "@/lib/staz"
 import Link from "next/link"
 import { Server, Monitor, HardDrive, Cpu, Calendar, ChevronDown } from "lucide-react"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/o-systemie", {
   title: "O systemie - Bibliografia Publikacji Pracowników",
   description: "Architektura, wymagania techniczne i historia systemu BPP — open source do zarządzania dorobkiem naukowym jednostek badawczych.",
-}
+})
 
 const faqs = [
   {

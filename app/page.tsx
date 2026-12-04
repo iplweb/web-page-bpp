@@ -1,3 +1,5 @@
+import type { Metadata } from "next"
+import { withSeo } from "@/lib/seo"
 import { BookingLink } from "@/components/booking-link"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -9,6 +11,12 @@ import Link from "next/link"
 import { BookOpen, Users, BarChart3, Download, Upload, Network, Award, Globe, Shield, Calendar, Sparkles, ArrowRight, Search, Unlock } from "lucide-react"
 import Image from "next/image"
 import { latRozwojuBpp, odmienLata } from "@/lib/staz"
+
+export const metadata: Metadata = withSeo("/", {
+  title: "Bibliografia Publikacji Pracowników - System zarządzania publikacjami naukowymi",
+  description:
+    "Profesjonalny system informatyczny do katalogowania publikacji pracowników jednostek naukowych. Oprogramowanie open source na licencji MIT.",
+})
 
 export default function HomePage() {
   const latRozwoju = latRozwojuBpp()

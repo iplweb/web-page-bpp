@@ -1,23 +1,27 @@
 import type { MetadataRoute } from "next"
+import { SITE_URL } from "@/lib/seo"
+
+// Pages for search engines. No lastModified: a build date on every page told
+// crawlers that everything changed on every deploy.
+const PAGES: [path: string, priority: number][] = [
+  ["", 1],
+  ["/o-systemie", 0.8],
+  ["/mozliwosci", 0.8],
+  ["/metryki-ewaluacyjne", 0.9],
+  ["/kreator-wygladu", 0.8],
+  ["/bpp-cris", 0.9],
+  ["/bpp-ai", 0.9],
+  ["/wdrozenia", 0.7],
+  ["/zrodla", 0.7],
+  ["/dane-z-pbn", 0.7],
+  ["/deweloperzy", 0.6],
+  ["/demo", 0.9],
+  ["/cennik", 0.9],
+  ["/kontakt", 0.6],
+  ["/wsparcie", 0.6],
+  ["/prywatnosc", 0.3],
+]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://bpp.iplweb.pl"
-
-  return [
-    { url: baseUrl, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
-    { url: `${baseUrl}/o-systemie`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/mozliwosci`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/metryki-ewaluacyjne`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/kreator-wygladu`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/bpp-cris`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/bpp-ai`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/wdrozenia`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/zrodla`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/dane-z-pbn`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/deweloperzy`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/demo`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/cennik`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/kontakt`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/wsparcie`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
-  ]
+  return PAGES.map(([path, priority]) => ({ url: `${SITE_URL}${path}`, changeFrequency: "monthly", priority }))
 }

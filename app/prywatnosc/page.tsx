@@ -1,13 +1,13 @@
+import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { COMPANY, COMPANY_LINE } from "@/lib/company"
 
-export const metadata: Metadata = {
-  title: "Polityka prywatności",
+export const metadata: Metadata = withSeo("/prywatnosc", {
+  title: "Polityka prywatności - Bibliografia Publikacji Pracowników",
   description: "Jakie dane zbiera strona bpp.iplweb.pl, po co i jak długo je przechowujemy.",
-  alternates: { canonical: "/prywatnosc" },
-}
+})
 
 // Keep in step with what the site really loads (app/layout.tsx, components/booking-link.tsx).
 const SECTIONS: { title: string; paragraphs: string[] }[] = [

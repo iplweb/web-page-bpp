@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -8,10 +9,10 @@ import Link from "next/link"
 import Image from "next/image"
 import { Mail, ExternalLink, Headphones, MessageCircle, Star, Clock, Users, CheckCircle } from "lucide-react"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/wsparcie", {
   title: "Wsparcie - Bibliografia Publikacji Pracowników",
   description: "Wsparcie techniczne dla użytkowników systemu BPP — portal pomocy, kontakt z zespołem i umówienie rozmowy.",
-}
+})
 
 export default function SupportPage() {
   return (

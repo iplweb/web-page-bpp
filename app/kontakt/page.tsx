@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo"
 import { BookingLink } from "@/components/booking-link"
 import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
@@ -9,10 +10,10 @@ import Link from "next/link"
 import Image from "next/image"
 import { Phone, Mail, Headphones, Code, MessageSquare, Calendar } from "lucide-react"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/kontakt", {
   title: "Kontakt - Bibliografia Publikacji Pracowników",
   description: "Skontaktuj się z zespołem BPP — wsparcie techniczne, pomoc we wdrożeniu i konfiguracji systemu.",
-}
+})
 
 export default function ContactPage() {
   return (

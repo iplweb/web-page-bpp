@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -7,10 +8,10 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { InstallationTabs } from "@/components/installation-tabs"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/zrodla", {
   title: "Pobierz BPP - Bibliografia Publikacji Pracowników",
   description: "Instrukcje instalacji systemu BPP na Windows, Linuksie, macOS i w VirtualBoxie. Open source, licencja MIT.",
-}
+})
 
 export default function SourcesPage() {
   return (

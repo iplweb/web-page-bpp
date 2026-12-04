@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -7,10 +8,10 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { BookOpen, Box, Code2, ExternalLink, FileText, Github, Package, Rocket } from "lucide-react"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/deweloperzy", {
   title: "Zasoby dla deweloperów - Bibliografia Publikacji Pracowników",
   description: "Kod źródłowy BPP, repozytoria wdrożeniowe, biblioteki PBN i dokumentacja techniczna. Licencja MIT.",
-}
+})
 
 export default function DevelopersPage() {
   const resources = [

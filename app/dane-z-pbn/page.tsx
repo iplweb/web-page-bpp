@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -7,10 +8,10 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { ExternalLink } from "lucide-react"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/dane-z-pbn", {
   title: "Pobierz dane z PBN - Bibliografia Publikacji Pracowników",
   description: "Jak połączyć BPP z Polską Bibliografią Naukową i pobrać z niej publikacje, autorów, źródła i oświadczenia.",
-}
+})
 
 export default function PbnDataPage() {
   return (

@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo"
 import { BookingLink } from "@/components/booking-link"
 import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
@@ -23,11 +24,11 @@ import {
   Check,
 } from "lucide-react"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/bpp-cris", {
   title: "BPP-CRIS — zapowiedź nowych funkcji | Bibliografia Publikacji Pracowników",
   description:
     "BPP ewoluuje w pełny system informacji o nauce (CRIS): interoperacyjność z euroCRIS (CERIF-XML, OpenAIRE), repozytorium, profile naukowców, projekty i granty, potencjał badawczy i więcej. Część funkcji już działa, kolejne powstają.",
-}
+})
 
 // Statusy gotowości modułów: available = już w BPP, soon = w planach
 const statusConfig = {

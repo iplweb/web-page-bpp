@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -8,10 +9,10 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { ROK_STARTU } from "@/lib/staz"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/wdrozenia", {
   title: "Wdrożenia - Bibliografia Publikacji Pracowników",
   description: "Przykłady wdrożeń systemu BPP w polskich uczelniach i instytutach badawczych — uniwersytety, akademie i instytuty naukowe.",
-}
+})
 
 export default function WdrozeniaPage() {
   return (

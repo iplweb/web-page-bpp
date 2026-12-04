@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
@@ -9,11 +10,11 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/kreator-wygladu", {
   title: "Kreator wyglądu - Bibliografia Publikacji Pracowników",
   description:
     "Kreator wyglądu BPP: kolory, czcionki, logo i tryb ciemny dopasowane do uczelni, z podglądem na żywo i bez programisty.",
-}
+})
 
 const points = [
   {

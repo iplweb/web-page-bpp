@@ -1,3 +1,4 @@
+import { withSeo } from "@/lib/seo"
 import { BookingLink } from "@/components/booking-link"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
@@ -38,11 +39,11 @@ import {
   Network,
 } from "lucide-react"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeo("/bpp-ai", {
   title: "Sztuczna inteligencja w BPP — asystent AI przez adres /mcp | Bibliografia Publikacji Pracowników",
   description:
     "Podłącz bibliografię BPP do asystenta AI bez instalowania czegokolwiek: dopisz /mcp do adresu swojej instalacji i skorzystaj z gotowej instrukcji. Pytaj o dorobek naukowy własnymi słowami.",
-}
+})
 
 const steps = [
   {
