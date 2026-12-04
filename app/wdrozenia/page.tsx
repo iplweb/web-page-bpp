@@ -6,6 +6,7 @@ import { Building2, Users, Info, ExternalLink } from "lucide-react"
 import Image from "next/image"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { ROK_STARTU } from "@/lib/staz"
 
 export const metadata: Metadata = {
   title: "Wdrożenia - Bibliografia Publikacji Pracowników",
@@ -252,12 +253,12 @@ export default function WdrozeniaPage() {
               <div className="text-sm text-gray-600">Rodzaje instytucji</div>
             </div>
             <div className="text-center bg-card p-6 rounded-lg border card-hover">
-              <div className="text-3xl font-bold text-amber-600 mb-2">100%</div>
-              <div className="text-sm text-gray-600">Zadowolonych klientów</div>
+              <div className="text-3xl font-bold text-amber-600 mb-2">{ROK_STARTU}</div>
+              <div className="text-sm text-gray-600">Rozwijany od roku</div>
             </div>
             <div className="text-center bg-card p-6 rounded-lg border card-hover">
-              <div className="text-3xl font-bold text-amber-600 mb-2">24/7</div>
-              <div className="text-sm text-gray-600">Dostępność systemu</div>
+              <div className="text-3xl font-bold text-amber-600 mb-2">MIT</div>
+              <div className="text-sm text-gray-600">Licencja open source, bez opłat licencyjnych</div>
             </div>
           </div>
         </div>
