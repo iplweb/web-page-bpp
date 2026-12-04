@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   title: "Bibliografia Publikacji Pracowników - System zarządzania publikacjami naukowymi",
   description:
     "Profesjonalny system informatyczny do katalogowania publikacji pracowników jednostek naukowych. Oprogramowanie open source na licencji MIT.",
-  generator: "v0.app",
 }
 
 export default function RootLayout({

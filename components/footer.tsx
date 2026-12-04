@@ -1,5 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
+import { COMPANY, COMPANY_LINE } from "@/lib/company"
 
 export function Footer() {
   const rok = new Date().getFullYear()
@@ -105,6 +106,16 @@ export function Footer() {
         <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
           <p suppressHydrationWarning>
             &copy; 2004-{rok} Bibliografia Publikacji Pracowników. Oprogramowanie na licencji MIT.
+          </p>
+          <p className="mt-2">
+            {COMPANY_LINE} ·{" "}
+            <a href={`mailto:${COMPANY.email}`} className="hover:text-amber-600 transition-colors">
+              {COMPANY.email}
+            </a>{" "}
+            ·{" "}
+            <Link href="/prywatnosc" className="hover:text-amber-600 transition-colors">
+              Polityka prywatności
+            </Link>
           </p>
         </div>
       </div>

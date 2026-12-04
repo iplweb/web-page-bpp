@@ -15,7 +15,15 @@ import { Checkbox } from "@/components/ui/checkbox"
 import Link from "next/link"
 import { useState } from "react"
 import { Users, Building, Mail, CheckCircle, Calendar } from "lucide-react"
-import { sendContactForm } from "../actions/send-email"
+import { COMPANY, COMPANY_LINE } from "@/lib/company"
+
+const INSTITUTION_TYPES: Record<string, string> = {
+  university: "Uniwersytet",
+  institute: "Instytut",
+  research: "Placówka badawczo-naukowa",
+  "other-evaluated": "Inny (podlegający ewaluacji)",
+  "other-not-evaluated": "Inny (nie podlegający ewaluacji)",
+}
 
 export default function DemoPage() {
   const [formData, setFormData] = useState({
@@ -31,59 +39,34 @@ export default function DemoPage() {
     needsMigration: false,
     needsPbnMigration: false,
     hasInstitutionalLogin: false,
-    agreedToTerms: false,
   })
 
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  // Wynik wysyłki pokazujemy w formularzu zamiast blokującego alert()
-  const [status, setStatus] = useState<{ type: "success" | "error"; message: string } | null>(null)
+  const [sent, setSent] = useState(false)
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // The form sends nothing by itself: it opens the visitor's mail program with a
+  // ready message, so no third-party mail service sees the data.
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    setIsSubmitting(true)
-    setStatus(null)
-
-    try {
-      const result = await sendContactForm(formData)
-
-      if (result.success) {
-        setStatus({
-          type: "success",
-          message: "Dziękujemy za zgłoszenie! Skontaktujemy się z Państwem w ciągu 24 godzin.",
-        })
-
-        setFormData({
-          name: "",
-          email: "",
-          institution: "",
-          position: "",
-          phone: "",
-          institutionType: "",
-          plannedDeploymentDate: "",
-          description: "",
-          hasCurrentSystem: false,
-          needsMigration: false,
-          needsPbnMigration: false,
-          hasInstitutionalLogin: false,
-          agreedToTerms: false,
-        })
-      } else {
-        setStatus({
-          type: "error",
-          message:
-            result.error ||
-            "Wystąpił błąd podczas wysyłania formularza. Spróbuj ponownie lub skontaktuj się z nami bezpośrednio.",
-        })
-      }
-    } catch (error) {
-      console.error("Form submission error:", error)
-      setStatus({
-        type: "error",
-        message: "Wystąpił błąd podczas wysyłania formularza. Spróbuj ponownie lub skontaktuj się z nami bezpośrednio.",
-      })
-    } finally {
-      setIsSubmitting(false)
-    }
+    const yes = (value: boolean) => (value ? "tak" : "nie")
+    const body = [
+      `Imię i nazwisko: ${formData.name}`,
+      `E-mail: ${formData.email}`,
+      `Uczelnia/instytucja: ${formData.institution}`,
+      formData.position && `Stanowisko: ${formData.position}`,
+      formData.phone && `Telefon: ${formData.phone}`,
+      formData.institutionType && `Typ instytucji: ${INSTITUTION_TYPES[formData.institutionType] ?? formData.institutionType}`,
+      formData.plannedDeploymentDate && `Planowany termin wdrożenia: ${formData.plannedDeploymentDate}`,
+      `Obecnie inny system do publikacji: ${yes(formData.hasCurrentSystem)}`,
+      `Migracja danych z obecnego systemu: ${yes(formData.needsMigration)}`,
+      `Migracja z PBN: ${yes(formData.needsPbnMigration)}`,
+      `Logowanie instytucjonalne: ${yes(formData.hasInstitutionalLogin)}`,
+      formData.description && `\nDodatkowe informacje:\n${formData.description}`,
+    ]
+      .filter(Boolean)
+      .join("\n")
+    const subject = `BPP: wniosek o serwis demo — ${formData.institution}`
+    window.location.href = `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setSent(true)
   }
 
   const handleInputChange = (field: string, value: string | boolean) => {
@@ -319,36 +302,42 @@ export default function DemoPage() {
                         </Label>
                       </div>
 
-                      <div className="flex items-center space-x-2">
-                        <Checkbox
-                          id="agreedToTerms"
-                          checked={formData.agreedToTerms}
-                          onCheckedChange={(checked) => handleInputChange("agreedToTerms", checked as boolean)}
-                          required
-                        />
-                        <Label htmlFor="agreedToTerms" className="text-sm">
-                          Zgadzam się na przetwarzanie danych osobowych w celu kontaktu *
-                        </Label>
-                      </div>
                     </div>
 
-                    <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+                    <Button type="submit" size="lg" className="w-full">
                       <Mail className="mr-2 h-4 w-4" />
-                      {isSubmitting ? "Wysyłanie..." : "Wyślij wniosek o demo"}
+                      Przygotuj wiadomość e-mail
                     </Button>
 
                     <div aria-live="polite">
-                      {status && (
-                        <p
-                          className={`rounded-lg border p-3 text-sm ${
-                            status.type === "success"
-                              ? "border-green-200 bg-green-50 text-green-800"
-                              : "border-red-200 bg-red-50 text-red-800"
-                          }`}
-                        >
-                          {status.message}
+                      {sent && (
+                        <p className="rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-800">
+                          Otworzyliśmy Twój program pocztowy z gotową wiadomością. Wyślij ją, a skontaktujemy się z Państwem.
+                          Jeśli program się nie otworzył, napisz na{" "}
+                          <a href={`mailto:${COMPANY.email}`} className="underline">
+                            {COMPANY.email}
+                          </a>
+                          .
                         </p>
                       )}
+                    </div>
+
+                    <div className="rounded-lg border bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
+                      <p className="font-medium text-foreground">Informacja o danych osobowych</p>
+                      <p className="mt-1">
+                        Formularz nic nie wysyła sam: przygotowuje wiadomość w Twoim programie pocztowym. Administratorem
+                        danych z wysłanej wiadomości jest {COMPANY_LINE}. Wykorzystujemy je, aby przygotować serwis demo
+                        i odpowiedzieć (art. 6 ust. 1 lit. b RODO) oraz utrzymywać kontakt z instytucją (art. 6 ust. 1
+                        lit. f RODO). Wiadomość trafia do skrzynki obsługiwanej przez Google (Google Workspace); dane
+                        mogą być przetwarzane poza EOG z zabezpieczeniami przewidzianymi w RODO. Jeśli nie zawrzemy
+                        umowy, usuwamy korespondencję po 12 miesiącach. Masz prawo dostępu do danych, ich sprostowania,
+                        usunięcia, ograniczenia przetwarzania, przeniesienia i sprzeciwu oraz skargi do Prezesa UODO.
+                        Podanie danych jest dobrowolne, ale bez adresu e-mail nie odpowiemy. Więcej w{" "}
+                        <Link href="/prywatnosc" className="underline">
+                          polityce prywatności
+                        </Link>
+                        .
+                      </p>
                     </div>
                   </form>
                 </CardContent>
