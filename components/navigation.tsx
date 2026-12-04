@@ -81,6 +81,7 @@ const navigation: NavEntry[] = [
     items: [
       { name: "Demo", href: "/demo", description: "Wypróbuj system lub zamów serwis demo" },
       { name: "Cennik", href: "/cennik", description: "Jaki masz budżet na BPP?" },
+      { name: "Przetargi i wnioski", href: "/przetargi", description: "Wzór opisu zamówienia, kryteria, fragmenty do wniosków" },
     ],
   },
 ]

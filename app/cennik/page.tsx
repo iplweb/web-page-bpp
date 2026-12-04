@@ -509,6 +509,14 @@ export default function CennikPage() {
                     <p className="mb-2 text-sm font-medium">Do wklejenia:</p>
                     <blockquote className="rounded-lg border bg-muted/50 p-4">{UNKNOWN.paste}</blockquote>
                   </div>
+                  <p className="text-sm text-muted-foreground text-pretty">
+                    Piszesz opis przedmiotu zamówienia albo wniosek o finansowanie? Wzór do wypełnienia i gotowe
+                    fragmenty są na stronie{" "}
+                    <Link href="/przetargi" className="text-amber-700 underline underline-offset-4 hover:text-amber-800">
+                      Przetargi i wnioski
+                    </Link>
+                    .
+                  </p>
                   <div className="flex flex-wrap items-center justify-center gap-3">
                     <Button size="lg" onClick={copy}>
                       Kopiuj

@@ -17,6 +17,7 @@ const PAGES: [path: string, priority: number][] = [
   ["/deweloperzy", 0.6],
   ["/demo", 0.9],
   ["/cennik", 0.9],
+  ["/przetargi", 0.8],
   ["/kontakt", 0.6],
   ["/wsparcie", 0.6],
   ["/prywatnosc", 0.3],
