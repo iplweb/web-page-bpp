@@ -3,9 +3,10 @@
 import { useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Check, Phone, X } from "lucide-react"
+import { Check, FileDown, Phone, X } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { COMPANY, COMPANY_LINE } from "@/lib/company"
 import { ExitPopup } from "./exit-popup"
 import { BookingLink } from "@/components/booking-link"
 import { Badge } from "@/components/ui/badge"
@@ -401,6 +402,48 @@ function Samples({ samples, eager = false }: { samples: NonNullable<Tier["sample
   )
 }
 
+// What "Save as PDF" prints: the chosen estimate alone, dated, with the seller and the disclaimer.
+function PrintedEstimate({ budget, isMax, tier, unknown }: { budget: number; isMax: boolean; tier: Tier; unknown: boolean }) {
+  const today = new Date().toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" })
+  return (
+    <div className="hidden p-8 text-sm text-black print:block">
+      <h1 className="text-2xl font-bold">Bibliografia Publikacji Pracowników (BPP): szacunek kosztów</h1>
+      <p className="mt-2">
+        Data wyliczenia: {today}. Sprzedawca: {COMPANY_LINE}, {COMPANY.email}.
+      </p>
+      <p className="mt-6 text-lg font-semibold">
+        {unknown ? "Budżet: do ustalenia, do planu 30 000–50 000 zł netto rocznie" : `Budżet roczny: ${zl(budget)}${isMax ? " lub więcej" : ""} netto`}
+      </p>
+      <h2 className="mt-4 text-lg font-semibold">{unknown ? UNKNOWN.title : tier.title}</h2>
+      <p className="mt-1">{unknown ? UNKNOWN.lead : tier.lead}</p>
+      {unknown ? (
+        <>
+          <p className="mt-3">{UNKNOWN.body}</p>
+          <ul className="mt-2 list-disc pl-5">
+            {UNKNOWN.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+          <p className="mt-4 font-semibold">Tekst do planu zamówień:</p>
+          <p className="mt-1">{UNKNOWN.paste}</p>
+        </>
+      ) : (
+        <ul className="mt-3 list-disc pl-5">
+          {tier.points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-6">Oprogramowanie BPP jest bezpłatne (licencja MIT). Kwota dotyczy instalacji, wdrożenia, opieki i pomocy.</p>
+      <p className="mt-6 text-xs">
+        Kwoty orientacyjne, rocznie, netto + VAT wg obowiązującej stawki (w okresie zwolnienia z VAT brutto = netto).
+        Wyliczenie ma charakter informacyjny i nie stanowi oferty w rozumieniu art. 66 § 1 Kodeksu cywilnego. Źródło:
+        https://bpp.iplweb.pl/cennik
+      </p>
+    </div>
+  )
+}
+
 export default function CennikPage() {
   const [index, setIndex] = useState(START)
   const [unknown, setUnknown] = useState(false)
@@ -427,9 +470,11 @@ export default function CennikPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navigation />
+      <div className="print:hidden">
+        <Navigation />
+      </div>
 
-      <main className="flex-1">
+      <main className="flex-1 print:hidden">
         <div className="container mx-auto max-w-4xl px-4 py-12">
           <div className="mb-8 text-center">
             <Badge variant="secondary" className="mb-4">
@@ -582,6 +627,17 @@ export default function CennikPage() {
             </CardContent>
           </Card>
 
+          <div className="-mt-4 mb-10 flex flex-col items-center gap-2 text-center">
+            <Button variant="outline" onClick={() => window.print()}>
+              <FileDown className="mr-2 h-4 w-4" />
+              Zapisz szacunek jako PDF
+            </Button>
+            <p className="max-w-xl text-sm text-muted-foreground text-pretty">
+              Do dokumentacji szacowania wartości zamówienia albo budżetu wniosku: wydruk z datą, wybraną kwotą i
+              zakresem. W oknie drukowania wybierz „Zapisz jako PDF”.
+            </p>
+          </div>
+
           <section className="mb-12 rounded-lg border bg-muted/50 p-6 text-center sm:p-8">
             <h2 className="mb-3 text-2xl font-bold text-balance sm:text-3xl">Każda uczelnia pracuje inaczej</h2>
             <p className="mx-auto mb-6 max-w-3xl text-pretty">
@@ -638,7 +694,10 @@ export default function CennikPage() {
         </div>
       </main>
 
-      <Footer />
+      <div className="print:hidden">
+        <Footer />
+      </div>
+      <PrintedEstimate budget={budget} isMax={isMax} tier={tier} unknown={unknown} />
       <HiddenScreenshots />
       <ExitPopup />
     </div>

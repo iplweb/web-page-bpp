@@ -322,3 +322,12 @@ button:active {
 header a.no-animation:hover {
   transform: none !important;
 }
+
+/* Printing the pricing estimate: no help widget on the page. */
+@media print {
+  #freshworks-container,
+  #freshworks-frame,
+  #launcher-frame {
+    display: none !important;
+  }
+}

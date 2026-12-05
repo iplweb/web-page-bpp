@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { COMPANY } from "@/lib/company"
+import { TimelineSection } from "@/components/timeline-section"
 import { FRAGMENTS, OPZ, OPZ_FIELD_GROUPS, OPZ_TITLE, PITFALLS, type OpzField } from "./content"
 
 const EMAIL = COMPANY.email
@@ -80,6 +81,8 @@ const TOC = [
   ["#pulapki", "Na co uważać w kryteriach"],
   ["#wartosc", "Szacowanie wartości zamówienia"],
   ["#wnioski", "Fragmenty do wniosków"],
+  ["#harmonogram", "Harmonogram wdrożenia"],
+  ["/kwestionariusz", "Kwestionariusz wdrożeniowy"],
   ["/demo", "Zapytanie o demo i wdrożenie"],
 ]
 
@@ -201,7 +204,7 @@ export default function PrzetargiPage() {
                 samodzielnie i sprawdźcie z działem zamówień albo prawnikiem.
               </p>
               <p className="mt-2">
-                Jeśli przed postępowaniem korzystacie z naszej pomocy (wycena, rozmowa o zakresie, serwis demo),
+                Jeśli przed postępowaniem korzystacie z naszej pomocy (wycena, kwestionariusz, rozmowa o zakresie, serwis demo),
                 odnotujcie to w dokumentacji i przekażcie te same informacje wszystkim wykonawcom (art. 85 Pzp).
               </p>
             </aside>
@@ -317,8 +320,11 @@ export default function PrzetargiPage() {
                 >
                   {EMAIL}
                 </a>
-                . Najszybciej pójdzie, gdy w wiadomości opiszecie obecny system, liczbę rekordów i instytucji oraz
-                oczekiwany termin.
+                . Najszybciej pójdzie z wypełnionym{" "}
+                <Link href="/kwestionariusz" className="text-amber-700 underline underline-offset-4 hover:text-amber-800">
+                  kwestionariuszem wdrożeniowym
+                </Link>
+                .
               </p>
             </div>
           </section>
@@ -344,6 +350,10 @@ export default function PrzetargiPage() {
               ))}
             </div>
           </section>
+
+          <div className={section}>
+            <TimelineSection />
+          </div>
         </div>
 
       </main>
