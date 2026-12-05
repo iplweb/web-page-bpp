@@ -7,9 +7,15 @@ import { Loader2, X } from "lucide-react"
 // Shared between iplweb websites (web-page-bpp, web-page-iplweb, web-page-dspace,
 // web-page-ai) — keep the copies identical.
 
-// Short, stable link (302 on dev.iplweb.pl, see iplweb.pl-site) — used when the
-// overlay can't open: no JS, middle/ctrl-click, "copy link".
+// Short, stable links (302 on dev.iplweb.pl, see iplweb.pl-site) — used when the
+// overlay can't open: no JS, middle/ctrl-click, "copy link". "spotkanie" only
+// means "meeting" in Polish, so every other language gets the English one.
 export const BOOKING_URL = "https://spotkanie.iplweb.pl"
+export const BOOKING_URL_EN = "https://meeting.iplweb.pl"
+
+/** Short booking link for a page language (Google `hl` code); no language = Polish. */
+export const bookingUrl = (language?: string) =>
+  !language || language.toLowerCase().startsWith("pl") ? BOOKING_URL : BOOKING_URL_EN
 
 // Google Calendar appointment schedule; `gv=true` is the embeddable view that
 // Google's own scheduling-button script loads in its popup.
@@ -90,7 +96,7 @@ export function useBookingDialog({ title = "Umów spotkanie", close = "Zamknij",
   return [open, dialog] as const
 }
 
-/** Plain left-click opens the overlay; new-tab gestures and no-JS follow BOOKING_URL. */
+/** Plain left-click opens the overlay; new-tab gestures and no-JS follow bookingUrl(). */
 export function isPlainClick(event: React.MouseEvent) {
   return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
 }
@@ -104,7 +110,7 @@ export function BookingLink({ onClick, children, labels, ...props }: BookingLink
   return (
     <>
       <a
-        href={BOOKING_URL}
+        href={bookingUrl(labels?.language)}
         target="_blank"
         rel="noopener noreferrer"
         onClick={(event) => {
