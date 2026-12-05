@@ -74,7 +74,7 @@ function readOpz(): OpzValues {
 }
 
 const fieldClass =
-  "mt-1.5 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground transition-colors focus:border-amber-600"
+  "mt-1.5 w-full rounded-md border border-neutral-400 bg-white px-3 py-2 text-sm text-foreground transition-colors focus:border-amber-600"
 
 const TOC = [
   ["#opz", "Wzór opisu przedmiotu zamówienia"],

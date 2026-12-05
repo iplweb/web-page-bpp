@@ -57,7 +57,7 @@ function readStored(): Answers {
 }
 
 const inputClass =
-  "mt-2 w-full rounded-md border border-input bg-background px-3 py-2.5 text-foreground transition-colors focus:border-amber-600"
+  "mt-2 w-full rounded-md border border-neutral-400 bg-white px-3 py-2.5 text-foreground transition-colors focus:border-amber-600"
 
 export default function KwestionariuszPage() {
   const t = T
