@@ -64,10 +64,13 @@ const STEPS: Step[] = [
   },
 ]
 
-export function TimelineSection() {
+export function TimelineSection({ heading = "h2" }: { heading?: "h1" | "h2" }) {
+  const Heading = heading
   return (
     <section id="harmonogram" className="scroll-mt-24">
-      <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">Jak przebiega wdrożenie</h2>
+      <Heading className={heading === "h1" ? "text-4xl font-bold text-foreground text-balance" : "text-2xl font-semibold text-foreground sm:text-3xl"}>
+        Jak przebiega wdrożenie
+      </Heading>
       <p className="mt-4 max-w-[75ch] leading-relaxed text-muted-foreground">
         Typowy harmonogram nowej instalacji BPP. Część kroków idzie równolegle, a terminy liczymy od chwili, gdy mamy to,
         czego potrzebujemy od Was.

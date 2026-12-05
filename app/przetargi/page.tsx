@@ -5,7 +5,6 @@ import Link from "next/link"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { COMPANY } from "@/lib/company"
-import { TimelineSection } from "@/components/timeline-section"
 import { FRAGMENTS, OPZ, OPZ_FIELD_GROUPS, OPZ_TITLE, PITFALLS, type OpzField } from "./content"
 
 const EMAIL = COMPANY.email
@@ -81,7 +80,7 @@ const TOC = [
   ["#pulapki", "Na co uważać w kryteriach"],
   ["#wartosc", "Szacowanie wartości zamówienia"],
   ["#wnioski", "Fragmenty do wniosków"],
-  ["#harmonogram", "Harmonogram wdrożenia"],
+  ["/harmonogram", "Harmonogram wdrożenia"],
   ["/kwestionariusz", "Kwestionariusz wdrożeniowy"],
   ["/demo", "Zapytanie o demo i wdrożenie"],
 ]
@@ -350,10 +349,6 @@ export default function PrzetargiPage() {
               ))}
             </div>
           </section>
-
-          <div className={section}>
-            <TimelineSection />
-          </div>
         </div>
 
       </main>
