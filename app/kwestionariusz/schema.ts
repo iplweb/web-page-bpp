@@ -1,8 +1,11 @@
 // Questionnaire structure. Labels live in content.ts.
 
+// `when`: the field is asked only if another field's answer is one of `is`.
+export type When = { field: string; is: string[] }
+
 export type Field =
-  | { id: string; kind: "text" | "email" | "tel" | "textarea"; required?: boolean }
-  | { id: string; kind: "radio" | "checkbox"; options: string[]; required?: never }
+  | { id: string; kind: "text" | "email" | "tel" | "textarea"; required?: boolean; when?: When }
+  | { id: string; kind: "radio" | "checkbox"; options: string[]; required?: never; when?: When }
 
 export type Section = { id: string; fields: Field[] }
 
@@ -24,9 +27,9 @@ export const SECTIONS: Section[] = [
   {
     id: "current",
     fields: [
-      { id: "currentKind", kind: "radio", options: ["oldBpp", "otherSystem", "spreadsheets", "nothing"] },
-      { id: "currentSystem", kind: "text" },
-      { id: "records", kind: "radio", options: ["lt10k", "k10to50", "k50to200", "gt200k", "unknown"] },
+      { id: "currentKind", kind: "radio", options: ["pbnOnly", "otherSystem", "spreadsheets", "nothing"] },
+      { id: "currentSystem", kind: "text", when: { field: "currentKind", is: ["otherSystem"] } },
+      { id: "records", kind: "radio", options: ["lt10k", "k10to50", "k50to200", "gt200k", "unknown"], when: { field: "currentKind", is: ["pbnOnly", "otherSystem", "spreadsheets"] } },
       { id: "staff", kind: "radio", options: ["lt200", "s200to1000", "gt1000", "unknown"] },
     ],
   },
@@ -68,3 +71,6 @@ export const SECTIONS: Section[] = [
 ]
 
 export type Answers = Record<string, string | string[]>
+
+export const isAsked = (field: Field, answers: Answers) =>
+  !field.when || field.when.is.includes(String(answers[field.when.field] ?? ""))

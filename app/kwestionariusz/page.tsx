@@ -7,7 +7,7 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { COMPANY } from "@/lib/company"
 import { T } from "./content"
-import { SECTIONS, type Answers, type Field } from "./schema"
+import { SECTIONS, isAsked, type Answers, type Field } from "./schema"
 
 type QuestionnaireContent = typeof T
 const EMAIL = COMPANY.email
@@ -24,6 +24,7 @@ function summary(answers: Answers, t: QuestionnaireContent) {
   const lines = [t.heading, new Date().toISOString().slice(0, 10), ""]
   for (const section of SECTIONS) {
     const answered = section.fields
+      .filter((field) => isAsked(field, answers))
       .map((field) => [t.fields[field.id], answerText(field, answers[field.id], t)] as const)
       .filter(([, text]) => text)
     if (answered.length === 0) continue
@@ -132,6 +133,7 @@ export default function KwestionariuszPage() {
   }
 
   const renderField = (field: Field) => {
+    if (!isAsked(field, answers)) return null
     const label = t.fields[field.id]
     if (field.kind === "radio" || field.kind === "checkbox") {
       const selected = answers[field.id]
