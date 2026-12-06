@@ -9,6 +9,7 @@ import { Footer } from "@/components/footer"
 import { COMPANY, COMPANY_LINE } from "@/lib/company"
 import { ExitPopup } from "./exit-popup"
 import { BookingLink } from "@/components/booking-link"
+import { KosztCalkowity } from "@/components/koszt-calkowity"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card"
@@ -242,7 +243,7 @@ const TIERS: Tier[] = [
     title: "Schowaj resztę.",
     lead: "Na samo BPP z DSpace tyle nie potrzeba. Na większy projekt: porozmawiajmy.",
     body: [
-      "Pytamy o budżet, żeby wiedzieć, co zaproponować. Cena i tak zależy od zakresu prac. Resztę wydaj na subskrypcję Web of Science, z której API BPP rzecz jasna potrafi zrobić użytek: pobiera na przykład liczby cytowań. Albo na inne bazy, których potrzebują Twoi naukowcy.",
+      "Pytamy o budżet, żeby wiedzieć, co zaproponować. Cena i tak zależy od zakresu prac. Resztę wydaj na bazy, których potrzebują Twoi naukowcy.",
       "Co innego, gdy masz w planach coś większego: kilka uczelni naraz, przeniesienie danych z wielu systemów, nietypową integrację. Wtedy umów rozmowę i opowiedz, o co chodzi.",
     ],
     points: [
@@ -263,7 +264,7 @@ const UNKNOWN = {
     "Przy ewaluacji: metryki autorów i jednostek, sloty, liczba N, optymalizacja wyboru prac",
     "Przy raportach i zestawieniach dla władz uczelni, wydziałów i kierowników jednostek",
     "Przy PBN: wysyłka prac i oświadczeń, pobieranie danych, porównywanie rozbieżności",
-    "Przy imporcie danych z POL-onu, list ministerialnych, Crossrefa i Web of Science oraz logowaniu uczelnianym",
+    "Przy imporcie danych z POL-onu, list ministerialnych, Crossrefa i Web of Science (wymaga subskrypcji instytucji) oraz logowaniu uczelnianym",
     "Kopie zapasowe, regularne aktualizacje i szkolenia dla bibliotekarzy",
     "Podłączenie asystenta AI do bibliografii (bliżej 50 tys.)",
   ],
@@ -637,6 +638,19 @@ export default function CennikPage() {
               zakresem. W oknie drukowania wybierz „Zapisz jako PDF”.
             </p>
           </div>
+
+          <section id="koszt-calkowity" className="mb-12 scroll-mt-24">
+            <h2 className="mb-3 text-center text-3xl font-bold text-balance">Koszt całkowity na 3–5 lat</h2>
+            <p className="mx-auto mb-6 max-w-3xl text-center text-muted-foreground text-pretty">
+              Do budżetu wniosku albo planu zamówień: wybierz okres i wariant, dopisz koszt serwera i skopiuj gotowy
+              tekst.
+            </p>
+            <Card>
+              <CardContent className="pt-6">
+                <KosztCalkowity />
+              </CardContent>
+            </Card>
+          </section>
 
           <section className="mb-12 rounded-lg border bg-muted/50 p-6 text-center sm:p-8">
             <h2 className="mb-3 text-2xl font-bold text-balance sm:text-3xl">Każda uczelnia pracuje inaczej</h2>

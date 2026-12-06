@@ -41,3 +41,21 @@ export const OPCJE: Opcja[] = [
 ]
 
 export const zaokraglij = (gb: number, krok: number) => Math.ceil(gb / krok) * krok
+
+/** Stan początkowy kalkulatora na /wymagania: średnia baza, 2 GB plików zgłoszeń, bez dodatków. */
+export const BAZA_DOMYSLNA = "srednia"
+export const PLIKI_DOMYSLNIE = 2
+
+/** Dysk (GB): minimum i zalecany z zapasem na kolejne lata. */
+export function wymaganiaDysku(bazaGb: number, plikiGb: number, dyskDodatki = 0) {
+  const dyskBaza = bazaGb * (1 + KOPIE_LOKALNE * KOMPRESJA_KOPII_BAZY)
+  const dyskPliki = plikiGb * (1 + KOPIE_LOKALNE)
+  const min = zaokraglij(DYSK_BAZOWY + dyskBaza + dyskPliki + dyskDodatki, 10)
+  return { min, zalecany: zaokraglij(min * 1.5, 10) }
+}
+
+/** Zalecany dysk w stanie początkowym kalkulatora (np. domyślna wartość w opisie zamówienia). */
+export function dyskZalecany() {
+  const baza = ROZMIARY_BAZY.find((b) => b.id === BAZA_DOMYSLNA) ?? ROZMIARY_BAZY[1]
+  return wymaganiaDysku(baza.gb, PLIKI_DOMYSLNIE).zalecany
+}

@@ -9,6 +9,8 @@
 // choice field has a given value ("server=Zamawiający").
 // Requirements are described by function, never by product name.
 
+import { RAM, dyskZalecany } from "@/lib/wymagania"
+
 export type OpzField = {
   id: string
   label: string
@@ -17,6 +19,8 @@ export type OpzField = {
   options?: string[]
   initial?: string | boolean
   when?: string
+  /** Link next to the label, e.g. to the requirements calculator. */
+  link?: { href: string; text: string }
 }
 
 export type OpzItem = { text: string; when?: string }
@@ -24,6 +28,10 @@ export type OpzBlock = { title: string; items: OpzItem[]; when?: string }
 
 export const OPZ_TITLE =
   "Opis przedmiotu zamówienia: wdrożenie i utrzymanie systemu do ewidencji publikacji pracowników"
+
+// RAM and disk start at the recommended values of the /wymagania calculator in its
+// default state (medium database, no extra features).
+const POLICZ = { href: "/wymagania", text: "Policz wymagania" }
 
 // Initial values only where the site states them (/o-systemie: server); everything
 // institution-specific starts empty.
@@ -59,8 +67,8 @@ export const OPZ_FIELD_GROUPS: { title: string; fields: OpzField[] }[] = [
         options: ["Zamawiający", "Wykonawca (hosting)"],
         initial: "Zamawiający",
       },
-      { id: "ram", label: "RAM (GB)", kind: "text", initial: "16", when: "server=Zamawiający" },
-      { id: "disk", label: "Dysk (GB)", kind: "text", initial: "64", when: "server=Zamawiający" },
+      { id: "ram", label: "RAM (GB)", kind: "text", initial: String(RAM.zalecane), when: "server=Zamawiający", link: POLICZ },
+      { id: "disk", label: "Dysk (GB)", kind: "text", initial: String(dyskZalecany()), when: "server=Zamawiający", link: POLICZ },
       { id: "backups", label: "Kopie zapasowe", kind: "choice", options: ["codziennie", "co tydzień"], initial: "codziennie" },
     ],
   },

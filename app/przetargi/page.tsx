@@ -156,6 +156,14 @@ export default function PrzetargiPage() {
         <label htmlFor={id} className="text-sm font-medium text-foreground">
           {field.label}
         </label>
+        {field.link && (
+          <Link
+            href={field.link.href}
+            className="ml-2 text-sm text-amber-700 underline underline-offset-4 hover:text-amber-800"
+          >
+            {field.link.text}
+          </Link>
+        )}
         {field.kind === "choice" ? (
           <select
             id={id}
@@ -317,7 +325,14 @@ export default function PrzetargiPage() {
                   cenniku
                 </Link>{" "}
                 przesuńcie suwak budżetu. Jeśli nie wiecie jeszcze, czego będziecie potrzebować, jest tam gotowy tekst do
-                wklejenia do planu. To szacunek orientacyjny.
+                wklejenia do planu. Koszt na 3–5 lat, z serwerem, policzy{" "}
+                <Link
+                  href="/cennik#koszt-calkowity"
+                  className="text-amber-700 underline underline-offset-4 hover:text-amber-800"
+                >
+                  kalkulator kosztu całkowitego
+                </Link>
+                . To szacunek orientacyjny.
               </p>
               <p>
                 Jeśli potrzebna jest oferta do rozeznania rynku, napiszcie na{" "}

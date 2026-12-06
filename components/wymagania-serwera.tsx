@@ -5,13 +5,14 @@ import Link from "next/link"
 import { Check, Copy } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
+  BAZA_DOMYSLNA,
   DYSK_BAZOWY,
-  KOMPRESJA_KOPII_BAZY,
   KOPIE_LOKALNE,
   OPCJE,
+  PLIKI_DOMYSLNIE,
   RAM,
   ROZMIARY_BAZY,
-  zaokraglij,
+  wymaganiaDysku,
 } from "@/lib/wymagania"
 
 const fmt = (gb: number) => gb.toLocaleString("pl-PL", { maximumFractionDigits: 1 })
@@ -19,8 +20,8 @@ const fmt = (gb: number) => gb.toLocaleString("pl-PL", { maximumFractionDigits: 
 /** Wymagania serwera przeliczane z wielkości bazy, plików zgłoszeń i funkcji dodatkowych. */
 export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] }) {
   const [wybrane, setWybrane] = useState<string[]>(zaznaczone)
-  const [bazaId, setBazaId] = useState("srednia")
-  const [pliki, setPliki] = useState(2)
+  const [bazaId, setBazaId] = useState(BAZA_DOMYSLNA)
+  const [pliki, setPliki] = useState(PLIKI_DOMYSLNIE)
   const [skopiowano, setSkopiowano] = useState(false)
 
   const baza = ROZMIARY_BAZY.find((b) => b.id === bazaId) ?? ROZMIARY_BAZY[1]
@@ -28,10 +29,7 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
   const ramDodatki = dodatki.reduce((s, o) => s + o.ram, 0)
   const dyskDodatki = dodatki.reduce((s, o) => s + o.dysk, 0)
 
-  const dyskBaza = baza.gb * (1 + KOPIE_LOKALNE * KOMPRESJA_KOPII_BAZY)
-  const dyskPliki = pliki * (1 + KOPIE_LOKALNE)
-  const dyskMin = zaokraglij(DYSK_BAZOWY + dyskBaza + dyskPliki + dyskDodatki, 10)
-  const dyskZalecany = zaokraglij(dyskMin * 1.5, 10)
+  const { min: dyskMin, zalecany: dyskZalecany } = wymaganiaDysku(baza.gb, pliki, dyskDodatki)
   const ramMin = RAM.min + ramDodatki
   const ramZalecane = RAM.zalecane + ramDodatki
 
