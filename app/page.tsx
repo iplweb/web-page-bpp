@@ -285,8 +285,8 @@ export default function HomePage() {
                 <div className="text-muted-foreground">licencja open source</div>
               </div>
               <div className="bg-card p-8 rounded-lg border card-hover">
-                <div className="text-4xl font-bold text-primary mb-2">100%</div>
-                <div className="text-muted-foreground">darmowy</div>
+                <div className="text-4xl font-bold text-primary mb-2">0 zł</div>
+                <div className="text-muted-foreground">za licencję</div>
               </div>
               <div className="bg-card p-8 rounded-lg border card-hover">
                 <div className="text-4xl font-bold text-primary mb-2">7+</div>

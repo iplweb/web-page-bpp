@@ -13,6 +13,8 @@ import {
   RAM,
   ROZMIARY_BAZY,
   wymaganiaDysku,
+  CPU,
+  fmtPkt,
 } from "@/lib/wymagania"
 
 const fmt = (gb: number) => gb.toLocaleString("pl-PL", { maximumFractionDigits: 1 })
@@ -36,7 +38,8 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
   const tekst = [
     "Wymagania serwera dla systemu BPP (Bibliografia Publikacji Pracowników)",
     "",
-    "System operacyjny: Ubuntu GNU/Linux 64-bit (zalecany); BPP działa w kontenerach Docker, więc także na innych systemach z Dockerem",
+    "System operacyjny: Ubuntu GNU/Linux 64-bit (zalecany); BPP działa w kontenerach Docker, więc także na innych systemach z Dockerem (Windows: wdrożenie i utrzymanie droższe)",
+    `Procesor: minimum ${CPU.min} rdzenie (vCPU) i ${fmtPkt(CPU.passmarkMin)} pkt w teście PassMark CPU Mark, zalecane ${CPU.zalecane} rdzeni i ${fmtPkt(CPU.passmarkZalecane)} pkt`,
     `Pamięć RAM: minimum ${ramMin} GB, zalecane ${ramZalecane} GB lub więcej`,
     `Dysk: minimum ${dyskMin} GB, zalecane ${dyskZalecany} GB`,
     "",
@@ -63,6 +66,7 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
         <div className="rounded-md bg-muted/40 p-4">
           <h4 className="mb-2 text-sm font-semibold">Minimalne</h4>
           <ul className="space-y-1 text-sm text-muted-foreground">
+            <li>• procesor: {CPU.min} rdzenie (vCPU), PassMark CPU Mark ≥ {fmtPkt(CPU.passmarkMin)} pkt</li>
             <li>• {ramMin} GB RAM</li>
             <li>• {dyskMin} GB przestrzeni dyskowej</li>
           </ul>
@@ -70,6 +74,7 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
         <div className="rounded-md bg-muted/40 p-4">
           <h4 className="mb-2 text-sm font-semibold">Zalecane</h4>
           <ul className="space-y-1 text-sm text-muted-foreground">
+            <li>• procesor: {CPU.zalecane} rdzeni (vCPU), PassMark CPU Mark ≥ {fmtPkt(CPU.passmarkZalecane)} pkt</li>
             <li>• {ramZalecane} GB RAM lub więcej</li>
             <li>• {dyskZalecany} GB przestrzeni dyskowej (zapas na kolejne lata)</li>
             <li>• dla najlepszej wydajności baza danych i aplikacja mogą stać na dwóch osobnych maszynach</li>

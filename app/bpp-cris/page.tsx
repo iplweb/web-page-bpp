@@ -25,7 +25,7 @@ import {
 } from "lucide-react"
 
 export const metadata: Metadata = withSeo("/bpp-cris", {
-  title: "BPP-CRIS — zapowiedź nowych funkcji | Bibliografia Publikacji Pracowników",
+  title: "BPP-CRIS — system informacji o nauce | Bibliografia Publikacji Pracowników",
   description:
     "BPP ewoluuje w pełny system informacji o nauce (CRIS): interoperacyjność z euroCRIS (CERIF-XML, OpenAIRE), repozytorium, profile naukowców, projekty i granty, potencjał badawczy i więcej. Część funkcji już działa, kolejne powstają.",
 })
@@ -134,7 +134,7 @@ export default function BppCrisPage() {
           <div className="container mx-auto max-w-3xl">
             <Badge variant="secondary" className="mb-6 animate-fade-in">
               <Sparkles className="mr-1 inline h-3.5 w-3.5" />
-              Zapowiedź · w rozwoju
+              System klasy CRIS
             </Badge>
             <h1 className="text-4xl md:text-5xl font-bold mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
               BPP staje się <span className="text-primary">BPP-CRIS</span>

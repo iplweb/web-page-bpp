@@ -121,7 +121,7 @@ export default function AboutPage() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-sm">REST API</h4>
-                    <p className="text-xs text-muted-foreground">publiczne API JSON, tylko do odczytu, z wyszukiwaniem</p>
+                    <p className="text-xs text-muted-foreground">API JSON: wyszukiwanie, odczyt i — po włączeniu — redagowanie</p>
                   </div>
                 </div>
 

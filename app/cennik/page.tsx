@@ -658,6 +658,9 @@ export default function CennikPage() {
               Progi to punkt wyjścia. Zapytamy, jak pracujecie, co już macie i co zrobi Wasz dział IT, a potem dopasujemy
               zakres, terminy i sposób rozliczenia. Nie płacicie za to, czego nie potrzebujecie.
             </p>
+            <p className="mx-auto mb-6 max-w-3xl text-sm text-muted-foreground text-pretty">
+              Nie macie własnego serwera? Na życzenie uruchomimy BPP na naszym serwerze w UE — hosting wyceniamy osobno.
+            </p>
             <ActionButton action="book" primary />
           </section>
 

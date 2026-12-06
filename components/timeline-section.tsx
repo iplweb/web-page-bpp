@@ -47,7 +47,7 @@ const STEPS: Step[] = [
   {
     title: "Testy i szkolenia",
     time: "1–2 tygodnie",
-    we: "Szkolenie bibliotekarzy i administratorów, dokumentacja, poprawki po testach.",
+    we: "Szkolenie bibliotekarzy i administratorów (w zakresie umowy), dokumentacja, poprawki po testach.",
     you: "Testy na własnych przykładach i lista uwag.",
   },
   {
@@ -59,7 +59,7 @@ const STEPS: Step[] = [
   {
     title: "Opieka",
     time: "według umowy",
-    we: "Aktualizacje, także po zmianach przepisów i wykazów, kopie zapasowe, pomoc przy ewaluacji i PBN.",
+    we: "Aktualizacje, także po zmianach przepisów i wykazów, kopie zapasowe; pomoc przy ewaluacji i PBN w wariantach, które ją obejmują.",
     you: "Zgłaszanie uwag i potrzeb.",
   },
 ]

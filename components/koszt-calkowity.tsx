@@ -102,7 +102,15 @@ export function KosztCalkowity() {
   const opiekaOd = wariant.od * lata * mnoznik
   const opiekaDo = wariant.do * lata * mnoznik
 
-  const kwotaSerwera = Math.max(0, Number(serwer.replace(/\s/g, "").replace(",", ".")) || 0)
+  // Polski zapis kwot: „1.500”, „1 500 zł”, „1500,50”. Kropka z trzema cyframi po niej to separator tysięcy.
+  const oczyszczone = serwer
+    .replace(/zł|pln/gi, "")
+    .replace(/[\s\u00a0]/g, "")
+    .replace(/\.(?=\d{3}(\D|$))/g, "")
+    .replace(",", ".")
+  const odczytana = Number(oczyszczone)
+  const kwotaBledna = serwer.trim() !== "" && (!Number.isFinite(odczytana) || odczytana < 0)
+  const kwotaSerwera = kwotaBledna ? 0 : odczytana || 0
   const serwerRazem =
     okresSerwera === "raz" ? kwotaSerwera : okresSerwera === "miesiac" ? kwotaSerwera * 12 * lata : kwotaSerwera * lata
   const okresNazwa = OKRESY_SERWERA.find((o) => o.id === okresSerwera)?.nazwa ?? ""
@@ -211,6 +219,7 @@ export function KosztCalkowity() {
               placeholder="kwota"
               value={serwer}
               onChange={(e) => setSerwer(e.target.value)}
+              aria-invalid={kwotaBledna}
               className={fieldClass}
             />
             <select
@@ -226,6 +235,11 @@ export function KosztCalkowity() {
               ))}
             </select>
           </div>
+          {kwotaBledna && (
+            <p role="alert" className="mt-1 text-xs text-destructive">
+              Nie rozumiem tej kwoty — wpisz liczbę, np. 1500 albo 1 500.
+            </p>
+          )}
         </div>
       </div>
 
@@ -256,7 +270,8 @@ export function KosztCalkowity() {
       <p className="text-xs text-muted-foreground">
         Kwoty roczne jak na suwaku wyżej, w każdym roku tak samo; instalacja, wdrożenie i konwersja danych są w cenie
         pierwszego roku. Rabaty się nie łączą i dotyczą nowych umów. Koszt serwera wpisujecie sami: zależy od tego, czy
-        to Wasz serwer, czy hosting.
+        to Wasz serwer, czy hosting. Hosting u nas — na życzenie, wycena osobno. Kwoty orientacyjne netto; wyliczenie
+        nie stanowi oferty w rozumieniu art. 66 § 1 Kodeksu cywilnego.
       </p>
 
       <div className="flex flex-wrap items-center gap-3">
