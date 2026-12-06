@@ -117,8 +117,10 @@ export function KosztCalkowity() {
     wariant.od === 0
       ? `Wariant: ${wariant.nazwa.toLowerCase()}: 0 zł; ${wariant.opis}.`
       : `Wariant: ${wariant.nazwa} (${wariant.opis}): ${przedzial(wariant.od, wariant.do)} netto rocznie × ${latSlownie}` +
-        (rabat.procent ? `, rabat ${rabat.procent}%` : "") +
-        ` = ${przedzial(opiekaOd, opiekaDo)} netto. Instalacja i wdrożenie w cenie pierwszego roku.`,
+        (rabat.procent
+          ? ` = ${przedzial(wariant.od * lata, wariant.do * lata)} netto; zastosowano rabat ${rabat.procent}% (${rabat.nazwa.split(" — ")[1] ?? ""}): po rabacie ${przedzial(opiekaOd, opiekaDo)} netto.`
+          : ` = ${przedzial(opiekaOd, opiekaDo)} netto.`) +
+        " Ta sama kwota w każdym roku; instalacja i wdrożenie w cenie pierwszego roku.",
     kwotaSerwera
       ? `Serwer lub hosting: ${zl(kwotaSerwera)} netto ${okresNazwa}` +
         (okresSerwera === "raz" ? "" : `, razem ${zl(serwerRazem)} netto`) +
@@ -233,6 +235,11 @@ export function KosztCalkowity() {
         <div>
           <dt className="text-muted-foreground">Wdrożenie i opieka, {latSlownie}</dt>
           <dd className="mt-1 text-lg font-semibold tabular-nums">{przedzial(opiekaOd, opiekaDo)}</dd>
+          {rabat.procent > 0 && (
+            <dd className="mt-1 text-xs font-medium text-primary">
+              Zastosowano rabat {rabat.procent}% (przed rabatem: {przedzial(wariant.od * lata, wariant.do * lata)})
+            </dd>
+          )}
         </div>
         <div>
           <dt className="text-muted-foreground">Serwer lub hosting</dt>

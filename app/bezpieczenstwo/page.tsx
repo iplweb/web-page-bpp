@@ -108,7 +108,7 @@ const SECTIONS = [
 const DANE_OSOBOWE = [
   {
     kto: "Autorzy (pracownicy i współautorzy spoza uczelni)",
-    co: "imiona, nazwisko, poprzednie nazwiska, tytuł lub stopień, ORCID i identyfikatory w PBN oraz innych bazach, jednostka, funkcja i okresy zatrudnienia, dyscypliny z wymiarem etatu. Opcjonalnie, jeśli uczelnia je wpisze: e-mail, telefon, strona WWW, zdjęcie, biogram, płeć, data urodzenia.",
+    co: "imiona, nazwisko, poprzednie nazwiska, tytuł lub stopień, ORCID i identyfikatory w PBN oraz innych bazach, jednostka, funkcja i okresy zatrudnienia, dyscypliny z wymiarem etatu. Opcjonalnie, jeśli uczelnia je wpisze: e-mail, telefon, strona WWW, zdjęcie, biogram.",
   },
   {
     kto: "Użytkownicy systemu",
