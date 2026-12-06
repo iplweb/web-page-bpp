@@ -41,6 +41,12 @@ const navigation: NavEntry[] = [
     name: "Nowości",
     items: [
       {
+        name: "Odczyt danych z PDF",
+        href: "/mozliwosci#zgloszenia",
+        description: "Tytuł, autorzy i DOI prosto z pliku pracy",
+        badge: "nowość",
+      },
+      {
         name: "Metryki ewaluacyjne",
         href: "/metryki-ewaluacyjne",
         description: "Punkty, sloty i optymalizacja ewaluacji",

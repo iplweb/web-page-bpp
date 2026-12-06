@@ -152,6 +152,7 @@ export default function HomePage() {
                     <Badge variant="secondary">CrossRef</Badge>
                     <Badge variant="secondary">Web of Science</Badge>
                     <Badge variant="secondary">BibTeX</Badge>
+                    <Badge variant="secondary">Plik PDF</Badge>
                     <Badge variant="secondary">Zgłoszenia prac</Badge>
                     <Badge variant="secondary">Inne</Badge>
                   </div>
@@ -244,6 +245,15 @@ export default function HomePage() {
                   <CardDescription>Oprogramowanie open source bez dodatkowych opłat licencyjnych</CardDescription>
                 </CardHeader>
               </Card>
+            </div>
+
+            <div className="mt-10 text-center">
+              <Button size="lg" variant="outline" asChild>
+                <Link href="/mozliwosci">
+                  Wszystkie możliwości systemu
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
             </div>
           </div>
         </section>
