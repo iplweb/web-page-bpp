@@ -8,13 +8,56 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ROK_STARTU, latRozwojuBpp, odmienLata } from "@/lib/staz"
 import Link from "next/link"
-import { HardDrive, Cpu, Calendar } from "lucide-react"
+import { Activity, Calendar, Cpu, DatabaseBackup, HardDrive, Layers, Radio, ShieldCheck, Workflow } from "lucide-react"
 
 export const metadata: Metadata = withSeo("/o-systemie", {
   title: "O systemie - Bibliografia Publikacji Pracowników",
   description: "Architektura, wymagania techniczne i historia systemu BPP — open source do zarządzania dorobkiem naukowym jednostek badawczych.",
 })
 
+
+const architektura = [
+  {
+    icon: HardDrive,
+    title: "Serwer bazodanowy",
+    text: "PostgreSQL ze strojeniem dopasowanym automatycznie do pamięci i procesora serwera, pula połączeń PgBouncer. Bazę można przenieść na osobną maszynę lub do istniejącego klastra uczelni.",
+  },
+  {
+    icon: Cpu,
+    title: "Serwer aplikacji",
+    text: "Aplikacja Django pod serwerem Gunicorn oraz osobna usługa uwierzytelniania dla logowania kontem instytucji. Treści denormalizowane i buforowane, żeby strony publiczne otwierały się szybko.",
+  },
+  {
+    icon: Workflow,
+    title: "Serwery zadań (workery)",
+    text: "Długie operacje — import z PBN i CrossRef, wysyłka do PBN, raporty, eksporty — wykonują osobne procesy Celery w tle, bez blokowania pracy redaktorów. Zadania cykliczne uruchamia harmonogram.",
+  },
+  {
+    icon: Layers,
+    title: "Kolejka i pamięć podręczna",
+    text: "Redis jako broker kolejki zadań, pamięć podręczna i magazyn wyników. Zmiany w bazie trafiają do kolejki przeliczeń przez mechanizm powiadomień PostgreSQL (LISTEN/NOTIFY).",
+  },
+  {
+    icon: Radio,
+    title: "Asynchroniczne powiadomienia",
+    text: "Postęp długich operacji widać w przeglądarce na żywo, przez WebSocket (Django Channels, serwer ASGI Daphne), bez odświeżania strony. Ten sam serwer obsługuje protokół MCP dla asystentów AI.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Serwer WWW z zaporą aplikacyjną",
+    text: "Nginx z zaporą aplikacyjną (WAF) według reguł OWASP Core Rule Set, HTTPS (także z automatycznie odnawianymi certyfikatami Let’s Encrypt) i HTTP/3.",
+  },
+  {
+    icon: DatabaseBackup,
+    title: "Kopie zapasowe",
+    text: "Nocna kopia bazy, plików i konfiguracji; kopie trzymane na serwerze i wysyłane zaszyfrowane poza serwer. Archiwum obrazów pozwala odtworzyć system bez dostępu do internetu.",
+  },
+  {
+    icon: Activity,
+    title: "Monitoring i samonaprawa",
+    text: "Metryki serwera i bazy (Netdata, Grafana), centralne logi (Loki), zgłaszanie błędów aplikacji oraz automatyczny restart usług, które przestały odpowiadać.",
+  },
+]
 
 export default function AboutPage() {
   const latRozwoju = latRozwojuBpp()
@@ -62,31 +105,25 @@ export default function AboutPage() {
             .
           </p>
 
-          <Card className="mb-12 card-hover animate-fade-in">
+          <Card className="mb-12 animate-fade-in">
             <CardHeader>
               <CardTitle>Architektura modularna</CardTitle>
-              <CardDescription>System zbudowany w sposób modularny dla maksymalnej elastyczności</CardDescription>
+              <CardDescription>
+                Kilkanaście współpracujących usług w kontenerach Docker. Każda ma własny limit pamięci i procesora,
+                a cały zestaw instaluje się i aktualizuje jednym poleceniem.
+              </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="flex items-start space-x-3">
-                  <HardDrive className="h-6 w-6 text-primary mt-1" />
-                  <div>
-                    <h4 className="font-semibold mb-2">Serwer bazodanowy</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Dedykowany serwer do przechowywania i zarządzania danymi publikacji
-                    </p>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {architektura.map((w) => (
+                  <div key={w.title} className="flex items-start space-x-3">
+                    <w.icon className="mt-1 h-6 w-6 shrink-0 text-primary" />
+                    <div>
+                      <h4 className="mb-1 font-semibold">{w.title}</h4>
+                      <p className="text-sm text-muted-foreground">{w.text}</p>
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <Cpu className="h-6 w-6 text-primary mt-1" />
-                  <div>
-                    <h4 className="font-semibold mb-2">Serwer aplikacji</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Serwer obsługujący logikę biznesową i interfejs użytkownika
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
             </CardContent>
           </Card>
