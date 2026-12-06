@@ -61,6 +61,14 @@ function opzText(values: OpzValues) {
   ].join("\n")
 }
 
+/** Fragmenty do wniosków z wartościami z formularza opisu zamówienia; puste pola zostają w nawiasach. */
+function fillFragment(text: string, values: OpzValues) {
+  const buyer = String(values.buyer ?? "").trim()
+  let out = buyer ? text.replaceAll("[nazwa instytucji]", buyer) : text
+  if (values.backups === "co tydzień") out = out.replace("codzienne kopie zapasowe", "cotygodniowe kopie zapasowe")
+  return out
+}
+
 function readOpz(): OpzValues {
   try {
     const raw = localStorage.getItem(OPZ_STORAGE_KEY)
@@ -331,10 +339,13 @@ export default function PrzetargiPage() {
           <section id="wnioski" className={section}>
             <h2 className={h2}>Fragmenty do wniosków</h2>
             <p className="mt-4 max-w-[75ch] leading-relaxed text-muted-foreground">
-              Gotowe akapity do wniosku o finansowanie. Uzupełnijcie nawiasy i dopasujcie do wymagań programu.
+              Gotowe akapity do wniosku o finansowanie. Nazwę instytucji i częstotliwość kopii zapasowych bierzemy z
+              formularza opisu zamówienia powyżej; pozostałe nawiasy uzupełnijcie i dopasujcie do wymagań programu.
             </p>
             <div className="mt-8 grid max-w-5xl gap-6 md:grid-cols-2">
-              {fragments.map(({ title, text }) => (
+              {fragments.map(({ title, text: raw }) => {
+                const text = fillFragment(raw, values)
+                return (
                 <article key={title} className="flex flex-col rounded-lg border border-border bg-card p-6">
                   <h3 className="font-semibold text-foreground">{title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
@@ -346,7 +357,8 @@ export default function PrzetargiPage() {
                     {label(title)}
                   </button>
                 </article>
-              ))}
+                )
+              })}
             </div>
           </section>
         </div>
