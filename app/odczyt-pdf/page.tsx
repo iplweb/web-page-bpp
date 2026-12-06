@@ -26,7 +26,7 @@ const points = [
     icon: ScanText,
     title: "Co system odczyta",
     description:
-      "Tytuł, autorów z afiliacjami, DOI, czasopismo, streszczenie i słowa kluczowe. Gdy w pliku jest DOI, brakujące dane uzupełni z CrossRef i PBN.",
+      "Tytuł, autorów z afiliacjami, DOI, czasopismo, streszczenie i słowa kluczowe. Gdy w pliku jest DOI, brakujące dane uzupełni z Crossref i PBN.",
   },
   {
     icon: Inbox,
@@ -38,7 +38,7 @@ const points = [
     icon: ShieldCheck,
     title: "Plik zostaje na serwerze uczelni",
     description:
-      "Odczyt odbywa się na Waszym serwerze. Plik PDF nie jest wysyłany do żadnej zewnętrznej usługi — do CrossRef trafia tylko odczytany numer DOI.",
+      "Odczyt odbywa się na Waszym serwerze. Plik PDF nie jest wysyłany do żadnej zewnętrznej usługi — do Crossref trafia tylko odczytany numer DOI.",
   },
 ]
 

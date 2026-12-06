@@ -50,7 +50,7 @@ const navigation: NavEntry[] = [
         description: "Wszystkie funkcje systemu w jednym miejscu",
       },
       {
-        name: "Odczyt danych z PDF",
+        name: "Import z pliku PDF",
         href: "/odczyt-pdf",
         description: "Tytuł, autorzy i DOI prosto z pliku pracy",
         badge: "nowość",
@@ -59,15 +59,13 @@ const navigation: NavEntry[] = [
         name: "Metryki ewaluacyjne",
         href: "/metryki-ewaluacyjne",
         description: "Punkty, sloty i optymalizacja ewaluacji",
-        badge: "nowość",
       },
       {
         name: "Kreator wyglądu",
         href: "/kreator-wygladu",
         description: "Kolory, czcionki i logo Twojej uczelni",
-        badge: "nowość",
       },
-      { name: "BPP-CRIS", href: "/bpp-cris", description: "Ewolucja w system informacji o nauce", badge: "nowość" },
+      { name: "BPP-CRIS", href: "/bpp-cris", description: "System informacji o nauce" },
       { name: "AI w BPP", href: "/bpp-ai", description: "Serwer MCP i asystent sztucznej inteligencji", badge: "nowość" },
     ],
   },
@@ -95,7 +93,7 @@ const navigation: NavEntry[] = [
   {
     name: "Wdrożenie",
     items: [
-      { name: "Demo", href: "/demo", description: "Wypróbuj system lub zamów serwis demo" },
+      { name: "Serwis demo", href: "/demo", description: "Zamów serwis demonstracyjny dla Waszej instytucji" },
       { name: "Cennik", href: "/cennik", description: "Jaki masz budżet na BPP?" },
       { name: "Przetargi i wnioski", href: "/przetargi", description: "Wzór opisu zamówienia, kryteria, fragmenty do wniosków" },
       { name: "Harmonogram wdrożenia", href: "/harmonogram", description: "Wdrożenie krok po kroku, migracja danych" },

@@ -19,11 +19,16 @@ import {
 
 const fmt = (gb: number) => gb.toLocaleString("pl-PL", { maximumFractionDigits: 1 })
 
+const PLIKI_MAX = 500
+
 /** Wymagania serwera przeliczane z wielkości bazy, plików zgłoszeń i funkcji dodatkowych. */
 export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] }) {
   const [wybrane, setWybrane] = useState<string[]>(zaznaczone)
   const [bazaId, setBazaId] = useState(BAZA_DOMYSLNA)
-  const [pliki, setPliki] = useState(PLIKI_DOMYSLNIE)
+  // Pole trzyma tekst, żeby dało się je wyczyścić i wpisać nową wartość; liczymy z odczytanej liczby.
+  const [plikiTekst, setPlikiTekst] = useState(String(PLIKI_DOMYSLNIE))
+  const plikiOdczyt = Number(plikiTekst.replace(",", "."))
+  const pliki = Number.isFinite(plikiOdczyt) ? Math.min(PLIKI_MAX, Math.max(0, plikiOdczyt)) : 0
   const [skopiowano, setSkopiowano] = useState(false)
 
   const baza = ROZMIARY_BAZY.find((b) => b.id === bazaId) ?? ROZMIARY_BAZY[1]
@@ -66,18 +71,18 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
         <div className="rounded-md bg-muted/40 p-4">
           <h4 className="mb-2 text-sm font-semibold">Minimalne</h4>
           <ul className="space-y-1 text-sm text-muted-foreground">
-            <li>• procesor: {CPU.min} rdzenie (vCPU), PassMark CPU Mark ≥ {fmtPkt(CPU.passmarkMin)} pkt</li>
-            <li>• {ramMin} GB RAM</li>
-            <li>• {dyskMin} GB przestrzeni dyskowej</li>
+            <li><span aria-hidden="true">• </span>procesor: {CPU.min} rdzenie (vCPU), PassMark CPU Mark ≥ {fmtPkt(CPU.passmarkMin)} pkt</li>
+            <li><span aria-hidden="true">• </span>{ramMin} GB RAM</li>
+            <li><span aria-hidden="true">• </span>{dyskMin} GB przestrzeni dyskowej</li>
           </ul>
         </div>
         <div className="rounded-md bg-muted/40 p-4">
           <h4 className="mb-2 text-sm font-semibold">Zalecane</h4>
           <ul className="space-y-1 text-sm text-muted-foreground">
-            <li>• procesor: {CPU.zalecane} rdzeni (vCPU), PassMark CPU Mark ≥ {fmtPkt(CPU.passmarkZalecane)} pkt</li>
-            <li>• {ramZalecane} GB RAM lub więcej</li>
-            <li>• {dyskZalecany} GB przestrzeni dyskowej (zapas na kolejne lata)</li>
-            <li>• dla najlepszej wydajności baza danych i aplikacja mogą stać na dwóch osobnych maszynach</li>
+            <li><span aria-hidden="true">• </span>procesor: {CPU.zalecane} rdzeni (vCPU), PassMark CPU Mark ≥ {fmtPkt(CPU.passmarkZalecane)} pkt</li>
+            <li><span aria-hidden="true">• </span>{ramZalecane} GB RAM lub więcej</li>
+            <li><span aria-hidden="true">• </span>{dyskZalecany} GB przestrzeni dyskowej (zapas na kolejne lata)</li>
+            <li><span aria-hidden="true">• </span>dla najlepszej wydajności baza danych i aplikacja mogą stać na dwóch osobnych maszynach</li>
           </ul>
         </div>
       </div>
@@ -111,10 +116,11 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
           <input
             type="number"
             min={0}
-            max={500}
+            max={PLIKI_MAX}
             step={0.5}
-            value={pliki}
-            onChange={(e) => setPliki(Math.max(0, Number(e.target.value) || 0))}
+            value={plikiTekst}
+            onChange={(e) => setPlikiTekst(e.target.value)}
+            aria-label="Pliki zgłaszanych prac (GB)"
             className="w-24 rounded-md border bg-background px-2 py-1"
           />
           <span>GB</span>

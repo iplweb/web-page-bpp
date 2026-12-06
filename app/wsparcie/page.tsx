@@ -76,7 +76,7 @@ export default function SupportPage() {
                       <span className="font-medium">Priorytetowe wsparcie</span>
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      Czas reakcji zależny od zakresu opieki, bezpośredni kontakt z autorem oprogramowania, gwarancja jakości i cena bez pośredników i rozbudowanego działu marketingu
+                      Czas reakcji zależny od zakresu opieki, bezpośredni kontakt z autorem oprogramowania i cena bez pośredników i rozbudowanego działu marketingu
                     </p>
                   </div>
                 </CardContent>
@@ -182,7 +182,7 @@ export default function SupportPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Nasz zespół ma wieloletnie doświadczenie w obsłudze systemów bibliograficznych.
+                    BPP rozwijam i utrzymuję od 2004 roku — pomoc dostajecie bezpośrednio od autora systemu.
                   </p>
                 </CardContent>
               </Card>
@@ -202,11 +202,11 @@ export default function SupportPage() {
               <Card className="text-center card-hover">
                 <CardHeader>
                   <Star className="h-12 w-12 text-primary mx-auto mb-3" />
-                  <CardTitle className="text-lg">Zadowolenie klientów</CardTitle>
+                  <CardTitle className="text-lg">Wygodny kontakt</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground">
-                    Nasi klienci cenią nas za profesjonalizm i zaangażowanie w ich sprawy.
+                    Odpowiadamy w zgłoszeniu, e-mailem albo na umówionym spotkaniu online.
                   </p>
                 </CardContent>
               </Card>

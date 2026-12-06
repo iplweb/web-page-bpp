@@ -10,7 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 export const metadata: Metadata = withSeo("/wymagania", {
   title: "Wymagania systemowe - Bibliografia Publikacji Pracowników",
   description:
-    "Wymagania systemowe BPP: serwer (RAM, dysk), system operacyjny (zalecany Ubuntu GNU/Linux, Docker także na macOS i Windows), przeglądarka. Wymagania rosną z funkcjami dodatkowymi.",
+    "Wymagania systemowe BPP: procesor, pamięć RAM i dysk z kalkulatorem, system operacyjny (zalecany Ubuntu GNU/Linux, Windows na życzenie, macOS do testów), przeglądarka.",
 })
 
 export default function WymaganiaPage() {
@@ -64,9 +64,9 @@ export default function WymaganiaPage() {
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>• Dostęp przez przeglądarkę WWW — bez instalowania czegokolwiek na komputerach</li>
-                  <li>• Wszystkie nowoczesne przeglądarki</li>
-                  <li>• Telefony i tablety z systemem iOS i Android</li>
+                  <li><span aria-hidden="true">• </span>Dostęp przez przeglądarkę WWW — bez instalowania czegokolwiek na komputerach</li>
+                  <li><span aria-hidden="true">• </span>Wszystkie nowoczesne przeglądarki</li>
+                  <li><span aria-hidden="true">• </span>Telefony i tablety z systemem iOS i Android</li>
                 </ul>
               </CardContent>
             </Card>

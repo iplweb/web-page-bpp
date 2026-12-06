@@ -84,9 +84,6 @@ export default function MetrykiEwaluacyjnePage() {
       <main className="flex-1">
         <div className="container mx-auto max-w-5xl px-4 py-12">
           <div className="mb-12 text-center">
-            <Badge variant="secondary" className="mb-4">
-              nowość
-            </Badge>
             <h1 className="mb-6 text-4xl font-bold text-balance">Metryki ewaluacyjne</h1>
             <p className="mx-auto max-w-3xl text-xl text-muted-foreground text-pretty">
               Ile punktów i slotów wnosi każdy autor w każdej dyscyplinie? Kto ma wolne sloty, a kto prace na zapas? BPP

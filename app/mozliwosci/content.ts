@@ -36,12 +36,13 @@ export interface Kategoria {
   description: string
   nowosci?: Nowosc[]
   details: string[]
+  link?: { href: string; label: string }
 }
 
 export const odczytPdf: Nowosc = {
-  title: "Odczyt danych publikacji z pliku PDF",
+  title: "Import publikacji z pliku PDF",
   description:
-    "Autor przeciąga plik PDF z pracą na stronę i zatwierdza — to wszystko. System sam odczyta tytuł, autorów z afiliacjami, DOI, czasopismo, streszczenie i słowa kluczowe, a brakujące dane uzupełni z CrossRef i PBN. Nie trzeba niczego przepisywać ręcznie.",
+    "Autor przeciąga plik PDF z pracą na stronę i zatwierdza — to wszystko. System sam odczyta tytuł, autorów z afiliacjami, DOI, czasopismo, streszczenie i słowa kluczowe, a brakujące dane uzupełni z Crossref i PBN. Nie trzeba niczego przepisywać ręcznie.",
   technologia: "uczenie maszynowe (GROBID)",
   href: "/odczyt-pdf",
   linkLabel: "Więcej o imporcie z PDF",
@@ -82,7 +83,7 @@ export const kategorie: Kategoria[] = [
     details: [
       "Wystarczy przeciągnąć plik PDF na stronę — bez przepisywania danych",
       "Odczytywane: tytuł, autorzy z afiliacjami, DOI, czasopismo, streszczenie, słowa kluczowe",
-      "Gdy w pliku jest DOI, dane są uzupełniane i porównywane z CrossRef i PBN",
+      "Gdy w pliku jest DOI, dane są uzupełniane i porównywane z Crossref i PBN",
       "Działa w importerze publikacji i w formularzu „Zgłoś publikację”",
       "Plik PDF dołączany jest do zgłoszenia pracy",
     ],
@@ -96,9 +97,9 @@ export const kategorie: Kategoria[] = [
       "Pracownicy zgłaszają swoje publikacje do systemu",
       "Wyznaczeni operatorzy weryfikują i wprowadzają dane",
       "Powiadomienia e-mail o nowych zgłoszeniach, zwrot zgłoszenia autorowi do poprawki",
-      "Importer publikacji: dane z CrossRef (po DOI, także wiele DOI naraz), PBN, BibTeX, DSpace i stron WWW",
-      "Import z dwóch źródeł naraz: system pobiera dane z CrossRef i z PBN, porównuje je i scala w jeden kompletny rekord",
-      "Uzupełnianie istniejącego rekordu danymi z CrossRef i PBN",
+      "Importer publikacji: dane z Crossref (po DOI, także wiele DOI naraz), PBN, BibTeX, DSpace i stron WWW",
+      "Import z dwóch źródeł naraz: system pobiera dane z Crossref i z PBN, porównuje je i scala w jeden kompletny rekord",
+      "Uzupełnianie istniejącego rekordu danymi z Crossref i PBN",
       "Spójne, ujednolicone dane bez duplikatów",
       "Jedna praca współautorów rejestrowana tylko raz",
     ],
@@ -132,12 +133,13 @@ export const kategorie: Kategoria[] = [
         linkLabel: "Zobacz BPP-CRIS",
       },
     ],
+    link: { href: "/harmonogram#migracja", label: "Migracja danych z dotychczasowego systemu" },
     details: [
       "Przekazywanie danych do Polskiej Bibliografii Naukowej (PBN)",
       "Kolejka wysyłki do PBN i porównanie danych BPP z PBN",
       "Import danych z POL-on (dyscypliny, wymiar etatu, liczba N) i raport kompletności danych wymaganych w POL-on",
       "Import z PubMed® oraz z Web of Science® (wymaga subskrypcji instytucji)",
-      "Import z CrossRef i PBN z porównaniem i scaleniem danych z obu źródeł",
+      "Import z Crossref i PBN z porównaniem i scaleniem danych z obu źródeł",
       "Import z repozytoriów DSpace",
       "Wysyłanie rekordów do repozytorium DSpace (wersje 7–10)",
       "Eksport do systemu Primo® firmy Ex Libris",

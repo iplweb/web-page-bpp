@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer className="border-t bg-muted/50">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
           <div className="space-y-4">
             <Image
               src="/images/logo-bpp.webp"
@@ -18,7 +18,7 @@ export function Footer() {
               className="h-10 w-auto"
             />
             <p className="text-sm text-muted-foreground">
-              System informatyczny do katalogowania publikacji pracowników jednostek naukowych.
+              System bibliograficzny klasy CRIS do katalogowania publikacji pracowników jednostek naukowych.
             </p>
           </div>
 
@@ -42,7 +42,58 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/demo" className="text-muted-foreground hover:text-foreground">
-                  Wersja demo
+                  Serwis demo
+                </Link>
+              </li>
+              <li>
+                <Link href="/wymagania" className="text-muted-foreground hover:text-foreground">
+                  Wymagania systemowe
+                </Link>
+              </li>
+              <li>
+                <Link href="/bezpieczenstwo" className="text-muted-foreground hover:text-foreground">
+                  Bezpieczeństwo i RODO
+                </Link>
+              </li>
+              <li>
+                <Link href="/wdrozenia" className="text-muted-foreground hover:text-foreground">
+                  Przykłady wdrożeń
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-semibold mb-4">Wdrożenie</h3>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link href="/cennik" className="text-muted-foreground hover:text-foreground">
+                  Cennik
+                </Link>
+              </li>
+              <li>
+                <Link href="/przetargi" className="text-muted-foreground hover:text-foreground">
+                  Przetargi i wnioski
+                </Link>
+              </li>
+              <li>
+                <Link href="/harmonogram" className="text-muted-foreground hover:text-foreground">
+                  Harmonogram wdrożenia
+                </Link>
+              </li>
+              <li>
+                <Link href="/harmonogram#migracja" className="text-muted-foreground hover:text-foreground">
+                  Migracja danych
+                </Link>
+              </li>
+              <li>
+                <Link href="/kwestionariusz" className="text-muted-foreground hover:text-foreground">
+                  Kwestionariusz
+                </Link>
+              </li>
+              <li>
+                <Link href="/kontakt" className="text-muted-foreground hover:text-foreground">
+                  Kontakt
                 </Link>
               </li>
             </ul>
