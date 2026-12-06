@@ -49,7 +49,7 @@ export default function HomePage() {
 
             <p className="text-xl text-muted-foreground mb-8 text-pretty max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.3s" }}>
               Profesjonalny system bibliograficzny klasy CRIS do katalogowania i zarządzania publikacjami pracowników jednostek
-              naukowych. Modyfikowany pod najdrobniejsze zarządzenia Ministerstwa czy wahnięcia API PBNu. Przez{" "}
+              naukowych. Modyfikowany pod najdrobniejsze zarządzenia Ministerstwa czy wahnięcia API PBN-u. Przez{" "}
               <span suppressHydrationWarning>
                 {latRozwoju} {odmienLata(latRozwoju)}
               </span>{" "}
@@ -58,7 +58,7 @@ export default function HomePage() {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-4 animate-fade-in" style={{ animationDelay: "0.4s" }}>
               <Button size="lg" asChild>
-                <Link href="/demo">Wypróbuj demo</Link>
+                <Link href="/demo">Zamów serwis demo</Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
                 <Link href="/o-systemie">Dowiedz się więcej</Link>
@@ -85,7 +85,7 @@ export default function HomePage() {
             <div className="text-center mb-16 animate-fade-in">
               <Image
                 src="/images/bpp-integracje.svg"
-                alt="Schemat wymiany danych BPP — wejścia (zgłoszenia przez formularz, PBN, CrossRef, Web of Science, DSpace), BPP jako centralny hub informacji naukowej, wyjścia (PBN, OAI-PMH, API, serwer MCP dla modeli językowych, DSpace, raporty dla uczelni, ewaluacja z optymalizacją, wizualizacje, profile naukowców, strona WWW instytucji) oraz wyszukiwanie (zapytania QL, pełny tekst, formularz GUI, przeglądanie, język naturalny LLM, sztuczna inteligencja MCP)"
+                alt="Schemat wymiany danych BPP — wejścia (zgłoszenia przez formularz, PBN, Crossref, Web of Science, DSpace), BPP jako centralny hub informacji naukowej, wyjścia (PBN, OAI-PMH, API, serwer MCP dla modeli językowych, DSpace, raporty dla uczelni, ewaluacja z optymalizacją, wizualizacje, profile naukowców, strona WWW instytucji) oraz wyszukiwanie (zapytania QL, pełny tekst, formularz GUI, przeglądanie, język naturalny LLM, sztuczna inteligencja MCP)"
                 width={2000}
                 height={1800}
                 className="mx-auto mb-10 w-full max-w-4xl h-auto rounded-xl shadow-sm"
@@ -97,7 +97,7 @@ export default function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-stagger">
-              <Card className="card-hover">
+              <Card>
                 <CardHeader>
                   <BookOpen className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Katalogowanie publikacji</CardTitle>
@@ -107,7 +107,7 @@ export default function HomePage() {
                 </CardHeader>
               </Card>
 
-              <Card className="card-hover">
+              <Card>
                 <CardHeader>
                   <Users className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Zarządzanie autorami</CardTitle>
@@ -136,7 +136,7 @@ export default function HomePage() {
                 </Card>
               </Link>
 
-              <Card className="card-hover">
+              <Card>
                 <CardHeader>
                   <Search className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Wyszukiwanie i przeglądanie</CardTitle>
@@ -146,7 +146,7 @@ export default function HomePage() {
                 </CardHeader>
               </Card>
 
-              <Card className="card-hover">
+              <Card>
                 <CardHeader>
                   <Download className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Import danych</CardTitle>
@@ -158,17 +158,23 @@ export default function HomePage() {
                   <div className="flex flex-wrap gap-2">
                     <Badge variant="secondary">PBN</Badge>
                     <Badge variant="secondary">DSpace</Badge>
-                    <Badge variant="secondary">CrossRef</Badge>
+                    <Badge variant="secondary">Crossref</Badge>
                     <Badge variant="secondary">Web of Science</Badge>
                     <Badge variant="secondary">BibTeX</Badge>
                     <Badge variant="secondary">Plik PDF</Badge>
                     <Badge variant="secondary">Zgłoszenia prac</Badge>
                     <Badge variant="secondary">Inne</Badge>
                   </div>
+                  <Link
+                    href="/harmonogram#migracja"
+                    className="mt-4 inline-block text-sm font-medium text-primary hover:underline"
+                  >
+                    Przeniesiemy też dane z Waszego dotychczasowego systemu →
+                  </Link>
                 </CardContent>
               </Card>
 
-              <Card className="card-hover">
+              <Card>
                 <CardHeader>
                   <Upload className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Eksport danych</CardTitle>
@@ -209,7 +215,7 @@ export default function HomePage() {
                 </Card>
               </Link>
 
-              <Card className="card-hover">
+              <Card>
                 <CardHeader>
                   <Network className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Federacje</CardTitle>
@@ -219,7 +225,7 @@ export default function HomePage() {
                 </CardHeader>
               </Card>
 
-              <Card className="card-hover">
+              <Card>
                 <CardHeader>
                   <Award className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Wsparcie ewaluacji</CardTitle>
@@ -229,7 +235,7 @@ export default function HomePage() {
                 </CardHeader>
               </Card>
 
-              <Card className="card-hover">
+              <Card>
                 <CardHeader>
                   <Unlock className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Open Access</CardTitle>
@@ -239,7 +245,7 @@ export default function HomePage() {
                 </CardHeader>
               </Card>
 
-              <Card className="card-hover">
+              <Card>
                 <CardHeader>
                   <Globe className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Dostęp przez WWW</CardTitle>
@@ -247,7 +253,7 @@ export default function HomePage() {
                 </CardHeader>
               </Card>
 
-              <Card className="card-hover">
+              <Card>
                 <CardHeader>
                   <Shield className="h-10 w-10 text-primary mb-2" />
                   <CardTitle>Licencja MIT</CardTitle>
@@ -272,7 +278,7 @@ export default function HomePage() {
           <div className="container mx-auto text-center">
             <h2 className="text-3xl font-bold mb-12 animate-fade-in">BPP w skrócie</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 animate-stagger">
-              <div className="bg-card p-8 rounded-lg border card-hover">
+              <div className="bg-card p-8 rounded-lg border">
                 <div className="text-4xl font-bold text-primary mb-2" suppressHydrationWarning>
                   {latRozwoju}
                 </div>
@@ -280,23 +286,23 @@ export default function HomePage() {
                   {odmienLata(latRozwoju)} rozwoju
                 </div>
               </div>
-              <div className="bg-card p-8 rounded-lg border card-hover">
+              <div className="bg-card p-8 rounded-lg border">
                 <div className="text-4xl font-bold text-primary mb-2">MIT</div>
                 <div className="text-muted-foreground">licencja open source</div>
               </div>
-              <div className="bg-card p-8 rounded-lg border card-hover">
+              <div className="bg-card p-8 rounded-lg border">
                 <div className="text-4xl font-bold text-primary mb-2">0 zł</div>
                 <div className="text-muted-foreground">za licencję</div>
               </div>
-              <div className="bg-card p-8 rounded-lg border card-hover">
+              <div className="bg-card p-8 rounded-lg border">
                 <div className="text-4xl font-bold text-primary mb-2">7+</div>
                 <div className="text-muted-foreground">aktywnych wdrożeń</div>
               </div>
-              <div className="bg-card p-8 rounded-lg border card-hover">
+              <div className="bg-card p-8 rounded-lg border">
                 <div className="text-4xl font-bold text-primary mb-2">15+</div>
                 <div className="text-muted-foreground">integracji i standardów wymiany danych</div>
               </div>
-              <div className="bg-card p-8 rounded-lg border card-hover">
+              <div className="bg-card p-8 rounded-lg border">
                 <div className="text-4xl font-bold text-primary mb-2">AI</div>
                 <div className="text-muted-foreground">natywny serwer MCP</div>
               </div>
@@ -307,9 +313,9 @@ export default function HomePage() {
         {/* CTA Section */}
         <section className="py-20 px-4">
           <div className="container mx-auto text-center animate-fade-in">
-            <h2 className="text-3xl font-bold mb-4">Gotowy na start?</h2>
+            <h2 className="text-3xl font-bold mb-4">Chcesz zobaczyć BPP u siebie?</h2>
             <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Wypróbuj system w wersji demonstracyjnej lub skontaktuj się z nami w sprawie wdrożenia
+              Zamów serwis demonstracyjny lub skontaktuj się z nami w sprawie wdrożenia
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>
@@ -319,7 +325,7 @@ export default function HomePage() {
                 </BookingLink>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link href="/demo">Wypróbuj demo</Link>
+                <Link href="/demo">Zamów serwis demo</Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
                 <Link href="/kontakt">Skontaktuj się</Link>

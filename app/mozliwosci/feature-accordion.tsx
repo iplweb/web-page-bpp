@@ -10,6 +10,9 @@ import type { Nowosc } from "./content"
 
 const ids = kategorie.map((k) => k.id)
 
+// Etykieta „nowość” tylko przy naprawdę nowych funkcjach.
+const NOWE = new Set(["import-pdf", "sztuczna-inteligencja"])
+
 function NowoscBox({ nowosc }: { nowosc: Nowosc }) {
   return (
     <div className="mb-4 rounded-lg border border-primary/30 bg-primary/5 p-4">
@@ -91,7 +94,7 @@ export function FeatureAccordion() {
                 <span>
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="kat-tytul text-lg font-semibold">{kategoria.title}</span>
-                    {kategoria.nowosci && <Badge variant="secondary">nowość</Badge>}
+                    {NOWE.has(kategoria.id) && <Badge variant="secondary">nowość</Badge>}
                   </span>
                   <span className="mt-0.5 block text-sm font-normal text-muted-foreground">
                     {kategoria.description}
@@ -109,6 +112,15 @@ export function FeatureAccordion() {
                   </li>
                 ))}
               </ul>
+              {kategoria.link && (
+                <Link
+                  href={kategoria.link.href}
+                  className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                >
+                  {kategoria.link.label}
+                  <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+              )}
             </AccordionContent>
           </AccordionItem>
         ))}

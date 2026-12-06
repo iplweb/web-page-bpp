@@ -36,7 +36,7 @@ export interface Opcja {
 export const OPCJE: Opcja[] = [
   {
     id: "grobid",
-    nazwa: "Odczyt danych publikacji z pliku PDF",
+    nazwa: "Import publikacji z pliku PDF",
     opis: "usługa GROBID na tym samym serwerze; przesłane pliki PDF zostają na dysku",
     ram: 5,
     dysk: 4,

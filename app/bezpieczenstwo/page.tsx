@@ -159,7 +159,7 @@ export default function BezpieczenstwoPage() {
                 <CardContent className="space-y-3 text-sm text-muted-foreground">
                   <ul className="space-y-2">
                     {section.points.map((point) => (
-                      <li key={point}>• {point}</li>
+                      <li key={point}><span aria-hidden="true">• </span>{point}</li>
                     ))}
                   </ul>
                   {section.link && (
@@ -189,17 +189,20 @@ export default function BezpieczenstwoPage() {
                 • Dla każdego autora można osobno wyłączyć pokazywanie w wyszukiwaniu, w indeksie autorów, w rankingu, na
                 stronie jednostki i w API, a także publiczną stronę autora.
               </li>
-              <li>• Przy umowie serwisowej na Państwa życzenie zawieramy umowę powierzenia przetwarzania danych osobowych.</li>
+              <li><span aria-hidden="true">• </span>Przy umowie serwisowej na Państwa życzenie zawieramy umowę powierzenia przetwarzania danych osobowych.</li>
             </ul>
           </section>
 
           <section id="dla-it" className="mb-16 scroll-mt-24">
             <h2 className="mb-4 text-3xl font-bold text-balance">Dla działu IT</h2>
-            <ul className="space-y-2 text-muted-foreground">
-              {DLA_IT.map((point) => (
-                <li key={point}>• {point}</li>
-              ))}
-            </ul>
+            <details className="rounded-lg border p-4">
+              <summary className="cursor-pointer font-medium">Szczegóły techniczne: narzędzia i konfiguracja</summary>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-muted-foreground">
+                {DLA_IT.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </details>
             <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
               <Link href="/wymagania" className={linkClass}>
                 Wymagania systemowe →

@@ -90,7 +90,8 @@ const fieldClass = "mt-1.5 w-full rounded-md border bg-background px-3 py-2 text
 /** Kalkulator kosztu całkowitego na 3–5 lat z tekstem do budżetu wniosku lub planu zamówień. */
 export function KosztCalkowity() {
   const [lata, setLata] = useState(3)
-  const [wariantId, setWariantId] = useState("25")
+  // Ten sam wariant co startowa pozycja suwaka w cenniku (45 000 zł).
+  const [wariantId, setWariantId] = useState("40")
   const [rabatId, setRabatId] = useState("0")
   const [serwer, setSerwer] = useState("")
   const [okresSerwera, setOkresSerwera] = useState("rok")

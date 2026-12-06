@@ -43,7 +43,7 @@ const announcements: Announcement[] = [
         Kreator <span className="text-primary">wyglądu</span>
       </>
     ),
-    description: "Kolory, czcionki, logo i tryb ciemny uczelni, z podglądem na żywo. Technologia Sass.",
+    description: "Kolory, czcionki, logo i tryb ciemny uczelni, z podglądem na żywo.",
     href: "/mozliwosci#interfejs",
     cta: "Zobacz kreator",
   },

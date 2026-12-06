@@ -13,7 +13,7 @@ import { SchematArchitektury } from "@/components/schemat-architektury"
 
 export const metadata: Metadata = withSeo("/o-systemie", {
   title: "O systemie - Bibliografia Publikacji Pracowników",
-  description: "Architektura, wymagania techniczne i historia systemu BPP — open source do zarządzania dorobkiem naukowym jednostek badawczych.",
+  description: "Architektura, integracje i historia systemu BPP — system bibliograficzny klasy CRIS, open source, do zarządzania dorobkiem naukowym jednostek badawczych.",
 })
 
 
@@ -59,6 +59,13 @@ export default function AboutPage() {
             użytkownicy — przeczytasz na stronie{" "}
             <Link href="/wymagania" className="font-medium text-primary underline underline-offset-2 hover:no-underline">
               Wymagania systemowe
+            </Link>
+            . Dane z dotychczasowego systemu przeniesiemy do BPP — zobacz{" "}
+            <Link
+              href="/harmonogram#migracja"
+              className="font-medium text-primary underline underline-offset-2 hover:no-underline"
+            >
+              Migracja danych
             </Link>
             .
           </p>
@@ -177,10 +184,10 @@ export default function AboutPage() {
 
                 <div className="flex flex-col items-center text-center space-y-3">
                   <div className="w-16 h-16 bg-sky-100 rounded-lg flex items-center justify-center">
-                    <span className="text-sky-600 font-bold text-xs">CrossRef</span>
+                    <span className="text-sky-600 font-bold text-xs">Crossref</span>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-sm">CrossRef</h4>
+                    <h4 className="font-semibold text-sm">Crossref</h4>
                     <p className="text-xs text-muted-foreground">metadane publikacji i DOI</p>
                   </div>
                 </div>
@@ -308,7 +315,7 @@ export default function AboutPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button asChild>
-                <Link href="/demo">Wypróbuj demo</Link>
+                <Link href="/demo">Zamów serwis demo</Link>
               </Button>
               <Button variant="outline" asChild>
                 <Link href="/zrodla">Pobierz BPP</Link>

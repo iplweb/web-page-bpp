@@ -471,7 +471,7 @@ export default function CennikPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <div className="print:hidden">
+      <div className="contents print:hidden">
         <Navigation />
       </div>
 

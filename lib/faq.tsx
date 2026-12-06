@@ -18,7 +18,7 @@ export const faqs: { question: string; answer: React.ReactNode }[] = [
   {
     question: "Skąd biorą się dane — czy trzeba wszystko wpisywać ręcznie?",
     answer:
-      "Dużą część danych można zaimportować automatycznie — z PBN, baz CrossRef i Web of Science (przy subskrypcji instytucji), repozytoriów DSpace, a także ze zgłoszeń pracowników. Ręczne wprowadzanie jest możliwe, ale nie jest jedyną drogą.",
+      "Dużą część danych można zaimportować automatycznie — z PBN, baz Crossref i Web of Science (przy subskrypcji instytucji), repozytoriów DSpace, a także ze zgłoszeń pracowników. Ręczne wprowadzanie jest możliwe, ale nie jest jedyną drogą.",
   },
   {
     question: "Czy BPP współpracuje ze sztuczną inteligencją (AI)?",
@@ -101,7 +101,7 @@ export const faqs: { question: string; answer: React.ReactNode }[] = [
     answer: (
       <>
         Tak. Autor przeciąga plik PDF z pracą na stronę, a system sam odczyta tytuł, autorów z afiliacjami, DOI,
-        czasopismo, streszczenie i słowa kluczowe, a brakujące dane uzupełni z CrossRef i PBN. Szczegóły w sekcji{" "}
+        czasopismo, streszczenie i słowa kluczowe, a brakujące dane uzupełni z Crossref i PBN. Szczegóły w sekcji{" "}
         <Link href="/odczyt-pdf" className={LINK}>
           Import publikacji z pliku PDF
         </Link>

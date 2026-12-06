@@ -81,18 +81,18 @@ export default function DemoPage() {
         <div className="container mx-auto px-4 py-12">
           <div className="mb-12 text-center">
             <Badge variant="secondary" className="mb-4">
-              Wersja demonstracyjna
+              Serwis demo
             </Badge>
-            <h1 className="text-4xl font-bold mb-6">Wypróbuj system BPP</h1>
+            <h1 className="text-4xl font-bold mb-6">Zamów serwis demo</h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
-              Przetestuj wszystkie funkcje systemu w bezpłatnej wersji demonstracyjnej lub złóż wniosek o utworzenie
-              dedykowanego serwisu demo.
+              Przygotujemy dla Waszej instytucji serwis demonstracyjny BPP, na którym przetestujecie system na
+              własnych przykładach.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+          <div className="mx-auto mb-16 max-w-3xl space-y-8">
             <div>
-              <Card className="h-full border-amber-200 bg-amber-50 animate-slide-in-left">
+              <Card className="border-amber-200 bg-amber-50 animate-fade-in">
                 <CardHeader>
                   <CheckCircle className="h-10 w-10 text-amber-600 mb-3" />
                   <CardTitle className="text-2xl text-amber-900">Planujesz wdrożenie?</CardTitle>
@@ -118,7 +118,7 @@ export default function DemoPage() {
             </div>
 
             <div>
-              <Card className="h-full animate-slide-in-right">
+              <Card className="animate-fade-in">
                 <CardHeader>
                   <Building className="h-10 w-10 text-primary mb-3" />
                   <CardTitle className="text-2xl">Dedykowany serwis demo</CardTitle>

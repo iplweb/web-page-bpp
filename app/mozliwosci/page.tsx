@@ -38,7 +38,7 @@ export default function FeaturesPage() {
           </div>
 
           <div className="text-center">
-            <h2 className="text-3xl font-bold mb-4">Gotowy na wypróbowanie?</h2>
+            <h2 className="text-3xl font-bold mb-4">Chcesz zobaczyć BPP u siebie?</h2>
             <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
               Przetestuj wszystkie funkcje systemu w bezpłatnej wersji demonstracyjnej lub skontaktuj się z nami w
               sprawie wdrożenia.
@@ -51,7 +51,7 @@ export default function FeaturesPage() {
                 </BookingLink>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link href="/demo">Wypróbuj demo</Link>
+                <Link href="/demo">Zamów serwis demo</Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
                 <Link href="/kontakt">Skontaktuj się</Link>

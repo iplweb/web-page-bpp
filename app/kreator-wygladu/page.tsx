@@ -58,9 +58,6 @@ export default function KreatorWygladuPage() {
       <main className="flex-1">
         <div className="container mx-auto max-w-5xl px-4 py-12">
           <div className="mb-12 text-center">
-            <Badge variant="secondary" className="mb-4">
-              nowość
-            </Badge>
             <h1 className="mb-6 text-4xl font-bold text-balance">Kreator wyglądu</h1>
             <p className="mx-auto max-w-3xl text-xl text-muted-foreground text-pretty">
               Ta sama bibliografia, a wygląda jak Twoja uczelnia. Dopasuj BPP do swoich potrzeb samodzielnie, w
@@ -130,10 +127,6 @@ export default function KreatorWygladuPage() {
               className="mx-auto h-auto w-full max-w-[280px] rounded-2xl border shadow-sm"
             />
           </section>
-
-          <p id="jak-to-dziala" className="mb-16 text-center text-muted-foreground">
-            Technologia: <strong className="text-foreground">Sass</strong>
-          </p>
 
           <p className="mb-6 text-center text-sm text-muted-foreground">
             Zrzuty z bazy demonstracyjnej, dane są fikcyjne.
