@@ -55,7 +55,7 @@ const announcements: Announcement[] = [
       </>
     ),
     description: "Punkty i sloty każdego autora w każdej dyscyplinie, optymalizacja wyboru prac, zestawienia dla jednostek.",
-    href: "/mozliwosci#punktacja",
+    href: "/mozliwosci#raporty",
     cta: "Zobacz metryki",
   },
   {

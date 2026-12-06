@@ -178,6 +178,15 @@ export const kategorie: Kategoria[] = [
     icon: BarChart3,
     title: "Raporty i analizy",
     description: "Zaawansowane możliwości raportowania i analiz",
+    nowosci: [
+      {
+        title: "Metryki ewaluacyjne",
+        description:
+          "Punkty i sloty każdego autora w każdej dyscyplinie, optymalizacja wyboru prac i zestawienia PDF dla kierowników jednostek.",
+        href: "/metryki-ewaluacyjne",
+        linkLabel: "Zobacz metryki",
+      },
+    ],
     details: [
       "Raporty przekrojowe dla dowolnych zapytań",
       "Raporty dla wydziałów, instytucji, zakładów",
@@ -192,17 +201,8 @@ export const kategorie: Kategoria[] = [
   {
     id: "punktacja",
     icon: TrendingUp,
-    title: "Automatyczna punktacja i ewaluacja",
+    title: "Automatyczna punktacja",
     description: "Automatyczne naliczanie punktów na podstawie aktualnych list",
-    nowosci: [
-      {
-        title: "Metryki ewaluacyjne",
-        description:
-          "Punkty i sloty każdego autora w każdej dyscyplinie, optymalizacja wyboru prac i zestawienia PDF dla kierowników jednostek.",
-        href: "/metryki-ewaluacyjne",
-        linkLabel: "Zobacz metryki",
-      },
-    ],
     details: [
       "Punkty na podstawie list czasopism MNiSW",
       "Automatyczne uwzględnianie Impact Factor",

@@ -117,15 +117,24 @@ export default function HomePage() {
                 </CardHeader>
               </Card>
 
-              <Card className="card-hover">
-                <CardHeader>
-                  <BarChart3 className="h-10 w-10 text-primary mb-2" />
-                  <CardTitle>Raporty i analizy</CardTitle>
-                  <CardDescription>
-                    Generowanie raportów dla jednostek, wydziałów i indywidualnych autorów
-                  </CardDescription>
-                </CardHeader>
-              </Card>
+              <Link href="/mozliwosci#raporty" className="group block">
+                <Card className="card-hover h-full">
+                  <CardHeader>
+                    <BarChart3 className="h-10 w-10 text-primary mb-2" />
+                    <CardTitle>Raporty i analizy</CardTitle>
+                    <CardDescription>
+                      Generowanie raportów dla jednostek, wydziałów i indywidualnych autorów oraz metryki
+                      ewaluacyjne
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <span className="inline-flex items-center text-sm font-medium text-primary">
+                      Raporty i metryki ewaluacyjne
+                      <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </Link>
 
               <Card className="card-hover">
                 <CardHeader>
