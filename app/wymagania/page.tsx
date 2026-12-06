@@ -27,16 +27,6 @@ export default function WymaganiaPage() {
           <div className="grid gap-6">
             <Card>
               <CardHeader>
-                <Server className="mb-2 h-8 w-8 text-primary" />
-                <CardTitle>Serwer</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <WymaganiaSerwera />
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
                 <Container className="mb-2 h-8 w-8 text-primary" />
                 <CardTitle>System operacyjny</CardTitle>
               </CardHeader>
@@ -47,6 +37,7 @@ export default function WymaganiaPage() {
                 <p>
                   BPP działa w kontenerach <strong className="text-foreground">Docker</strong>, więc uruchomisz je
                   wszędzie, gdzie działa Docker — na innych dystrybucjach Linuksa, a także na macOS i Windows.
+                  Wdrożenie i utrzymanie na Windows lub macOS jest droższe niż na Linuksie.
                   Instrukcje dla każdego systemu są na stronie{" "}
                   <Link href="/zrodla" className="font-medium text-primary hover:underline">
                     Pobierz BPP
@@ -55,6 +46,16 @@ export default function WymaganiaPage() {
                 </p>
               </CardContent>
             </Card>
+            <Card>
+              <CardHeader>
+                <Server className="mb-2 h-8 w-8 text-primary" />
+                <CardTitle>Serwer</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <WymaganiaSerwera />
+              </CardContent>
+            </Card>
+
 
             <Card>
               <CardHeader>

@@ -54,6 +54,7 @@ export const SECTIONS: Section[] = [
     id: "server",
     fields: [
       { id: "hosting", kind: "radio", options: ["own", "cloud", "unknown"] },
+      { id: "os", kind: "radio", options: ["linux", "windows", "macos", "unknown"] },
       { id: "itTeam", kind: "radio", options: YES_NO },
       { id: "domain", kind: "text" },
     ],
