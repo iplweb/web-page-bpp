@@ -273,15 +273,12 @@ export default function AboutPage() {
                 <Link href="/demo">Wypróbuj demo</Link>
               </Button>
               <Button variant="outline" asChild>
+                <Link href="/zrodla">Pobierz BPP</Link>
+              </Button>
+              <Button variant="outline" asChild>
                 <Link href="/deweloperzy">Zobacz kod źródłowy</Link>
               </Button>
             </div>
-          </div>
-
-          <div className="mb-12 text-center">
-            <Button variant="outline" asChild>
-              <Link href="/pytania">Często zadawane pytania</Link>
-            </Button>
           </div>
 
           <div className="text-center">
