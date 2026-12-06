@@ -10,6 +10,11 @@ import { Button } from "@/components/ui/button"
 
 type Wariant = { id: string; nazwa: string; od: number; do: number; opis: string }
 
+const OPIEKA =
+  "instalacja, wdrożenie, konwersja danych z dotychczasowego systemu, opieka nad BPP i serwerem, kopie zapasowe, aktualizacje"
+const EWALUACJA = `${OPIEKA}, wsparcie w ewaluacji, raportach i rozliczeniach z PBN, szkolenia dla bibliotekarzy`
+const AI = `${EWALUACJA}, podłączenie asystenta AI do bibliografii`
+
 export const WARIANTY: Wariant[] = [
   {
     id: "0",
@@ -23,35 +28,35 @@ export const WARIANTY: Wariant[] = [
     nazwa: "Opieka",
     od: 25_000,
     do: 30_000,
-    opis: "instalacja, wdrożenie, konwersja danych z dotychczasowego systemu, opieka nad BPP i serwerem, kopie zapasowe, aktualizacje",
+    opis: OPIEKA,
   },
   {
     id: "30",
     nazwa: "Opieka ze wsparciem w ewaluacji i PBN",
     od: 30_000,
     do: 40_000,
-    opis: "jak wyżej oraz wsparcie w ewaluacji, raportach i rozliczeniach z PBN, szkolenia dla bibliotekarzy",
+    opis: EWALUACJA,
   },
   {
     id: "40",
     nazwa: "Premium AI",
     od: 40_000,
     do: 50_000,
-    opis: "jak wyżej oraz podłączenie asystenta AI do bibliografii, szkolenia i warsztaty",
+    opis: AI,
   },
   {
     id: "50",
     nazwa: "Premium AI i opieka nad istniejącym DSpace",
     od: 50_000,
     do: 70_000,
-    opis: "jak wyżej oraz stała opieka nad działającym repozytorium DSpace",
+    opis: `${AI}, stała opieka nad działającym repozytorium DSpace`,
   },
   {
     id: "70",
     nazwa: "Premium AI i nowe repozytorium DSpace",
     od: 70_000,
     do: 90_000,
-    opis: "jak wyżej oraz uruchomienie repozytorium DSpace i opieka nad nim",
+    opis: `${AI}, uruchomienie repozytorium DSpace i opieka nad nim`,
   },
   {
     id: "nie-wiem",
