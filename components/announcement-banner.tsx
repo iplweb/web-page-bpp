@@ -32,7 +32,7 @@ const announcements: Announcement[] = [
       </>
     ),
     description:
-      "Upuść PDF w importerze albo w zgłoszeniu — tytuł, autorzy, DOI i czasopismo uzupełnią się same. Technologia GROBID, na serwerze uczelni.",
+      "Upuść PDF w importerze albo w zgłoszeniu — tytuł, autorzy, DOI i czasopismo uzupełnią się same.",
     href: "/mozliwosci#zgloszenia",
     cta: "Zobacz, jak działa",
   },

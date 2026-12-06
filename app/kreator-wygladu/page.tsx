@@ -131,23 +131,9 @@ export default function KreatorWygladuPage() {
             />
           </section>
 
-          <section id="jak-to-dziala" className="mb-16 scroll-mt-24 rounded-lg bg-muted/40 p-6 sm:p-8">
-            <h2 className="mb-3 text-2xl font-bold text-balance">Jak to działa</h2>
-            <p className="mb-3 text-muted-foreground text-pretty">
-              Kreator korzysta z technologii <strong className="text-foreground">Sass</strong> (kompilator dart-sass).
-              Motyw powstaje z tych samych arkuszy stylów, z których budowany jest standardowy wygląd BPP — zmieniają
-              się tylko ustawienia: kolory, czcionki, kształty.
-            </p>
-            <p className="mb-3 text-muted-foreground text-pretty">
-              Podgląd kompiluje przeglądarka administratora, na bieżąco. Po kliknięciu „Zastosuj” serwer BPP tworzy z
-              tych samych plików zwykły plik CSS w osobnym, odizolowanym kontenerze (Node.js) i od tej chwili serwuje
-              go odwiedzającym. Podgląd i wynik są identyczne.
-            </p>
-            <p className="text-muted-foreground text-pretty">
-              Kontrast kolorów kreator sprawdza według WCAG AA (4,5:1). Czcionki z internetu domyślnie ładowane są z
-              Bunny Fonts — europejskiej kopii Google Fonts, która nie zbiera danych odwiedzających.
-            </p>
-          </section>
+          <p id="jak-to-dziala" className="mb-16 text-center text-muted-foreground">
+            Technologia: <strong className="text-foreground">Sass</strong>
+          </p>
 
           <p className="mb-6 text-center text-sm text-muted-foreground">
             Zrzuty z bazy demonstracyjnej, dane są fikcyjne.

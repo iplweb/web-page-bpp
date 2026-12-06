@@ -40,19 +40,15 @@ export interface Kategoria {
 export const odczytPdf: Nowosc = {
   title: "Odczyt danych publikacji z pliku PDF",
   description:
-    "Wystarczy upuścić plik PDF z pracą. System odczyta tytuł, autorów z afiliacjami, DOI, czasopismo, streszczenie i słowa kluczowe, a gdy w pliku jest DOI, pozostałe dane uzupełni z CrossRef i PBN. Działa w importerze publikacji (plik można upuścić w dowolnym miejscu strony importera) oraz w formularzu „Zgłoś publikację”, gdzie PDF wypełnia puste pola i dołącza się do zgłoszenia jako załącznik. Odczytane dane redaktor przegląda przed zapisem; skanów bez warstwy tekstowej system nie odczyta.",
-  technologia:
-    "GROBID — otwarte oprogramowanie (licencja Apache 2.0), które rozpoznaje strukturę artykułów naukowych modelami uczenia maszynowego (CRF). Działa w osobnym kontenerze na serwerze uczelni: plik PDF nie jest wysyłany do żadnej zewnętrznej usługi, a do CrossRef trafia wyłącznie odczytany numer DOI.",
-  uwagi:
-    "Funkcja opcjonalna, włącza ją administrator. Potrzebuje ok. 3,5 GB dodatkowej pamięci RAM (w praktyce serwer z 12–16 GB). Dostępna od najbliższej wersji BPP.",
+    "Upuść plik PDF z pracą — system sam odczyta tytuł, autorów z afiliacjami, DOI, czasopismo, streszczenie i słowa kluczowe, a brakujące dane uzupełni z CrossRef i PBN. Działa w importerze publikacji i w formularzu „Zgłoś publikację”.",
+  technologia: "uczenie maszynowe (GROBID)",
 }
 
 export const kreatorWygladu: Nowosc = {
   title: "Kreator wyglądu",
   description:
     "Kolory, czcionki, logo, menu, przyciski, kafle, stopka i grafika w tle w barwach uczelni, z podglądem na żywo na prawdziwych stronach bazy. Gotowe motywy na start, tryb ciemny, kontrola kontrastu według WCAG AA i historia zmian.",
-  technologia:
-    "Sass (dart-sass) — kreator buduje motyw z tych samych arkuszy stylów, z których powstaje standardowy wygląd BPP. Podgląd kompiluje przeglądarka administratora, a po kliknięciu „Zastosuj” serwer tworzy z nich zwykły plik CSS w osobnym, odizolowanym kontenerze (Node.js). Podgląd i wynik są identyczne.",
+  technologia: "Sass",
   href: "/kreator-wygladu",
   linkLabel: "Więcej o kreatorze",
 }
