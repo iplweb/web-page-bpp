@@ -10,7 +10,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 export const metadata: Metadata = withSeo("/migracja", {
   title: "Migracja z innego systemu - Bibliografia Publikacji Pracowników",
   description:
-    "Przeniesienie danych do BPP z PBN, z repozytorium DSpace, ze starszych systemów (np. Expertus) i z innych systemów, także własnościowych: próbka danych, konwersja, raport liczby rekordów przed i po, weryfikacja z PBN i deduplikacja.",
+    "Przeniesienie danych do BPP z PBN, z repozytorium DSpace, z innych systemów bibliograficznych, także własnościowych: próbka danych, konwersja, raport liczby rekordów przed i po, weryfikacja z PBN i deduplikacja.",
 })
 
 const DOCS = "https://iplweb.github.io/bpp"
@@ -25,13 +25,9 @@ const ZRODLA = [
     description: "Przenosimy opisy prac z repozytorium instytucjonalnego DSpace.",
   },
   {
-    title: "Starsze systemy, np. Expertus",
-    description: "Importujemy dane także z systemów, które mają już swoje lata, m.in. z systemu Expertus.",
-  },
-  {
-    title: "Inne systemy",
+    title: "Inne systemy bibliograficzne",
     description:
-      "Importujemy dane z przeróżnych systemów, także własnościowych. Mamy w tym bardzo bogate doświadczenie.",
+      "Przenosimy dane z innych systemów bibliograficznych (np. Expertus), także własnościowych, na podstawie eksportu z dotychczasowego systemu. Mamy w tym bardzo bogate doświadczenie.",
   },
 ]
 
@@ -42,7 +38,7 @@ const KROKI = [
   },
   {
     title: "Konwersja",
-    text: "Przenosimy publikacje, autorów, jednostki i źródła. Zwykle 2–6 tygodni. W sprawach niejednoznacznych rekordów decyzję podejmuje biblioteka.",
+    text: "Przenosimy publikacje, autorów, jednostki i źródła. Sama konwersja trwa zwykle 2–6 tygodni; weryfikacja i deduplikacja to osobne kroki. W sprawach niejednoznacznych rekordów decyzję podejmuje biblioteka.",
   },
   {
     title: "Raport przed i po",
@@ -73,7 +69,7 @@ export default function MigracjaPage() {
             </p>
           </div>
 
-          <div className="mb-16 grid gap-6 md:grid-cols-2">
+          <div className="mb-16 grid gap-6 md:grid-cols-3">
             {ZRODLA.map((zrodlo) => (
               <Card key={zrodlo.title}>
                 <CardHeader>

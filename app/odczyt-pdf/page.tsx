@@ -82,8 +82,8 @@ export default function OdczytPdfPage() {
           <section id="wymagania" className="mb-16 scroll-mt-24">
             <h2 className="mb-4 text-3xl font-bold text-balance">Dodatkowe wymagania</h2>
             <p className="mb-4 text-lg text-muted-foreground text-pretty">
-              Funkcja jest opcjonalna — włącza ją administrator. Potrzebuje dodatkowo ok. 4 GB pamięci RAM i 1 GB miejsca
-              na dysku, niezależnie od liczby odczytywanych plików.
+              Funkcja jest opcjonalna — włącza ją administrator. Potrzebuje dodatkowo ok. 5 GB pamięci RAM i 4 GB miejsca
+              na dysku.
             </p>
             <p className="text-sm">
               <Link href="/wymagania" className="font-medium text-primary hover:underline">

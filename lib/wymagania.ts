@@ -1,5 +1,5 @@
 // Wymagania serwera BPP. Źródła: dokumentacja bpp-deploy (konfiguracja/limity-zasobow.md:
-// minimum 12 GB RAM, zalecane 16 GB+; GROBID ma stały limit 4 GB) oraz zajętość dysku
+// minimum 12 GB RAM, zalecane 16 GB+; GROBID: +5 GB RAM, +4 GB dysku) oraz zajętość dysku
 // na działających instalacjach (grudzień 2026: 25–50 GB łącznie z kopiami zapasowymi).
 // Zmieniasz tu — zmienia się wszędzie.
 
@@ -34,8 +34,8 @@ export const OPCJE: Opcja[] = [
     id: "grobid",
     nazwa: "Odczyt danych publikacji z pliku PDF",
     opis: "usługa GROBID na tym samym serwerze; przesłane pliki PDF zostają na dysku",
-    ram: 4,
-    dysk: 3,
+    ram: 5,
+    dysk: 4,
     href: "/odczyt-pdf",
   },
 ]

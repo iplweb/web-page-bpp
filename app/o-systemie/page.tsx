@@ -234,6 +234,56 @@ export default function AboutPage() {
                     <p className="text-xs text-muted-foreground">eksport raportów i zestawień</p>
                   </div>
                 </div>
+
+                <div className="flex flex-col items-center text-center space-y-3">
+                  <div className="w-16 h-16 bg-slate-100 rounded-lg flex items-center justify-center">
+                    <span className="text-slate-700 font-bold text-xs">CERIF</span>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">CERIF</h4>
+                    <p className="text-xs text-muted-foreground">eksport w standardzie euroCRIS</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-center text-center space-y-3">
+                  <div className="w-16 h-16 bg-zinc-100 rounded-lg flex items-center justify-center">
+                    <span className="text-zinc-700 font-bold text-xs">LDAP</span>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">LDAP</h4>
+                    <p className="text-xs text-muted-foreground">katalog kont uczelni</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-center text-center space-y-3">
+                  <div className="w-16 h-16 bg-fuchsia-100 rounded-lg flex items-center justify-center">
+                    <span className="text-fuchsia-700 font-bold text-xs">OIDC</span>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">OpenID Connect</h4>
+                    <p className="text-xs text-muted-foreground">logowanie przez dostawcę tożsamości</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-center text-center space-y-3">
+                  <div className="w-16 h-16 bg-orange-100 rounded-lg flex items-center justify-center">
+                    <span className="text-orange-700 font-bold text-xs">PDF</span>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">Odczyt PDF</h4>
+                    <p className="text-xs text-muted-foreground">dane publikacji z pliku</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-center text-center space-y-3">
+                  <div className="w-16 h-16 bg-stone-100 rounded-lg flex items-center justify-center">
+                    <span className="text-stone-700 font-bold text-xs">CSV</span>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">CSV</h4>
+                    <p className="text-xs text-muted-foreground">import i eksport tabel</p>
+                  </div>
+                </div>
               </div>
 
               <p className="mt-8 text-sm text-muted-foreground text-pretty">

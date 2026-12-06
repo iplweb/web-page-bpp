@@ -36,8 +36,8 @@ export default function WymaganiaPage() {
                 </p>
                 <p>
                   BPP działa w kontenerach <strong className="text-foreground">Docker</strong>, więc uruchomisz je
-                  wszędzie, gdzie działa Docker — na innych dystrybucjach Linuksa, a także na macOS i Windows.
-                  Wdrożenie i utrzymanie na Windows lub macOS jest droższe niż na Linuksie.
+                  także na innych dystrybucjach Linuksa. Windows — jeśli jest to konieczne, wdrożymy BPP także na nim,
+                  ale wdrożenie i utrzymanie są wtedy droższe. macOS nadaje się do testów i demonstracji.
                   Instrukcje dla każdego systemu są na stronie{" "}
                   <Link href="/zrodla" className="font-medium text-primary hover:underline">
                     Pobierz BPP
