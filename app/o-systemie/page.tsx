@@ -53,11 +53,14 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="mb-12 text-center">
-            <Button variant="outline" asChild>
-              <Link href="/wymagania">Wymagania systemowe</Link>
-            </Button>
-          </div>
+          <p className="mb-12 text-muted-foreground">
+            Ile pamięci i miejsca na dysku potrzebuje serwer, na jakim systemie działa BPP i czego potrzebują
+            użytkownicy — przeczytasz na stronie{" "}
+            <Link href="/wymagania" className="font-medium text-primary underline underline-offset-2 hover:no-underline">
+              Wymagania systemowe
+            </Link>
+            .
+          </p>
 
           <Card className="mb-12 card-hover animate-fade-in">
             <CardHeader>
