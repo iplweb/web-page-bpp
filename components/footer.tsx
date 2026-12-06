@@ -107,6 +107,11 @@ export function Footer() {
           <p suppressHydrationWarning>
             &copy; 2004-{rok} Bibliografia Publikacji Pracowników. Oprogramowanie na licencji MIT.
           </p>
+          <p className="mt-2 text-xs">
+            Web of Science™ jest znakiem towarowym Clarivate, PubMed® — National Library of Medicine, Primo® — Ex
+            Libris. Wymienione nazwy służą wyłącznie do opisu współpracy systemów; BPP nie jest powiązane z ich
+            właścicielami. Dostęp do danych z płatnych baz wymaga własnej subskrypcji instytucji.
+          </p>
           <p className="mt-2">
             {COMPANY_LINE} ·{" "}
             <a href={`mailto:${COMPANY.email}`} className="hover:text-amber-600 transition-colors">

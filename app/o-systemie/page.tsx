@@ -8,105 +8,14 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ROK_STARTU, latRozwojuBpp, odmienLata } from "@/lib/staz"
 import Link from "next/link"
-import { Server, Monitor, HardDrive, Cpu, Calendar, ChevronDown } from "lucide-react"
+import { Calendar } from "lucide-react"
+import { SchematArchitektury } from "@/components/schemat-architektury"
 
 export const metadata: Metadata = withSeo("/o-systemie", {
   title: "O systemie - Bibliografia Publikacji Pracowników",
   description: "Architektura, wymagania techniczne i historia systemu BPP — open source do zarządzania dorobkiem naukowym jednostek badawczych.",
 })
 
-const faqs = [
-  {
-    question: "Czy pracownicy mogą sami dodawać swoje publikacje?",
-    answer:
-      "Pracownicy zgłaszają swoje prace do systemu, natomiast ich wprowadzaniem i weryfikacją zajmują się wyznaczeni operatorzy (np. pracownicy biblioteki). Dzięki temu dane pozostają spójne, ujednolicone i wolne od duplikatów — jedna praca współautorów nie trafia do bazy w kilku różnych wersjach.",
-  },
-  {
-    question: "Czy system obsługuje logowanie instytucjonalne (Microsoft 365, OpenID, LDAP)?",
-    answer:
-      "Tak. Poza kontami lokalnymi system można zintegrować z logowaniem instytucjonalnym — m.in. OpenID, Microsoft Office 365 oraz LDAP. Możliwe są również inne metody uwierzytelniania dostosowane do infrastruktury uczelni.",
-  },
-  {
-    question: "Skąd biorą się dane — czy trzeba wszystko wpisywać ręcznie?",
-    answer:
-      "Dużą część danych można zaimportować automatycznie — z PBN, baz CrossRef i Web of Science, repozytoriów DSpace, a także ze zgłoszeń pracowników. Ręczne wprowadzanie jest możliwe, ale nie jest jedyną drogą.",
-  },
-  {
-    question: "Czy BPP współpracuje ze sztuczną inteligencją (AI)?",
-    answer: (
-      <>
-        Tak. Serwer <strong>BPP-MCP</strong> podłącza bazę do asystenta AI — np. Claude lub ChatGPT — dzięki czemu o
-        dorobek naukowy można pytać zwykłym językiem i otrzymywać zestawienia oraz wykresy tam, gdzie nie ma gotowego
-        raportu. Asystent łączy się z bazą przez publiczne API, na Twoim koncie i z Twoimi uprawnieniami, wyłącznie do
-        odczytu — niczego nie zmienia ani nie usuwa. Szczegóły opisujemy na stronie{" "}
-        <Link
-          href="/bpp-ai"
-          className="font-medium text-primary underline underline-offset-2 hover:no-underline"
-        >
-          Sztuczna inteligencja w BPP
-        </Link>
-        .
-      </>
-    ),
-  },
-  {
-    question: "Czy darmowe BPP jest okrojone?",
-    answer:
-      "Nie. Jest jedna wersja BPP, na licencji MIT, z metrykami ewaluacyjnymi, wymianą danych z PBN i serwerem MCP dla asystentów AI. Płaci się za opiekę i pomoc, a nie za odblokowanie funkcji.",
-  },
-  {
-    question: "BPP jest projektem jednoosobowym. Co, gdy Pana zabraknie?",
-    answer: (
-      <>
-        Przez {latRozwojuBpp()} {odmienLata(latRozwojuBpp())} mnie nie zabrakło. A gdyby kiedyś tak się stało: BPP jest projektem otwartym, kod i
-        dokumentacja są publiczne, a system stoi na Waszym serwerze. Nadal działa i może się nim zająć każdy programista
-        Django. Warto zadać to samo pytanie innym dostawcom: co z zamkniętym systemem i danymi w cudzej chmurze, gdy
-        producent zbankrutuje albo wycofa produkt?
-      </>
-    ),
-  },
-  {
-    question: "Czy jedna instalacja obsłuży kilka jednostek lub uczelni?",
-    answer:
-      "Tak. Mechanizm federacji pozwala obsługiwać wiele instytucji na jednej instalacji oprogramowania, co upraszcza utrzymanie i obniża koszty dla grup jednostek.",
-  },
-  {
-    question: "Gdzie przechowywane są dane? Czy to usługa w chmurze?",
-    answer:
-      "BPP instalujecie na własnym serwerze lub na wskazanym przez Was hostingu. Macie pełną kontrolę nad danymi — to nie jest zamknięta usługa typu SaaS.",
-  },
-  {
-    question: "Czy system liczy punkty i wspiera ewaluację?",
-    answer:
-      "Tak. System automatycznie nalicza punkty na podstawie aktualnych list ministerialnych, analizuje sloty i pomaga przygotować dane do ewaluacji jednostki.",
-  },
-  {
-    question: "Czy potrzebujemy własnego działu IT, żeby utrzymać system?",
-    answer: (
-      <>
-        BPP można wdrożyć samodzielnie — jest oprogramowaniem open source, a proces instalacji ułatwia narzędzie{" "}
-        <a
-          href="https://github.com/iplweb/bpp-deploy"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-primary underline underline-offset-2 hover:no-underline"
-        >
-          bpp-deploy
-        </a>{" "}
-        wraz z{" "}
-        <a
-          href="https://iplweb.github.io/bpp-deploy/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-primary underline underline-offset-2 hover:no-underline"
-        >
-          pełną dokumentacją wdrożenia
-        </a>
-        . Dostępne jest też komercyjne wsparcie wdrożeniowe i utrzymaniowe.
-      </>
-    ),
-  },
-]
 
 export default function AboutPage() {
   const latRozwoju = latRozwojuBpp()
@@ -145,76 +54,25 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 animate-stagger">
-            <Card className="card-hover">
-              <CardHeader>
-                <Monitor className="h-8 w-8 text-primary mb-2" />
-                <CardTitle>Wymagania klienta</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-sm">
-                  <li>• Dostęp przez przeglądarkę WWW</li>
-                  <li>• Obsługa wszystkich nowoczesnych przeglądarek</li>
-                  <li>• Kompatybilność z urządzeniami mobilnymi</li>
-                  <li>• Systemy iOS i Android</li>
-                </ul>
-              </CardContent>
-            </Card>
+          <p className="mb-12 text-muted-foreground">
+            Ile pamięci i miejsca na dysku potrzebuje serwer, na jakim systemie działa BPP i czego potrzebują
+            użytkownicy — przeczytasz na stronie{" "}
+            <Link href="/wymagania" className="font-medium text-primary underline underline-offset-2 hover:no-underline">
+              Wymagania systemowe
+            </Link>
+            .
+          </p>
 
-            <Card className="card-hover">
-              <CardHeader>
-                <Server className="h-8 w-8 text-primary mb-2" />
-                <CardTitle>Wymagania serwera</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="font-semibold text-sm mb-2">Minimalne:</h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>• 8 GB RAM</li>
-                      <li>• 30 GB przestrzeni dyskowej</li>
-                      <li>• Ubuntu GNU/Linux 64-bit</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-sm mb-2">Optymalne:</h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>• 12-16 GB RAM</li>
-                      <li>• 64 GB przestrzeni dyskowej</li>
-                      <li>• Celem osiągnięcia najlepszej wydajności, możliwe jest oddzielenie serwera bazodanowego i aplikacyjnego na dwie maszyny</li>
-                    </ul>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          <Card className="mb-12 card-hover animate-fade-in">
+          <Card className="mb-12 animate-fade-in">
             <CardHeader>
               <CardTitle>Architektura modularna</CardTitle>
-              <CardDescription>System zbudowany w sposób modularny dla maksymalnej elastyczności</CardDescription>
+              <CardDescription>
+                Kilkanaście współpracujących usług, każda z własnym przydziałem pamięci i procesora. Cały zestaw
+                instaluje się i aktualizuje jednym poleceniem.
+              </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="flex items-start space-x-3">
-                  <HardDrive className="h-6 w-6 text-primary mt-1" />
-                  <div>
-                    <h4 className="font-semibold mb-2">Serwer bazodanowy</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Dedykowany serwer do przechowywania i zarządzania danymi publikacji
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <Cpu className="h-6 w-6 text-primary mt-1" />
-                  <div>
-                    <h4 className="font-semibold mb-2">Serwer aplikacji</h4>
-                    <p className="text-sm text-muted-foreground">
-                      Serwer obsługujący logikę biznesową i interfejs użytkownika
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <SchematArchitektury />
             </CardContent>
           </Card>
 
@@ -376,6 +234,56 @@ export default function AboutPage() {
                     <p className="text-xs text-muted-foreground">eksport raportów i zestawień</p>
                   </div>
                 </div>
+
+                <div className="flex flex-col items-center text-center space-y-3">
+                  <div className="w-16 h-16 bg-slate-100 rounded-lg flex items-center justify-center">
+                    <span className="text-slate-700 font-bold text-xs">CERIF</span>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">CERIF</h4>
+                    <p className="text-xs text-muted-foreground">eksport w standardzie euroCRIS</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-center text-center space-y-3">
+                  <div className="w-16 h-16 bg-zinc-100 rounded-lg flex items-center justify-center">
+                    <span className="text-zinc-700 font-bold text-xs">LDAP</span>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">LDAP</h4>
+                    <p className="text-xs text-muted-foreground">katalog kont uczelni</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-center text-center space-y-3">
+                  <div className="w-16 h-16 bg-fuchsia-100 rounded-lg flex items-center justify-center">
+                    <span className="text-fuchsia-700 font-bold text-xs">OIDC</span>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">OpenID Connect</h4>
+                    <p className="text-xs text-muted-foreground">logowanie przez dostawcę tożsamości</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-center text-center space-y-3">
+                  <div className="w-16 h-16 bg-orange-100 rounded-lg flex items-center justify-center">
+                    <span className="text-orange-700 font-bold text-xs">PDF</span>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">Odczyt PDF</h4>
+                    <p className="text-xs text-muted-foreground">dane publikacji z pliku</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col items-center text-center space-y-3">
+                  <div className="w-16 h-16 bg-stone-100 rounded-lg flex items-center justify-center">
+                    <span className="text-stone-700 font-bold text-xs">CSV</span>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-sm">CSV</h4>
+                    <p className="text-xs text-muted-foreground">import i eksport tabel</p>
+                  </div>
+                </div>
               </div>
 
               <p className="mt-8 text-sm text-muted-foreground text-pretty">
@@ -403,26 +311,11 @@ export default function AboutPage() {
                 <Link href="/demo">Wypróbuj demo</Link>
               </Button>
               <Button variant="outline" asChild>
+                <Link href="/zrodla">Pobierz BPP</Link>
+              </Button>
+              <Button variant="outline" asChild>
                 <Link href="/deweloperzy">Zobacz kod źródłowy</Link>
               </Button>
-            </div>
-          </div>
-
-          <div className="mb-12">
-            <h2 className="text-2xl font-bold mb-6 text-center">Często zadawane pytania</h2>
-            <div className="space-y-3">
-              {faqs.map((faq, index) => (
-                <details
-                  key={index}
-                  className="group rounded-lg border bg-card px-5 py-4 [&_summary::-webkit-details-marker]:hidden"
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
-                    {faq.question}
-                    <ChevronDown className="h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
-                  </summary>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{faq.answer}</p>
-                </details>
-              ))}
             </div>
           </div>
 

@@ -15,7 +15,7 @@ import { latRozwojuBpp, odmienLata } from "@/lib/staz"
 export const metadata: Metadata = withSeo("/", {
   title: "Bibliografia Publikacji Pracowników - System zarządzania publikacjami naukowymi",
   description:
-    "Profesjonalny system informatyczny do katalogowania publikacji pracowników jednostek naukowych. Oprogramowanie open source na licencji MIT.",
+    "Profesjonalny system bibliograficzny klasy CRIS do katalogowania publikacji pracowników jednostek naukowych. Oprogramowanie open source na licencji MIT.",
 })
 
 export default function HomePage() {
@@ -48,7 +48,7 @@ export default function HomePage() {
             </Badge>
 
             <p className="text-xl text-muted-foreground mb-8 text-pretty max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.3s" }}>
-              Profesjonalny system informatyczny do katalogowania i zarządzania publikacjami pracowników jednostek
+              Profesjonalny system bibliograficzny klasy CRIS do katalogowania i zarządzania publikacjami pracowników jednostek
               naukowych. Modyfikowany pod najdrobniejsze zarządzenia Ministerstwa czy wahnięcia API PBNu. Przez{" "}
               <span suppressHydrationWarning>
                 {latRozwoju} {odmienLata(latRozwoju)}
@@ -117,15 +117,24 @@ export default function HomePage() {
                 </CardHeader>
               </Card>
 
-              <Card className="card-hover">
-                <CardHeader>
-                  <BarChart3 className="h-10 w-10 text-primary mb-2" />
-                  <CardTitle>Raporty i analizy</CardTitle>
-                  <CardDescription>
-                    Generowanie raportów dla jednostek, wydziałów i indywidualnych autorów
-                  </CardDescription>
-                </CardHeader>
-              </Card>
+              <Link href="/mozliwosci#raporty" className="group block">
+                <Card className="card-hover h-full">
+                  <CardHeader>
+                    <BarChart3 className="h-10 w-10 text-primary mb-2" />
+                    <CardTitle>Raporty i analizy</CardTitle>
+                    <CardDescription>
+                      Generowanie raportów dla jednostek, wydziałów i indywidualnych autorów oraz metryki
+                      ewaluacyjne
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <span className="inline-flex items-center text-sm font-medium text-primary">
+                      Raporty i metryki ewaluacyjne
+                      <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </Link>
 
               <Card className="card-hover">
                 <CardHeader>
@@ -152,6 +161,7 @@ export default function HomePage() {
                     <Badge variant="secondary">CrossRef</Badge>
                     <Badge variant="secondary">Web of Science</Badge>
                     <Badge variant="secondary">BibTeX</Badge>
+                    <Badge variant="secondary">Plik PDF</Badge>
                     <Badge variant="secondary">Zgłoszenia prac</Badge>
                     <Badge variant="secondary">Inne</Badge>
                   </div>
@@ -244,6 +254,15 @@ export default function HomePage() {
                   <CardDescription>Oprogramowanie open source bez dodatkowych opłat licencyjnych</CardDescription>
                 </CardHeader>
               </Card>
+            </div>
+
+            <div className="mt-10 text-center">
+              <Button size="lg" variant="outline" asChild>
+                <Link href="/mozliwosci">
+                  Wszystkie możliwości systemu
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
             </div>
           </div>
         </section>

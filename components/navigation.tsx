@@ -28,18 +28,33 @@ type NavItem = {
 type NavEntry = { name: string; href: string } | { name: string; items: NavItem[] }
 
 const navigation: NavEntry[] = [
-  { name: "Witamy", href: "/" },
   {
-    name: "System",
+    name: "O systemie",
     items: [
-      { name: "O systemie", href: "/o-systemie", description: "Czym jest BPP i dla kogo powstał" },
-      { name: "Możliwości", href: "/mozliwosci", description: "Funkcje, integracje i interfejs" },
-      { name: "Kto korzysta", href: "/wdrozenia", description: "Uczelnie i instytuty korzystające z systemu" },
+      { name: "Opis systemu", href: "/o-systemie", description: "Czym jest BPP i dla kogo powstał" },
+      {
+        name: "Przykłady wdrożeń",
+        href: "/wdrozenia",
+        description: "Kto korzysta: uczelnie i instytuty korzystające z systemu",
+      },
+      { name: "Wymagania systemowe", href: "/wymagania", description: "Serwer, system operacyjny, przeglądarka" },
+      { name: "Bezpieczeństwo i RODO", href: "/bezpieczenstwo", description: "Gdzie są dane, kopie, logowanie, dane osobowe" },
     ],
   },
   {
-    name: "Nowości",
+    name: "Możliwości",
     items: [
+      {
+        name: "Przegląd możliwości",
+        href: "/mozliwosci",
+        description: "Wszystkie funkcje systemu w jednym miejscu",
+      },
+      {
+        name: "Odczyt danych z PDF",
+        href: "/odczyt-pdf",
+        description: "Tytuł, autorzy i DOI prosto z pliku pracy",
+        badge: "nowość",
+      },
       {
         name: "Metryki ewaluacyjne",
         href: "/metryki-ewaluacyjne",
@@ -52,8 +67,8 @@ const navigation: NavEntry[] = [
         description: "Kolory, czcionki i logo Twojej uczelni",
         badge: "nowość",
       },
-      { name: "BPP-CRIS", href: "/bpp-cris", description: "Ewolucja w system informacji o nauce", badge: "nowe" },
-      { name: "AI w BPP", href: "/bpp-ai", description: "Serwer MCP i asystent sztucznej inteligencji", badge: "nowe" },
+      { name: "BPP-CRIS", href: "/bpp-cris", description: "Ewolucja w system informacji o nauce", badge: "nowość" },
+      { name: "AI w BPP", href: "/bpp-ai", description: "Serwer MCP i asystent sztucznej inteligencji", badge: "nowość" },
     ],
   },
   {
@@ -61,6 +76,7 @@ const navigation: NavEntry[] = [
     items: [
       { name: "Kontakt", href: "/kontakt", description: "Napisz do nas w sprawie wdrożenia" },
       { name: "Wsparcie techniczne", href: "/wsparcie", description: "Pomoc, utrzymanie i rozwój instalacji" },
+      { name: "Często zadawane pytania", href: "/pytania", description: "Koszty, wdrożenie, dane, utrzymanie" },
       {
         name: "Wsparcie społeczności",
         href: "https://github.com/iplweb/bpp/discussions",
@@ -82,7 +98,7 @@ const navigation: NavEntry[] = [
       { name: "Demo", href: "/demo", description: "Wypróbuj system lub zamów serwis demo" },
       { name: "Cennik", href: "/cennik", description: "Jaki masz budżet na BPP?" },
       { name: "Przetargi i wnioski", href: "/przetargi", description: "Wzór opisu zamówienia, kryteria, fragmenty do wniosków" },
-      { name: "Harmonogram wdrożenia", href: "/harmonogram", description: "Jak przebiega wdrożenie krok po kroku" },
+      { name: "Harmonogram wdrożenia", href: "/harmonogram", description: "Wdrożenie krok po kroku, migracja danych" },
       { name: "Kwestionariusz", href: "/kwestionariusz", description: "Kilka pytań przed wyceną wdrożenia" },
     ],
   },

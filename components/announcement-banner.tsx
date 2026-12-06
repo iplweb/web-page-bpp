@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
-import { ArrowRight, BarChart3, Globe, MonitorDown, Palette, Sparkles } from "lucide-react"
+import { ArrowRight, BarChart3, FileScan, Globe, MonitorDown, Palette, Sparkles } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 /**
- * Pojedynczy, kompaktowy banner zamiast trzech dużych paneli nad hero.
+ * Pojedynczy, kompaktowy banner nowości nad hero.
  * Rotuje automatycznie co kilka sekund; kropki pod banerem pozwalają
  * wybrać ogłoszenie ręcznie.
  */
@@ -21,18 +21,20 @@ interface Announcement {
   cta: string
 }
 
+// Najnowsze na górze. Nowości prowadzą do odpowiedniej kategorii na stronie
+// „Możliwości” (/mozliwosci#…), skąd jest link do podstrony, jeśli ją ma.
 const announcements: Announcement[] = [
   {
-    icon: BarChart3,
+    icon: FileScan,
     title: (
       <>
-        Metryki <span className="text-primary">ewaluacyjne</span>
+        Dane publikacji <span className="text-primary">z pliku PDF</span>
       </>
     ),
     description:
-      "Punkty i sloty każdego autora w każdej dyscyplinie, optymalizacja wyboru prac i zestawienia dla kierowników jednostek.",
-    href: "/metryki-ewaluacyjne",
-    cta: "Zobacz metryki",
+      "Upuść PDF w importerze albo w zgłoszeniu — tytuł, autorzy, DOI i czasopismo uzupełnią się same.",
+    href: "/odczyt-pdf",
+    cta: "Zobacz, jak działa",
   },
   {
     icon: Palette,
@@ -41,21 +43,20 @@ const announcements: Announcement[] = [
         Kreator <span className="text-primary">wyglądu</span>
       </>
     ),
-    description: "Dopasuj BPP do barw swojej uczelni: kolory, czcionki, logo i tryb ciemny, z podglądem na żywo.",
-    href: "/kreator-wygladu",
+    description: "Kolory, czcionki, logo i tryb ciemny uczelni, z podglądem na żywo. Technologia Sass.",
+    href: "/mozliwosci#interfejs",
     cta: "Zobacz kreator",
   },
   {
-    icon: Globe,
+    icon: BarChart3,
     title: (
       <>
-        Interoperacyjność z <span className="text-primary">euroCRIS</span>
+        Metryki <span className="text-primary">ewaluacyjne</span>
       </>
     ),
-    description:
-      "BPP eksportuje dane w standardzie CERIF-XML wg wytycznych OpenAIRE, a projekty i granty są już dostępne.",
-    href: "/bpp-cris",
-    cta: "Zobacz szczegóły",
+    description: "Punkty i sloty każdego autora w każdej dyscyplinie, optymalizacja wyboru prac, zestawienia dla jednostek.",
+    href: "/mozliwosci#raporty",
+    cta: "Zobacz metryki",
   },
   {
     icon: Sparkles,
@@ -64,10 +65,20 @@ const announcements: Announcement[] = [
         Sztuczna inteligencja w <span className="text-primary">BPP</span>
       </>
     ),
-    description:
-      "O dorobek uczelni zapytasz po polsku, a modele językowe mają własne drzwi do danych — natywny serwer MCP i otwarte API.",
-    href: "/bpp-ai",
+    description: "O dorobek uczelni zapytasz po polsku — natywny serwer MCP i otwarte API.",
+    href: "/mozliwosci#sztuczna-inteligencja",
     cta: "Poznaj BPP-AI",
+  },
+  {
+    icon: Globe,
+    title: (
+      <>
+        Interoperacyjność z <span className="text-primary">euroCRIS</span>
+      </>
+    ),
+    description: "Eksport w standardzie CERIF-XML wg wytycznych OpenAIRE, projekty i granty.",
+    href: "/mozliwosci#integracje",
+    cta: "Zobacz szczegóły",
   },
   {
     icon: MonitorDown,
@@ -76,8 +87,7 @@ const announcements: Announcement[] = [
         Gotowy instalator BPP dla <span className="text-primary">Windows</span>
       </>
     ),
-    description:
-      "Pobierz mały plik BPP-Setup i uruchom dwuklikiem — instalator sam pobierze i skonfiguruje wszystkie komponenty systemu.",
+    description: "Mały plik BPP-Setup uruchamiany dwuklikiem sam pobierze i skonfiguruje wszystkie komponenty.",
     href: "/zrodla?os=windows",
     cta: "Zobacz instrukcję",
   },
@@ -111,18 +121,18 @@ export function AnnouncementBanner() {
       >
         <Link
           href={current.href}
-          className="group block overflow-hidden rounded-2xl border-2 border-orange-300/70 bg-gradient-to-r from-orange-400/50 via-orange-300/30 to-transparent px-5 py-4 shadow-sm transition-all hover:border-orange-400/80 hover:shadow-md sm:px-7 sm:py-5"
+          className="group block overflow-hidden rounded-2xl border-2 border-orange-300/70 bg-gradient-to-r from-orange-400/50 via-orange-300/30 to-transparent px-4 py-3 shadow-sm transition-all hover:border-orange-400/80 hover:shadow-md sm:px-6 sm:py-3.5"
         >
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-              <Icon className="h-6 w-6" aria-hidden />
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary sm:flex">
+              <Icon className="h-5 w-5" aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-bold sm:text-xl">{current.title}</h2>
+                <h2 className="text-base font-bold sm:text-lg">{current.title}</h2>
                 <Badge variant="secondary">nowość</Badge>
               </div>
-              <p className="mt-0.5 text-sm text-muted-foreground text-pretty sm:text-base">
+              <p className="mt-0.5 text-sm text-muted-foreground text-pretty">
                 {current.description}
               </p>
             </div>
@@ -134,7 +144,7 @@ export function AnnouncementBanner() {
         </Link>
 
         {/* Kropki — osobny wiersz pod banerem */}
-        <div className="mt-2 flex items-center justify-center">
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
           <div className="flex items-center gap-2" role="tablist" aria-label="Wybór ogłoszenia">
             {announcements.map((a, i) => (
               <button
@@ -152,6 +162,9 @@ export function AnnouncementBanner() {
               />
             ))}
           </div>
+          <Link href="/mozliwosci" className="text-xs font-medium text-muted-foreground hover:text-primary hover:underline">
+            Wszystkie możliwości systemu →
+          </Link>
         </div>
       </div>
     </section>
