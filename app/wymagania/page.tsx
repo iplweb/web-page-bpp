@@ -1,0 +1,78 @@
+import { withSeo } from "@/lib/seo"
+import type { Metadata } from "next"
+import Link from "next/link"
+import { Monitor, Server, Container } from "lucide-react"
+import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
+import { WymaganiaSerwera } from "@/components/wymagania-serwera"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+
+export const metadata: Metadata = withSeo("/wymagania", {
+  title: "Wymagania systemowe - Bibliografia Publikacji Pracowników",
+  description:
+    "Wymagania systemowe BPP: serwer (RAM, dysk), system operacyjny (zalecany Ubuntu GNU/Linux, Docker także na macOS i Windows), przeglądarka. Wymagania rosną z funkcjami dodatkowymi.",
+})
+
+export default function WymaganiaPage() {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navigation />
+      <main className="flex-1">
+        <div className="container mx-auto max-w-4xl px-4 py-12">
+          <h1 className="mb-4 text-center text-4xl font-bold text-balance">Wymagania systemowe</h1>
+          <p className="mx-auto mb-12 max-w-2xl text-center text-lg text-muted-foreground text-pretty">
+            Zaznacz funkcje dodatkowe, z których chcesz korzystać — wymagania serwera przeliczą się same.
+          </p>
+
+          <div className="grid gap-6">
+            <Card>
+              <CardHeader>
+                <Server className="mb-2 h-8 w-8 text-primary" />
+                <CardTitle>Serwer</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <WymaganiaSerwera />
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <Container className="mb-2 h-8 w-8 text-primary" />
+                <CardTitle>System operacyjny</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3 text-sm text-muted-foreground">
+                <p>
+                  Na serwer zalecamy <strong className="text-foreground">Ubuntu GNU/Linux</strong> (64-bit).
+                </p>
+                <p>
+                  BPP działa w kontenerach <strong className="text-foreground">Docker</strong>, więc uruchomisz je
+                  wszędzie, gdzie działa Docker — na innych dystrybucjach Linuksa, a także na macOS i Windows.
+                  Instrukcje dla każdego systemu są na stronie{" "}
+                  <Link href="/zrodla" className="font-medium text-primary hover:underline">
+                    Pobierz BPP
+                  </Link>
+                  .
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <Monitor className="mb-2 h-8 w-8 text-primary" />
+                <CardTitle>Użytkownicy</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  <li>• Dostęp przez przeglądarkę WWW — bez instalowania czegokolwiek na komputerach</li>
+                  <li>• Wszystkie nowoczesne przeglądarki</li>
+                  <li>• Telefony i tablety z systemem iOS i Android</li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  )
+}

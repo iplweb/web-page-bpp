@@ -8,8 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ROK_STARTU, latRozwojuBpp, odmienLata } from "@/lib/staz"
 import Link from "next/link"
-import { WymaganiaSerwera } from "@/components/wymagania-serwera"
-import { Server, Monitor, HardDrive, Cpu, Calendar } from "lucide-react"
+import { HardDrive, Cpu, Calendar } from "lucide-react"
 
 export const metadata: Metadata = withSeo("/o-systemie", {
   title: "O systemie - Bibliografia Publikacji Pracowników",
@@ -54,31 +53,10 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 animate-stagger">
-            <Card className="card-hover">
-              <CardHeader>
-                <Monitor className="h-8 w-8 text-primary mb-2" />
-                <CardTitle>Wymagania klienta</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-sm">
-                  <li>• Dostęp przez przeglądarkę WWW</li>
-                  <li>• Obsługa wszystkich nowoczesnych przeglądarek</li>
-                  <li>• Kompatybilność z urządzeniami mobilnymi</li>
-                  <li>• Systemy iOS i Android</li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            <Card className="card-hover">
-              <CardHeader>
-                <Server className="h-8 w-8 text-primary mb-2" />
-                <CardTitle>Wymagania serwera</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <WymaganiaSerwera />
-              </CardContent>
-            </Card>
+          <div className="mb-12 text-center">
+            <Button variant="outline" asChild>
+              <Link href="/wymagania">Wymagania systemowe</Link>
+            </Button>
           </div>
 
           <Card className="mb-12 card-hover animate-fade-in">

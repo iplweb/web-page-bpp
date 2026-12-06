@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/seo"
 const PAGES: [path: string, priority: number][] = [
   ["", 1],
   ["/o-systemie", 0.8],
+  ["/wymagania", 0.7],
   ["/mozliwosci", 0.8],
   ["/metryki-ewaluacyjne", 0.9],
   ["/kreator-wygladu", 0.8],

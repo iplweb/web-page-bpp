@@ -18,7 +18,6 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
         <ul className="space-y-1 text-sm text-muted-foreground">
           <li>• {BAZA.ramMin + ram} GB RAM</li>
           <li>• {BAZA.dyskMin + dysk} GB przestrzeni dyskowej</li>
-          <li>• Ubuntu GNU/Linux 64-bit</li>
         </ul>
       </div>
       <div>

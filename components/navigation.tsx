@@ -29,15 +29,16 @@ type NavEntry = { name: string; href: string } | { name: string; items: NavItem[
 
 const navigation: NavEntry[] = [
   {
-    name: "Witamy",
+    name: "O systemie",
     items: [
       { name: "Strona główna", href: "/", description: "BPP w skrócie i najnowsze zmiany" },
-      { name: "O systemie", href: "/o-systemie", description: "Czym jest BPP i dla kogo powstał" },
+      { name: "Opis systemu", href: "/o-systemie", description: "Czym jest BPP i dla kogo powstał" },
       {
         name: "Przykłady wdrożeń",
         href: "/wdrozenia",
         description: "Kto korzysta: uczelnie i instytuty korzystające z systemu",
       },
+      { name: "Wymagania systemowe", href: "/wymagania", description: "Serwer, system operacyjny, przeglądarka" },
     ],
   },
   {
