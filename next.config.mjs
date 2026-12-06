@@ -9,6 +9,11 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/migracja", destination: "/harmonogram#migracja", permanent: true },
+      {
+        source: "/pierwszy-miesiac",
+        destination: "https://iplweb.github.io/bpp/redaktor/pierwszy-miesiac/",
+        permanent: true,
+      },
     ]
   },
   // Next.js Image Optimization działa na Vercel / serwerze Node.
