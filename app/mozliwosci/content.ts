@@ -52,7 +52,6 @@ export const kreatorWygladu: Nowosc = {
   title: "Kreator wyglądu",
   description:
     "Kolory, czcionki, logo, menu, przyciski, kafle, stopka i grafika w tle w barwach uczelni, z podglądem na żywo na prawdziwych stronach bazy. Gotowe motywy na start, tryb ciemny, kontrola kontrastu według WCAG AA i historia zmian.",
-  technologia: "Sass",
   href: "/kreator-wygladu",
   linkLabel: "Więcej o kreatorze",
 }

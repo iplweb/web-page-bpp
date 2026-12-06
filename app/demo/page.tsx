@@ -90,9 +90,9 @@ export default function DemoPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+          <div className="mx-auto mb-16 max-w-3xl space-y-8">
             <div>
-              <Card className="h-fit border-amber-200 bg-amber-50 animate-slide-in-left">
+              <Card className="border-amber-200 bg-amber-50 animate-fade-in">
                 <CardHeader>
                   <CheckCircle className="h-10 w-10 text-amber-600 mb-3" />
                   <CardTitle className="text-2xl text-amber-900">Planujesz wdrożenie?</CardTitle>
@@ -109,7 +109,7 @@ export default function DemoPage() {
                   </p>
                   <Link
                     href="/kwestionariusz"
-                    className="inline-flex items-center rounded-md bg-amber-700 px-4 py-2 font-medium text-white hover:bg-amber-800"
+                    className="inline-flex items-center rounded-md bg-amber-600 px-4 py-2 font-medium text-white hover:bg-amber-700"
                   >
                     Wypełnij kwestionariusz wdrożeniowy
                   </Link>
@@ -118,7 +118,7 @@ export default function DemoPage() {
             </div>
 
             <div>
-              <Card className="h-full animate-slide-in-right">
+              <Card className="animate-fade-in">
                 <CardHeader>
                   <Building className="h-10 w-10 text-primary mb-3" />
                   <CardTitle className="text-2xl">Dedykowany serwis demo</CardTitle>

@@ -128,10 +128,6 @@ export default function KreatorWygladuPage() {
             />
           </section>
 
-          <p id="jak-to-dziala" className="mb-16 text-center text-muted-foreground">
-            Technologia: <strong className="text-foreground">Sass</strong>
-          </p>
-
           <p className="mb-6 text-center text-sm text-muted-foreground">
             Zrzuty z bazy demonstracyjnej, dane są fikcyjne.
           </p>

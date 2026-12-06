@@ -31,6 +31,7 @@ const navigation: NavEntry[] = [
   {
     name: "O systemie",
     items: [
+      { name: "Strona główna", href: "/", description: "BPP w skrócie i najnowsze zmiany" },
       { name: "Opis systemu", href: "/o-systemie", description: "Czym jest BPP i dla kogo powstał" },
       {
         name: "Przykłady wdrożeń",
