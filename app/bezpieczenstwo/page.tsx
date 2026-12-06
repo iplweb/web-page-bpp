@@ -27,7 +27,7 @@ const SECTIONS = [
     icon: Server,
     title: "Gdzie są dane",
     points: [
-      "BPP działa na serwerze uczelni albo na hostingu, który wskażecie. To nie jest usługa w cudzej chmurze (SaaS).",
+      "BPP działa na serwerze uczelni albo na hostingu, który wskażecie (na życzenie także na naszym serwerze w UE). To nie jest usługa w cudzej chmurze (SaaS).",
       "Baza danych, pliki dołączone do zgłoszeń i kopie zapasowe są pod Waszą kontrolą.",
       "Pełna kopia bazy jest na Waszym serwerze, więc dane zawsze macie u siebie.",
     ],
@@ -89,7 +89,7 @@ const SECTIONS = [
     title: "Aktualizacje bezpieczeństwa",
     points: [
       "Poprawki bezpieczeństwa wychodzą w najnowszej wersji BPP.",
-      "Każda wersja przed publikacją jest sprawdzana pod kątem znanych podatności. Wersja z krytyczną podatnością, dla której istnieje poprawka, nie zostanie opublikowana.",
+      "Każda wersja przed publikacją jest sprawdzana pod kątem znanych podatności. Proces wydania blokuje publikację wersji z krytyczną podatnością, dla której istnieje poprawka.",
       "Przed aktualizacją można zrobić próbę na kopii bazy, bez wpływu na działający system. Wersję można też przypiąć, żeby nic nie zmieniło się samo.",
       "Lukę bezpieczeństwa można zgłosić poufnie; zasady są w polityce bezpieczeństwa.",
     ],
@@ -124,7 +124,7 @@ const DLA_IT = [
   "Linux (zalecany Ubuntu) i Docker; wymagania sprzętowe policzy kalkulator na stronie Wymagania systemowe.",
   "HTTPS: Let's Encrypt z automatycznym odnawianiem albo własny certyfikat; uzupełnianie brakującego certyfikatu pośredniego.",
   "Zapora aplikacji WWW: ModSecurity z regułami OWASP CRS, w trybie blokowania.",
-  "Logowanie: LDAP / Active Directory, Microsoft Entra ID, OpenID Connect (np. Keycloak), ORCID. MFA po stronie dostawcy tożsamości. SAML nie jest obsługiwany.",
+  "Logowanie: LDAP / Active Directory, Microsoft Entra ID, OpenID Connect (np. Keycloak), ORCID. MFA po stronie dostawcy tożsamości. SAML (np. PIONIER.Id) — na życzenie.",
   "Kopie: co noc baza, pliki i konfiguracja; 7 kopii lokalnie, zaszyfrowana kopia zdalna (rclone crypt). Hasło do kopii zdalnej trzymajcie w menedżerze haseł instytucji, poza serwerem.",
   "Odtworzenie serwera z kopii zdalnej jedną procedurą; próba odtworzenia obok produkcji.",
   "Sekrety integracji (PBN, ORCID, DSpace i inne) szyfrowane w bazie danych.",

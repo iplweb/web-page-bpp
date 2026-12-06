@@ -62,7 +62,7 @@ const steps = [
     icon: MessageSquare,
     title: "Pytaj własnymi słowami",
     description:
-      "Asystent sam dobiera narzędzia: wyszukuje publikacje i autorów, czyta rekordy, składa zestawienia i wykresy. Wyłącznie do odczytu.",
+      "Asystent sam dobiera narzędzia: wyszukuje publikacje i autorów, czyta rekordy, składa zestawienia i wykresy. Po włączeniu przez administratora może też redagować prace.",
   },
 ]
 
@@ -265,9 +265,9 @@ const privacyPoints = [
   },
   {
     icon: EyeOff,
-    title: "Tylko do odczytu",
+    title: "Domyślnie tylko odczyt",
     description:
-      "Serwer nie tworzy, nie zmienia ani nie usuwa danych w BPP. Bez logowania działa wyłącznie na danych publicznych.",
+      "Domyślnie serwer niczego w BPP nie zmienia. Redagowanie prac administrator włącza osobno; każda zmiana trafia do historii rekordu z nazwą aplikacji i można ją cofnąć. Bez logowania serwer działa wyłącznie na danych publicznych.",
   },
   {
     icon: ShieldCheck,

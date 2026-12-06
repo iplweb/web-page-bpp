@@ -135,11 +135,11 @@ export const kategorie: Kategoria[] = [
     details: [
       "Przekazywanie danych do Polskiej Bibliografii Naukowej (PBN)",
       "Kolejka wysyłki do PBN i porównanie danych BPP z PBN",
-      "Sprawozdawczość do systemu POLON (MNiSW)",
+      "Import danych z POL-on (dyscypliny, wymiar etatu, liczba N) i raport kompletności danych wymaganych w POL-on",
       "Import z PubMed® oraz z Web of Science® (wymaga subskrypcji instytucji)",
       "Import z CrossRef i PBN z porównaniem i scaleniem danych z obu źródeł",
       "Import z repozytoriów DSpace",
-      "Wysyłanie rekordów do repozytorium DSpace (wersje 7–9)",
+      "Wysyłanie rekordów do repozytorium DSpace (wersje 7–10)",
       "Eksport do systemu Primo® firmy Ex Libris",
       "Wymiana danych przez protokół OAI-PMH",
       "Import i eksport danych w formacie BibTeX",
@@ -165,7 +165,7 @@ export const kategorie: Kategoria[] = [
       "Serwer BPP-MCP łączy bazę z asystentami AI (Claude, ChatGPT)",
       "Pytania o dorobek naukowy zadawane zwykłym językiem",
       "Zestawienia, tabele i wykresy bez gotowego raportu",
-      "Połączenie przez publiczne API, wyłącznie do odczytu",
+      "Połączenie przez API: odczyt, a po włączeniu przez administratora także redagowanie prac",
     ],
   },
   {

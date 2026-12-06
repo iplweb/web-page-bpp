@@ -9,7 +9,7 @@
 // choice field has a given value ("server=Zamawiający").
 // Requirements are described by function, never by product name.
 
-import { RAM, dyskZalecany } from "@/lib/wymagania"
+import { CPU, RAM, dyskZalecany, fmtPkt } from "@/lib/wymagania"
 
 export type OpzField = {
   id: string
@@ -67,6 +67,7 @@ export const OPZ_FIELD_GROUPS: { title: string; fields: OpzField[] }[] = [
         options: ["Zamawiający", "Wykonawca (hosting)"],
         initial: "Zamawiający",
       },
+      { id: "cpu", label: "Procesor (rdzenie)", kind: "text", initial: String(CPU.zalecane), when: "server=Zamawiający", link: POLICZ },
       { id: "ram", label: "RAM (GB)", kind: "text", initial: String(RAM.zalecane), when: "server=Zamawiający", link: POLICZ },
       { id: "disk", label: "Dysk (GB)", kind: "text", initial: String(dyskZalecany()), when: "server=Zamawiający", link: POLICZ },
       { id: "backups", label: "Kopie zapasowe", kind: "choice", options: ["codziennie", "co tydzień"], initial: "codziennie" },
@@ -150,7 +151,7 @@ export const OPZ: OpzBlock[] = [
   {
     title: "Środowisko",
     items: [
-      { text: "Zamawiający udostępnia serwer z systemem Linux: {ram} GB RAM, {disk} GB dysku, dostęp SSH dla Wykonawcy.", when: "server=Zamawiający" },
+      { text: `Zamawiający udostępnia serwer z systemem Linux: {cpu} rdzeni procesora (wydajność co najmniej ${fmtPkt(CPU.passmarkZalecane)} pkt w teście PassMark CPU Mark), {ram} GB RAM, {disk} GB dysku, dostęp SSH dla Wykonawcy.`, when: "server=Zamawiający" },
       { text: "Wykonawca zapewnia hosting na serwerach zlokalizowanych w Unii Europejskiej.", when: "server=Wykonawca (hosting)" },
     ],
   },

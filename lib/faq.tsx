@@ -13,7 +13,7 @@ export const faqs: { question: string; answer: React.ReactNode }[] = [
   {
     question: "Czy system obsługuje logowanie instytucjonalne (Microsoft 365, OpenID, LDAP)?",
     answer:
-      "Tak. Poza kontami lokalnymi system można zintegrować z logowaniem instytucjonalnym — m.in. OpenID, Microsoft Office 365 oraz LDAP. Możliwe są również inne metody uwierzytelniania dostosowane do infrastruktury uczelni.",
+      "Tak. Poza kontami lokalnymi system można zintegrować z logowaniem instytucjonalnym — m.in. Microsoft 365 (Entra ID), LDAP / Active Directory i OpenID Connect (np. Keycloak), a do istniejącego konta także ORCID. Logowanie przez SAML (np. PIONIER.Id) wdrażamy na życzenie.",
   },
   {
     question: "Skąd biorą się dane — czy trzeba wszystko wpisywać ręcznie?",
@@ -26,8 +26,9 @@ export const faqs: { question: string; answer: React.ReactNode }[] = [
       <>
         Tak. Serwer <strong>BPP-MCP</strong> podłącza bazę do asystenta AI — np. Claude lub ChatGPT — dzięki czemu o
         dorobek naukowy można pytać zwykłym językiem i otrzymywać zestawienia oraz wykresy tam, gdzie nie ma gotowego
-        raportu. Asystent łączy się z bazą przez publiczne API, na Twoim koncie i z Twoimi uprawnieniami, wyłącznie do
-        odczytu — niczego nie zmienia ani nie usuwa. Szczegóły opisujemy na stronie{" "}
+        raportu. Asystent łączy się z bazą przez publiczne API, na Twoim koncie i z Twoimi uprawnieniami. Domyślnie
+        tylko czyta dane; redagowanie prac przez asystenta administrator może włączyć osobno, a każda taka zmiana trafia
+        do historii rekordu i można ją cofnąć. Szczegóły opisujemy na stronie{" "}
         <Link
           href="/bpp-ai"
           className="font-medium text-primary underline underline-offset-2 hover:no-underline"

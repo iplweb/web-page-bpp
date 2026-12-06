@@ -5,6 +5,10 @@
 
 export const RAM = { min: 12, zalecane: 16 }
 
+/** Procesor: rdzenie (vCPU) i wydajność w teście PassMark CPU Mark (cpubenchmark.net) — jak w opisach zamówień. */
+export const CPU = { min: 4, zalecane: 8, passmarkMin: 8000, passmarkZalecane: 15000 }
+export const fmtPkt = (n: number) => n.toLocaleString("pl-PL")
+
 /** System, obrazy Dockera, logi, monitoring i archiwum obrazów do odtworzenia serwera. */
 export const DYSK_BAZOWY = 20
 
@@ -50,7 +54,11 @@ export const PLIKI_DOMYSLNIE = 2
 export function wymaganiaDysku(bazaGb: number, plikiGb: number, dyskDodatki = 0) {
   const dyskBaza = bazaGb * (1 + KOPIE_LOKALNE * KOMPRESJA_KOPII_BAZY)
   const dyskPliki = plikiGb * (1 + KOPIE_LOKALNE)
-  const min = zaokraglij(DYSK_BAZOWY + dyskBaza + dyskPliki + dyskDodatki, 10)
+  const zajete = DYSK_BAZOWY + dyskBaza + dyskPliki + dyskDodatki
+  // Wolne miejsce: archiwum obrazów do odtworzenia serwera wymaga zajętości ≤ 80% (min. 10 GB wolnego),
+  // a próba aktualizacji na kopii bazy — ok. 2,5 × rozmiar bazy.
+  const zapas = Math.max(10, zajete * 0.25) + 2.5 * bazaGb
+  const min = zaokraglij(zajete + zapas, 10)
   return { min, zalecany: zaokraglij(min * 1.5, 10) }
 }
 
