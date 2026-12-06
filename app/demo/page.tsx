@@ -95,66 +95,24 @@ export default function DemoPage() {
               <Card className="h-full border-amber-200 bg-amber-50 animate-slide-in-left">
                 <CardHeader>
                   <CheckCircle className="h-10 w-10 text-amber-600 mb-3" />
-                  <CardTitle className="text-2xl text-amber-900">Kwestionariusz wdrożeniowy</CardTitle>
+                  <CardTitle className="text-2xl text-amber-900">Planujesz wdrożenie?</CardTitle>
                   <CardDescription className="text-amber-800">
-                    Zanim skontaktujesz się z nami, przemyśl poniższe kwestie - pomoże to w szybszym przygotowaniu
-                    oferty
+                    Demo pokazuje, jak działa system. Do wyceny wdrożenia potrzebujemy kilku informacji o Waszej
+                    instytucji.
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="p-4 bg-white rounded-lg border border-amber-200">
-                    <h4 className="font-semibold text-amber-900 mb-2">1. Hosting i infrastruktura</h4>
-                    <p className="text-sm text-amber-800 mb-2 font-medium">Wybór hostingu to złożony temat</p>
-                    <p className="text-sm text-amber-800">
-                      Czy system ma być zainstalowany na serwerach Państwa instytucji, czy ma to przejąć firma IPL?
-                    </p>
-                  </div>
-
-                  <div className="p-4 bg-white rounded-lg border border-amber-200">
-                    <h4 className="font-semibold text-amber-900 mb-2">2. Zarządzanie kontami użytkowników</h4>
-                    <p className="text-sm text-amber-800">
-                      Jeżeli instytucja nie posiada logowania instytucjonalnego, osoby obsługujące system BPP muszą
-                      samodzielnie zarządzać kontami użytkowników. Integracja z systemami OpenID/Office365/LDAP znacznie
-                      ułatwia zarządzanie i zwiększa bezpieczeństwo.
-                    </p>
-                  </div>
-
-                  <div className="p-4 bg-white rounded-lg border border-amber-200">
-                    <h4 className="font-semibold text-amber-900 mb-2">3. Import danych</h4>
-                    <p className="text-sm text-amber-800">
-                      Czy importujemy dane z PBN czy z innego systemu bibliograficznego? System BPP obsługuje różne
-                      źródła danych i formaty importu.
-                    </p>
-                  </div>
-
-                  <div className="p-4 bg-white rounded-lg border border-amber-200">
-                    <h4 className="font-semibold text-amber-900 mb-2">4. Podłączenie do PBN</h4>
-                    <p className="text-sm text-amber-800">
-                      Szczegółowe informacje o konfiguracji integracji z Polską Bibliografią Naukową znajdziesz na
-                      stronie{" "}
-                      <Link href="/dane-z-pbn" className="text-amber-600 hover:text-amber-700 underline">
-                        &bdquo;Pobierz dane z PBN&rdquo;
-                      </Link>
-                    </p>
-                  </div>
-
-                  <div className="p-4 bg-white rounded-lg border border-amber-200">
-                    <h4 className="font-semibold text-amber-900 mb-2">5. Dane kadrowe</h4>
-                    <p className="text-sm text-amber-800">
-                      Przygotuj arkusz XLS zawierający dane pracowników - imię, nazwisko, zakład/dział/klinika/katedra
-                      zatrudniająca daną osobę (takich danych nie ma w PBN).
-                    </p>
-                  </div>
-
-                  <div className="p-4 bg-white rounded-lg border border-amber-200">
-                    <h4 className="font-semibold text-amber-900 mb-2">6. Raporty</h4>
-                    <p className="text-sm text-amber-800 mb-2 font-medium">Nieograniczone możliwości dostosowania</p>
-                    <p className="text-sm text-amber-800">
-                      System BPP oferuje pełną elastyczność w tworzeniu raportów dostosowanych do specyficznych potrzeb
-                      Państwa instytucji. Możliwe są analizy bibliometryczne, raporty ewaluacyjne, zestawienia dla władz
-                      uczelni oraz automatyczne generowanie w określonych terminach.
-                    </p>
-                  </div>
+                <CardContent className="space-y-4 text-sm text-amber-900">
+                  <p>
+                    Kwestionariusz wdrożeniowy zbiera je w jednym miejscu: gdzie ma działać serwer, jak logują się
+                    użytkownicy, skąd przenosimy dane, połączenie z PBN, termin i tryb zakupu. Wypełnienie zajmuje
+                    kilka minut, a odpowiedzi wysyłasz e-mailem albo zapisujesz w pliku.
+                  </p>
+                  <Link
+                    href="/kwestionariusz"
+                    className="inline-flex items-center rounded-md bg-amber-600 px-4 py-2 font-medium text-white hover:bg-amber-700"
+                  >
+                    Wypełnij kwestionariusz wdrożeniowy
+                  </Link>
                 </CardContent>
               </Card>
             </div>

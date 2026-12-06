@@ -31,7 +31,6 @@ const navigation: NavEntry[] = [
   {
     name: "O systemie",
     items: [
-      { name: "Strona główna", href: "/", description: "BPP w skrócie i najnowsze zmiany" },
       { name: "Opis systemu", href: "/o-systemie", description: "Czym jest BPP i dla kogo powstał" },
       {
         name: "Przykłady wdrożeń",
@@ -39,6 +38,7 @@ const navigation: NavEntry[] = [
         description: "Kto korzysta: uczelnie i instytuty korzystające z systemu",
       },
       { name: "Wymagania systemowe", href: "/wymagania", description: "Serwer, system operacyjny, przeglądarka" },
+      { name: "Bezpieczeństwo i RODO", href: "/bezpieczenstwo", description: "Gdzie są dane, kopie, logowanie, dane osobowe" },
     ],
   },
   {
@@ -76,6 +76,7 @@ const navigation: NavEntry[] = [
     items: [
       { name: "Kontakt", href: "/kontakt", description: "Napisz do nas w sprawie wdrożenia" },
       { name: "Wsparcie techniczne", href: "/wsparcie", description: "Pomoc, utrzymanie i rozwój instalacji" },
+      { name: "Często zadawane pytania", href: "/pytania", description: "Koszty, wdrożenie, dane, utrzymanie" },
       {
         name: "Wsparcie społeczności",
         href: "https://github.com/iplweb/bpp/discussions",
@@ -97,12 +98,8 @@ const navigation: NavEntry[] = [
       { name: "Demo", href: "/demo", description: "Wypróbuj system lub zamów serwis demo" },
       { name: "Cennik", href: "/cennik", description: "Jaki masz budżet na BPP?" },
       { name: "Przetargi i wnioski", href: "/przetargi", description: "Wzór opisu zamówienia, kryteria, fragmenty do wniosków" },
-      { name: "Bezpieczeństwo i RODO", href: "/bezpieczenstwo", description: "Gdzie są dane, kopie, logowanie, dane osobowe" },
-      { name: "Harmonogram wdrożenia", href: "/harmonogram", description: "Jak przebiega wdrożenie krok po kroku" },
-      { name: "Migracja z innego systemu", href: "/migracja", description: "Expertus, PBN i inne systemy" },
+      { name: "Harmonogram wdrożenia", href: "/harmonogram", description: "Wdrożenie krok po kroku, migracja danych" },
       { name: "Kwestionariusz", href: "/kwestionariusz", description: "Kilka pytań przed wyceną wdrożenia" },
-      { name: "Pierwszy miesiąc z BPP", href: "/pierwszy-miesiac", description: "Kolejne kroki dla biblioteki po wdrożeniu" },
-      { name: "Często zadawane pytania", href: "/pytania", description: "Koszty, wdrożenie, dane, utrzymanie" },
     ],
   },
 ]

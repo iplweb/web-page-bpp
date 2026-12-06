@@ -74,7 +74,7 @@ a('</defs>')
 # ramka + tytuł
 a(f'<rect x="10" y="10" width="{W - 20}" height="{H - 20}" rx="30" fill="#FDF8F2" stroke="{LINE}" stroke-width="8"/>')
 a(f'<text x="{W / 2}" y="86" font-size="44" font-weight="bold" fill="{TITLE}">'
-  'BPP — centralny punkt przyjmowania i obróbki publikacji na uczelni</text>')
+  'BPP — centralny punkt przyjmowania i obróbki metadanych publikacji na uczelni</text>')
 
 # --- wejście ---
 a(f'<text x="{IN_X + IN_W / 2}" y="370" font-size="26" font-weight="bold" fill="{LABEL}" letter-spacing="6">WEJŚCIE</text>')

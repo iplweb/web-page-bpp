@@ -49,9 +49,9 @@ const SECTIONS = [
     points: [
       "Kontem instytucji: Microsoft 365 (Entra ID), LDAP / Active Directory albo serwer logowania OpenID Connect (np. Keycloak). Do istniejącego konta można też logować się przez ORCID.",
       "Logowanie dwuskładnikowe zapewnia dostawca kont uczelni, jeśli je wymaga. BPP nie ma własnego drugiego składnika.",
-      "Po 10 nieudanych próbach logowanie na to konto z tego samego adresu jest blokowane na godzinę.",
-      "Bezczynna sesja wylogowuje się sama (domyślnie po 10 minutach).",
-      "Każde logowanie, wylogowanie i nieudana próba trafia do dziennika (data, konto, adres IP). Wpisy starsze niż 24 miesiące są usuwane.",
+      "Blokada przy próbach odgadnięcia hasła.",
+      "Automatyczne wylogowanie po bezczynności.",
+      "Dziennik logowań.",
     ],
     link: { href: `${DOCS}/administrator/metody-logowania/`, text: "Metody logowania w dokumentacji" },
   },
@@ -130,7 +130,7 @@ const DLA_IT = [
   "Sekrety integracji (PBN, ORCID, DSpace i inne) szyfrowane w bazie danych.",
   "Obrazy skanowane przez Trivy przed publikacją; krytyczna podatność z dostępną poprawką blokuje wydanie.",
   "Przypinanie wersji i próba generalna aktualizacji na kopii produkcyjnej bazy.",
-  "Monitoring: metryki serwera z alertami (Netdata), logi (Grafana), błędy aplikacji do GlitchTip (można go postawić u siebie) lub Rollbar, z usuwaniem danych osobowych.",
+  "Monitoring: metryki serwera z alertami (Netdata), logi (Grafana), błędy aplikacji do GlitchTip (można go postawić u siebie), z usuwaniem danych osobowych.",
 ]
 
 const linkClass = "font-medium text-primary hover:underline"
