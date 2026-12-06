@@ -20,6 +20,7 @@ const PAGES: [path: string, priority: number][] = [
   ["/przetargi", 0.8],
   ["/harmonogram", 0.7],
   ["/kwestionariusz", 0.6],
+  ["/pytania", 0.7],
   ["/kontakt", 0.6],
   ["/wsparcie", 0.6],
   ["/prywatnosc", 0.3],
