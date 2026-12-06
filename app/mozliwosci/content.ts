@@ -136,7 +136,7 @@ export const kategorie: Kategoria[] = [
       "Przekazywanie danych do Polskiej Bibliografii Naukowej (PBN)",
       "Kolejka wysyłki do PBN i porównanie danych BPP z PBN",
       "Sprawozdawczość do systemu POLON (MNiSW)",
-      "Import z PubMed®, Web of Science®",
+      "Import z PubMed® oraz z Web of Science® (wymaga subskrypcji instytucji)",
       "Import z CrossRef i PBN z porównaniem i scaleniem danych z obu źródeł",
       "Import z repozytoriów DSpace",
       "Wysyłanie rekordów do repozytorium DSpace (wersje 7–9)",
@@ -223,7 +223,6 @@ export const kategorie: Kategoria[] = [
     description: "Automatyczne naliczanie punktów na podstawie aktualnych list",
     details: [
       "Punkty na podstawie list czasopism MNiSW",
-      "Automatyczne uwzględnianie Impact Factor",
       "Aktualizacja punktacji zgodnie z przepisami",
       "Historia zmian punktacji",
       "Sloty liczone przy zapisie pracy",
