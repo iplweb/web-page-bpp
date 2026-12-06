@@ -5,7 +5,7 @@ import { Activity, Bell, Building2, Database, DatabaseBackup, ListOrdered, Serve
 const W = 190
 const H = 100
 const COL = [20, 240, 460, 680]
-const ROW = [30, 190, 380, 540]
+const ROW = [30, 190, 380]
 
 type Box = { x: number; y: number; title: string; sub: string; stack?: boolean; icon: LucideIcon }
 
@@ -19,7 +19,7 @@ const boxes: Box[] = [
   { x: COL[0], y: ROW[2], title: "Powiadomienia", sub: "postęp prac na żywo", icon: Bell },
   { x: COL[1], y: ROW[2], title: "Serwery zadań", sub: "kilka procesów naraz", stack: true, icon: Server },
   { x: COL[2], y: ROW[2], title: "Kolejka zadań", sub: "importy, eksporty, raporty", icon: ListOrdered },
-  { x: COL[1], y: ROW[3], title: "Systemy zewnętrzne", sub: "PBN, POL-on, CrossRef…", icon: Building2 },
+  { x: COL[3], y: ROW[2], title: "Systemy zewnętrzne", sub: "PBN, POL-on, CrossRef…", icon: Building2 },
 ]
 
 function BoxView({ b }: { b: Box }) {
@@ -50,10 +50,10 @@ export function SchematArchitektury() {
   const r2 = ROW[2] + H / 2
   return (
     <div className="overflow-x-auto">
-      <svg viewBox="0 0 890 670" role="img" aria-labelledby="schemat-tytul" className="h-auto w-full min-w-[680px]">
+      <svg viewBox="0 0 890 560" role="img" aria-labelledby="schemat-tytul" className="h-auto w-full min-w-[680px]">
         <title id="schemat-tytul">
           Schemat architektury BPP: użytkownicy łączą się przez serwer WWW z serwerami aplikacji, które korzystają z
-          serwera bazodanowego. Długie prace trafiają do kolejki zadań; wykonują je w tle serwery zadań, które wymieniają
+          serwera bazodanowego i wprost wymieniają dane z systemami zewnętrznymi. Długie prace trafiają do kolejki zadań; wykonują je w tle serwery zadań, które wymieniają
           dane z systemami zewnętrznymi i przez powiadomienia pokazują użytkownikom postęp. Baza ma kopie zapasowe, a
           monitoring czuwa nad wszystkimi usługami.
         </title>
@@ -64,7 +64,7 @@ export function SchematArchitektury() {
         </defs>
 
         {/* obszar pracy w tle */}
-        <rect x={8} y={ROW[2] - 42} width={COL[2] + W + 20} height={ROW[3] + H - ROW[2] + 56} rx={14} className="fill-primary/5 stroke-primary/30" strokeWidth={1.5} />
+        <rect x={8} y={ROW[2] - 42} width={COL[2] + W + 20} height={H + 58} rx={14} className="fill-primary/5 stroke-primary/30" strokeWidth={1.5} />
         <text x={24} y={ROW[2] - 18} className="fill-primary" fontSize={14} fontWeight={700}>
           PRACA W TLE
         </text>
@@ -80,8 +80,10 @@ export function SchematArchitektury() {
           <path d={`M${COL[2]} ${r2} H${COL[1] + W + 16}`} />
           <path d={`M${COL[1]} ${r2} H${COL[0] + W + 4}`} />
           <path d={`M${COL[0] + W / 2} ${ROW[2] - 2} V${ROW[0] + H + 4}`} />
-          {/* serwery zadań ↔ systemy zewnętrzne */}
-          <path d={`M${COL[1] + W / 2} ${ROW[2] + H + 4} V${ROW[3] - 4}`} markerStart="url(#grot)" />
+          {/* serwery zadań ↔ systemy zewnętrzne (pod kolejką) */}
+          <path d={`M${COL[1] + W / 2} ${ROW[2] + H + 4} V${ROW[2] + H + 40} H${COL[3] + W / 2} V${ROW[2] + H + 4}`} markerStart="url(#grot)" />
+          {/* serwery aplikacji ↔ systemy zewnętrzne (wprost) */}
+          <path d={`M${COL[2] + W - 12} ${ROW[0] + H + 4} L${COL[2] + W + 15} ${ROW[0] + H + 30} V${r2} H${COL[3] - 4}`} markerStart="url(#grot)" />
         </g>
         <text x={COL[2] + W / 2 + 10} y={ROW[1] + 50} className="fill-muted-foreground" fontSize={12}>
           długie prace
