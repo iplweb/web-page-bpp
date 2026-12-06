@@ -33,13 +33,17 @@ const navigation: NavEntry[] = [
     name: "System",
     items: [
       { name: "O systemie", href: "/o-systemie", description: "Czym jest BPP i dla kogo powstał" },
-      { name: "Możliwości", href: "/mozliwosci", description: "Funkcje, integracje i interfejs" },
       { name: "Kto korzysta", href: "/wdrozenia", description: "Uczelnie i instytuty korzystające z systemu" },
     ],
   },
   {
-    name: "Nowości",
+    name: "Możliwości",
     items: [
+      {
+        name: "Przegląd możliwości",
+        href: "/mozliwosci",
+        description: "Wszystkie funkcje systemu w jednym miejscu",
+      },
       {
         name: "Odczyt danych z PDF",
         href: "/mozliwosci#zgloszenia",
@@ -58,8 +62,8 @@ const navigation: NavEntry[] = [
         description: "Kolory, czcionki i logo Twojej uczelni",
         badge: "nowość",
       },
-      { name: "BPP-CRIS", href: "/bpp-cris", description: "Ewolucja w system informacji o nauce", badge: "nowe" },
-      { name: "AI w BPP", href: "/bpp-ai", description: "Serwer MCP i asystent sztucznej inteligencji", badge: "nowe" },
+      { name: "BPP-CRIS", href: "/bpp-cris", description: "Ewolucja w system informacji o nauce", badge: "nowość" },
+      { name: "AI w BPP", href: "/bpp-ai", description: "Serwer MCP i asystent sztucznej inteligencji", badge: "nowość" },
     ],
   },
   {
