@@ -1,13 +1,24 @@
-// Wymagania serwera BPP. Źródło: dokumentacja bpp-deploy (konfiguracja/limity-zasobow.md):
-// minimum 12 GB RAM, zalecane 16 GB+; opcjonalne usługi mają stały limit pamięci,
-// który dolicza się do wymagań. Zmieniasz tu — zmienia się wszędzie.
+// Wymagania serwera BPP. Źródła: dokumentacja bpp-deploy (konfiguracja/limity-zasobow.md:
+// minimum 12 GB RAM, zalecane 16 GB+; GROBID ma stały limit 4 GB) oraz zajętość dysku
+// na działających instalacjach (grudzień 2026: 25–50 GB łącznie z kopiami zapasowymi).
+// Zmieniasz tu — zmienia się wszędzie.
 
-export const BAZA = {
-  ramMin: 12,
-  ramZalecane: 16,
-  dyskMin: 30,
-  dyskZalecany: 64,
-}
+export const RAM = { min: 12, zalecane: 16 }
+
+/** System, obrazy Dockera, logi, monitoring i archiwum obrazów do odtworzenia serwera. */
+export const DYSK_BAZOWY = 20
+
+/** Ile kopii bazy i plików trzyma nocny backup na serwerze (DJANGO_BPP_BACKUP_KEEP_LAST). */
+export const KOPIE_LOKALNE = 7
+
+/** Kopia bazy jest skompresowana — liczymy ok. 1/3 rozmiaru bazy. */
+export const KOMPRESJA_KOPII_BAZY = 1 / 3
+
+export const ROZMIARY_BAZY = [
+  { id: "mala", nazwa: "Mała", opis: "instytut, kilkanaście tysięcy prac", gb: 1 },
+  { id: "srednia", nazwa: "Średnia", opis: "uczelnia, kilkadziesiąt tysięcy prac", gb: 3 },
+  { id: "duza", nazwa: "Duża", opis: "duża uczelnia, wiele lat danych", gb: 8 },
+]
 
 export interface Opcja {
   id: string
@@ -22,9 +33,11 @@ export const OPCJE: Opcja[] = [
   {
     id: "grobid",
     nazwa: "Odczyt danych publikacji z pliku PDF",
-    opis: "Usługa GROBID na tym samym serwerze",
+    opis: "usługa GROBID na tym samym serwerze; przesłane pliki PDF zostają na dysku",
     ram: 4,
-    dysk: 1,
+    dysk: 3,
     href: "/odczyt-pdf",
   },
 ]
+
+export const zaokraglij = (gb: number, krok: number) => Math.ceil(gb / krok) * krok

@@ -21,7 +21,7 @@ export default function WymaganiaPage() {
         <div className="container mx-auto max-w-4xl px-4 py-12">
           <h1 className="mb-4 text-center text-4xl font-bold text-balance">Wymagania systemowe</h1>
           <p className="mx-auto mb-12 max-w-2xl text-center text-lg text-muted-foreground text-pretty">
-            Zaznacz funkcje dodatkowe, z których chcesz korzystać — wymagania serwera przeliczą się same.
+            Wybierz wielkość bazy, ilość plików i funkcje dodatkowe — wymagania serwera przeliczą się same. Gotowy opis skopiujesz jednym przyciskiem.
           </p>
 
           <div className="grid gap-6">

@@ -2,36 +2,127 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { BAZA, OPCJE } from "@/lib/wymagania"
+import { Check, Copy } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import {
+  DYSK_BAZOWY,
+  KOMPRESJA_KOPII_BAZY,
+  KOPIE_LOKALNE,
+  OPCJE,
+  RAM,
+  ROZMIARY_BAZY,
+  zaokraglij,
+} from "@/lib/wymagania"
 
-/** Wymagania serwera, które rosną z każdą włączoną usługą opcjonalną. */
+const fmt = (gb: number) => gb.toLocaleString("pl-PL", { maximumFractionDigits: 1 })
+
+/** Wymagania serwera przeliczane z wielkości bazy, plików zgłoszeń i funkcji dodatkowych. */
 export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] }) {
   const [wybrane, setWybrane] = useState<string[]>(zaznaczone)
+  const [bazaId, setBazaId] = useState("srednia")
+  const [pliki, setPliki] = useState(2)
+  const [skopiowano, setSkopiowano] = useState(false)
+
+  const baza = ROZMIARY_BAZY.find((b) => b.id === bazaId) ?? ROZMIARY_BAZY[1]
   const dodatki = OPCJE.filter((o) => wybrane.includes(o.id))
-  const ram = dodatki.reduce((s, o) => s + o.ram, 0)
-  const dysk = dodatki.reduce((s, o) => s + o.dysk, 0)
+  const ramDodatki = dodatki.reduce((s, o) => s + o.ram, 0)
+  const dyskDodatki = dodatki.reduce((s, o) => s + o.dysk, 0)
+
+  const dyskBaza = baza.gb * (1 + KOPIE_LOKALNE * KOMPRESJA_KOPII_BAZY)
+  const dyskPliki = pliki * (1 + KOPIE_LOKALNE)
+  const dyskMin = zaokraglij(DYSK_BAZOWY + dyskBaza + dyskPliki + dyskDodatki, 10)
+  const dyskZalecany = zaokraglij(dyskMin * 1.5, 10)
+  const ramMin = RAM.min + ramDodatki
+  const ramZalecane = RAM.zalecane + ramDodatki
+
+  const tekst = [
+    "Wymagania serwera dla systemu BPP (Bibliografia Publikacji Pracowników)",
+    "",
+    "System operacyjny: Ubuntu GNU/Linux 64-bit (zalecany); BPP działa w kontenerach Docker, więc także na innych systemach z Dockerem",
+    `Pamięć RAM: minimum ${ramMin} GB, zalecane ${ramZalecane} GB lub więcej`,
+    `Dysk: minimum ${dyskMin} GB, zalecane ${dyskZalecany} GB`,
+    "",
+    "Założenia:",
+    `- baza danych: ${baza.nazwa.toLowerCase()} (${baza.opis}), ok. ${fmt(baza.gb)} GB`,
+    `- pliki zgłaszanych prac: ${fmt(pliki)} GB`,
+    `- ${KOPIE_LOKALNE} nocnych kopii zapasowych bazy i plików na serwerze`,
+    ...(dodatki.length
+      ? [`- funkcje dodatkowe: ${dodatki.map((o) => o.nazwa).join(", ")}`]
+      : ["- bez funkcji dodatkowych"]),
+    "",
+    "Źródło: https://bpp.iplweb.pl/wymagania",
+  ].join("\n")
+
+  const kopiuj = async () => {
+    await navigator.clipboard.writeText(tekst)
+    setSkopiowano(true)
+    setTimeout(() => setSkopiowano(false), 2000)
+  }
 
   return (
-    <div className="space-y-4">
-      <div>
-        <h4 className="font-semibold text-sm mb-2">Minimalne:</h4>
-        <ul className="space-y-1 text-sm text-muted-foreground">
-          <li>• {BAZA.ramMin + ram} GB RAM</li>
-          <li>• {BAZA.dyskMin + dysk} GB przestrzeni dyskowej</li>
-        </ul>
+    <div className="space-y-6">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="rounded-md bg-muted/40 p-4">
+          <h4 className="mb-2 text-sm font-semibold">Minimalne</h4>
+          <ul className="space-y-1 text-sm text-muted-foreground">
+            <li>• {ramMin} GB RAM</li>
+            <li>• {dyskMin} GB przestrzeni dyskowej</li>
+          </ul>
+        </div>
+        <div className="rounded-md bg-muted/40 p-4">
+          <h4 className="mb-2 text-sm font-semibold">Zalecane</h4>
+          <ul className="space-y-1 text-sm text-muted-foreground">
+            <li>• {ramZalecane} GB RAM lub więcej</li>
+            <li>• {dyskZalecany} GB przestrzeni dyskowej (zapas na kolejne lata)</li>
+            <li>• dla najlepszej wydajności baza danych i aplikacja mogą stać na dwóch osobnych maszynach</li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4 className="font-semibold text-sm mb-2">Zalecane:</h4>
-        <ul className="space-y-1 text-sm text-muted-foreground">
-          <li>• {BAZA.ramZalecane + ram} GB RAM lub więcej</li>
-          <li>• {BAZA.dyskZalecany + dysk} GB przestrzeni dyskowej</li>
-          <li>
-            • Celem osiągnięcia najlepszej wydajności, możliwe jest oddzielenie serwera bazodanowego i aplikacyjnego na
-            dwie maszyny
-          </li>
-        </ul>
-      </div>
-      <fieldset className="rounded-md border p-3">
+
+      <fieldset className="rounded-md border p-4">
+        <legend className="px-1 text-sm font-semibold">Wielkość bazy danych</legend>
+        <div className="grid gap-2 sm:grid-cols-3">
+          {ROZMIARY_BAZY.map((b) => (
+            <label key={b.id} className="flex cursor-pointer items-start gap-2 text-sm">
+              <input
+                type="radio"
+                name="baza"
+                className="mt-1 accent-[var(--primary)]"
+                checked={bazaId === b.id}
+                onChange={() => setBazaId(b.id)}
+              />
+              <span>
+                <span className="font-medium">{b.nazwa}</span>
+                <span className="block text-muted-foreground">
+                  {b.opis}, ok. {fmt(b.gb)} GB
+                </span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="rounded-md border p-4">
+        <legend className="px-1 text-sm font-semibold">Pliki zgłaszanych prac</legend>
+        <label className="flex flex-wrap items-center gap-3 text-sm">
+          <input
+            type="number"
+            min={0}
+            max={500}
+            step={0.5}
+            value={pliki}
+            onChange={(e) => setPliki(Math.max(0, Number(e.target.value) || 0))}
+            className="w-24 rounded-md border bg-background px-2 py-1"
+          />
+          <span>GB</span>
+        </label>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Pliki PDF dołączane przez autorów do zgłoszeń. Na dużej uczelni po kilku latach zgłoszeń to ok. 2 GB
+          (średnio ok. 2 MB na plik, czyli ok. 1000 plików).
+        </p>
+      </fieldset>
+
+      <fieldset className="rounded-md border p-4">
         <legend className="px-1 text-sm font-semibold">Funkcje dodatkowe</legend>
         {OPCJE.map((o) => (
           <label key={o.id} className="flex cursor-pointer items-start gap-2 text-sm">
@@ -58,6 +149,21 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
           </label>
         ))}
       </fieldset>
+
+      <p className="text-xs text-muted-foreground">
+        Dysk liczymy z zapasem: system z obrazami Dockera, logami i monitoringiem ({DYSK_BAZOWY} GB), baza danych,
+        pliki oraz {KOPIE_LOKALNE} nocnych kopii zapasowych bazy i plików trzymanych na serwerze.
+      </p>
+
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="button" onClick={kopiuj}>
+          {skopiowano ? <Check className="mr-2 h-4 w-4" /> : <Copy className="mr-2 h-4 w-4" />}
+          {skopiowano ? "Skopiowano" : "Kopiuj wymagania"}
+        </Button>
+        <span className="text-sm text-muted-foreground">
+          Gotowy tekst do zapotrzebowania dla działu IT lub do opisu zamówienia.
+        </span>
+      </div>
     </div>
   )
 }
