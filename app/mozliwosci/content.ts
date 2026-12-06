@@ -43,6 +43,8 @@ export const odczytPdf: Nowosc = {
   description:
     "Autor przeciąga plik PDF z pracą na stronę i zatwierdza — to wszystko. System sam odczyta tytuł, autorów z afiliacjami, DOI, czasopismo, streszczenie i słowa kluczowe, a brakujące dane uzupełni z CrossRef i PBN. Nie trzeba niczego przepisywać ręcznie.",
   technologia: "uczenie maszynowe (GROBID)",
+  href: "/odczyt-pdf",
+  linkLabel: "Więcej o imporcie z PDF",
 }
 
 export const kreatorWygladu: Nowosc = {

@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ROK_STARTU, latRozwojuBpp, odmienLata } from "@/lib/staz"
 import Link from "next/link"
+import { WymaganiaSerwera } from "@/components/wymagania-serwera"
 import { Server, Monitor, HardDrive, Cpu, Calendar } from "lucide-react"
 
 export const metadata: Metadata = withSeo("/o-systemie", {
@@ -75,24 +76,7 @@ export default function AboutPage() {
                 <CardTitle>Wymagania serwera</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  <div>
-                    <h4 className="font-semibold text-sm mb-2">Minimalne:</h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>• 8 GB RAM</li>
-                      <li>• 30 GB przestrzeni dyskowej</li>
-                      <li>• Ubuntu GNU/Linux 64-bit</li>
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-sm mb-2">Optymalne:</h4>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      <li>• 12-16 GB RAM</li>
-                      <li>• 64 GB przestrzeni dyskowej</li>
-                      <li>• Celem osiągnięcia najlepszej wydajności, możliwe jest oddzielenie serwera bazodanowego i aplikacyjnego na dwie maszyny</li>
-                    </ul>
-                  </div>
-                </div>
+                <WymaganiaSerwera />
               </CardContent>
             </Card>
           </div>

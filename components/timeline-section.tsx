@@ -23,7 +23,7 @@ const STEPS: Step[] = [
     title: "Serwer i dostępy",
     time: "równolegle",
     we: "Podajemy wymagania i sprawdzamy gotowy serwer.",
-    you: "Serwer z systemem Ubuntu (co najmniej 8 GB RAM), domena, dostęp SSH, konto pocztowe SMTP.",
+    you: "Serwer z systemem Ubuntu (co najmniej 12 GB RAM, więcej przy funkcjach dodatkowych), domena, dostęp SSH, konto pocztowe SMTP.",
   },
   {
     title: "Instalacja i konfiguracja",

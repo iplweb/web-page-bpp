@@ -9,6 +9,7 @@ const PAGES: [path: string, priority: number][] = [
   ["/mozliwosci", 0.8],
   ["/metryki-ewaluacyjne", 0.9],
   ["/kreator-wygladu", 0.8],
+  ["/odczyt-pdf", 0.8],
   ["/bpp-cris", 0.9],
   ["/bpp-ai", 0.9],
   ["/wdrozenia", 0.7],

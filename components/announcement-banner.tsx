@@ -33,7 +33,7 @@ const announcements: Announcement[] = [
     ),
     description:
       "Upuść PDF w importerze albo w zgłoszeniu — tytuł, autorzy, DOI i czasopismo uzupełnią się same.",
-    href: "/mozliwosci#import-pdf",
+    href: "/odczyt-pdf",
     cta: "Zobacz, jak działa",
   },
   {

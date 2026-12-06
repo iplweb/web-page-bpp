@@ -101,7 +101,7 @@ export const faqs: { question: string; answer: React.ReactNode }[] = [
       <>
         Tak. Autor przeciąga plik PDF z pracą na stronę, a system sam odczyta tytuł, autorów z afiliacjami, DOI,
         czasopismo, streszczenie i słowa kluczowe, a brakujące dane uzupełni z CrossRef i PBN. Szczegóły w sekcji{" "}
-        <Link href="/mozliwosci#import-pdf" className={LINK}>
+        <Link href="/odczyt-pdf" className={LINK}>
           Import publikacji z pliku PDF
         </Link>
         .
