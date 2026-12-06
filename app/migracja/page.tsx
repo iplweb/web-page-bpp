@@ -10,19 +10,23 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 export const metadata: Metadata = withSeo("/migracja", {
   title: "Migracja z innego systemu - Bibliografia Publikacji Pracowników",
   description:
-    "Przeniesienie danych do BPP z systemu Expertus, z PBN i z innych systemów, także własnościowych: próbka danych, konwersja, raport liczby rekordów przed i po, weryfikacja z PBN i deduplikacja.",
+    "Przeniesienie danych do BPP z PBN, z repozytorium DSpace, ze starszych systemów (np. Expertus) i z innych systemów, także własnościowych: próbka danych, konwersja, raport liczby rekordów przed i po, weryfikacja z PBN i deduplikacja.",
 })
 
 const DOCS = "https://iplweb.github.io/bpp"
 
 const ZRODLA = [
   {
-    title: "Expertus",
-    description: "Importujemy dane z systemu Expertus.",
-  },
-  {
     title: "PBN",
     description: "Pobieramy z Polskiej Bibliografii Naukowej dorobek uczelni: prace, autorów, źródła i oświadczenia.",
+  },
+  {
+    title: "DSpace",
+    description: "Przenosimy opisy prac z repozytorium instytucjonalnego DSpace.",
+  },
+  {
+    title: "Starsze systemy, np. Expertus",
+    description: "Importujemy dane także z systemów, które mają już swoje lata, m.in. z systemu Expertus.",
   },
   {
     title: "Inne systemy",
@@ -69,7 +73,7 @@ export default function MigracjaPage() {
             </p>
           </div>
 
-          <div className="mb-16 grid gap-6 md:grid-cols-3">
+          <div className="mb-16 grid gap-6 md:grid-cols-2">
             {ZRODLA.map((zrodlo) => (
               <Card key={zrodlo.title}>
                 <CardHeader>
