@@ -84,13 +84,13 @@ export function FeatureAccordion() {
       </div>
       <Accordion type="multiple" value={open} onValueChange={setOpen} className="rounded-lg border bg-card">
         {kategorie.map((kategoria) => (
-          <AccordionItem key={kategoria.id} value={kategoria.id} id={kategoria.id} className="scroll-mt-24 px-4 sm:px-6">
-            <AccordionTrigger className="hover:no-underline">
+          <AccordionItem key={kategoria.id} value={kategoria.id} id={kategoria.id} className="group/item scroll-mt-24 border-l-[3px] border-l-transparent px-4 transition-colors hover:border-l-primary hover:bg-primary/[0.03] sm:px-6">
+            <AccordionTrigger className="hover:no-underline [&_.kat-tytul]:transition-colors hover:[&_.kat-tytul]:text-primary">
               <span className="flex items-start gap-4">
                 <kategoria.icon className="mt-0.5 h-8 w-8 shrink-0 text-primary" aria-hidden />
                 <span>
                   <span className="flex flex-wrap items-center gap-2">
-                    <span className="text-lg font-semibold">{kategoria.title}</span>
+                    <span className="kat-tytul text-lg font-semibold">{kategoria.title}</span>
                     {kategoria.nowosci && <Badge variant="secondary">nowość</Badge>}
                   </span>
                   <span className="mt-0.5 block text-sm font-normal text-muted-foreground">

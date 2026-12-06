@@ -50,7 +50,7 @@ const navigation: NavEntry[] = [
       },
       {
         name: "Odczyt danych z PDF",
-        href: "/mozliwosci#zgloszenia",
+        href: "/mozliwosci#import-pdf",
         description: "Tytuł, autorzy i DOI prosto z pliku pracy",
         badge: "nowość",
       },

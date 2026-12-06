@@ -15,7 +15,7 @@ import { latRozwojuBpp, odmienLata } from "@/lib/staz"
 export const metadata: Metadata = withSeo("/", {
   title: "Bibliografia Publikacji Pracowników - System zarządzania publikacjami naukowymi",
   description:
-    "Profesjonalny system informatyczny do katalogowania publikacji pracowników jednostek naukowych. Oprogramowanie open source na licencji MIT.",
+    "Profesjonalny system bibliograficzny klasy CRIS do katalogowania publikacji pracowników jednostek naukowych. Oprogramowanie open source na licencji MIT.",
 })
 
 export default function HomePage() {
@@ -48,7 +48,7 @@ export default function HomePage() {
             </Badge>
 
             <p className="text-xl text-muted-foreground mb-8 text-pretty max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.3s" }}>
-              Profesjonalny system informatyczny do katalogowania i zarządzania publikacjami pracowników jednostek
+              Profesjonalny system bibliograficzny klasy CRIS do katalogowania i zarządzania publikacjami pracowników jednostek
               naukowych. Modyfikowany pod najdrobniejsze zarządzenia Ministerstwa czy wahnięcia API PBNu. Przez{" "}
               <span suppressHydrationWarning>
                 {latRozwoju} {odmienLata(latRozwoju)}

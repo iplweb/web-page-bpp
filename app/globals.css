@@ -295,7 +295,9 @@ button:active {
 .installation-tabs button:hover,
 .installation-tabs button:active,
 [data-slot="tabs-trigger"]:hover,
-[data-slot="tabs-trigger"]:active {
+[data-slot="tabs-trigger"]:active,
+[data-slot="accordion-trigger"]:hover,
+[data-slot="accordion-trigger"]:active {
   transform: none !important;
   box-shadow: none !important;
 }

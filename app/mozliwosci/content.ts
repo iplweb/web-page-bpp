@@ -2,6 +2,7 @@ import {
   BarChart3,
   BookOpen,
   Database,
+  FileUp,
   FileText,
   Globe,
   Inbox,
@@ -14,7 +15,7 @@ import {
 import type { LucideIcon } from "lucide-react"
 
 // Przegląd możliwości BPP. Każda kategoria ma kotwicę (`id`), więc można do niej
-// linkować: /mozliwosci#zgloszenia. Wpisujemy tylko to, co faktycznie jest w BPP
+// linkować: /mozliwosci#import-pdf. Wpisujemy tylko to, co faktycznie jest w BPP
 // (dokumentacja: github.com/iplweb/bpp, katalog docs/).
 
 export interface Nowosc {
@@ -40,7 +41,7 @@ export interface Kategoria {
 export const odczytPdf: Nowosc = {
   title: "Odczyt danych publikacji z pliku PDF",
   description:
-    "Upuść plik PDF z pracą — system sam odczyta tytuł, autorów z afiliacjami, DOI, czasopismo, streszczenie i słowa kluczowe, a brakujące dane uzupełni z CrossRef i PBN. Działa w importerze publikacji i w formularzu „Zgłoś publikację”.",
+    "Autor przeciąga plik PDF z pracą na stronę i zatwierdza — to wszystko. System sam odczyta tytuł, autorów z afiliacjami, DOI, czasopismo, streszczenie i słowa kluczowe, a brakujące dane uzupełni z CrossRef i PBN. Nie trzeba niczego przepisywać ręcznie.",
   technologia: "uczenie maszynowe (GROBID)",
 }
 
@@ -71,16 +72,30 @@ export const kategorie: Kategoria[] = [
     ],
   },
   {
+    id: "import-pdf",
+    icon: FileUp,
+    title: "Import publikacji z pliku PDF",
+    description: "Przeciągnij plik — dane pracy wpiszą się same",
+    nowosci: [odczytPdf],
+    details: [
+      "Wystarczy przeciągnąć plik PDF na stronę — bez przepisywania danych",
+      "Odczytywane: tytuł, autorzy z afiliacjami, DOI, czasopismo, streszczenie, słowa kluczowe",
+      "Gdy w pliku jest DOI, dane są uzupełniane i porównywane z CrossRef i PBN",
+      "Działa w importerze publikacji i w formularzu „Zgłoś publikację”",
+      "Plik PDF dołączany jest do zgłoszenia pracy",
+    ],
+  },
+  {
     id: "zgloszenia",
     icon: Inbox,
     title: "Zgłaszanie i obieg prac",
     description: "Uporządkowany proces przyjmowania publikacji do systemu",
-    nowosci: [odczytPdf],
     details: [
       "Pracownicy zgłaszają swoje publikacje do systemu",
       "Wyznaczeni operatorzy weryfikują i wprowadzają dane",
       "Powiadomienia e-mail o nowych zgłoszeniach, zwrot zgłoszenia autorowi do poprawki",
       "Importer publikacji: dane z CrossRef (po DOI, także wiele DOI naraz), PBN, BibTeX, DSpace i stron WWW",
+      "Import z dwóch źródeł naraz: system pobiera dane z CrossRef i z PBN, porównuje je i scala w jeden kompletny rekord",
       "Uzupełnianie istniejącego rekordu danymi z CrossRef i PBN",
       "Spójne, ujednolicone dane bez duplikatów",
       "Jedna praca współautorów rejestrowana tylko raz",
@@ -120,7 +135,8 @@ export const kategorie: Kategoria[] = [
       "Kolejka wysyłki do PBN i porównanie danych BPP z PBN",
       "Sprawozdawczość do systemu POLON (MNiSW)",
       "Import z PubMed®, Web of Science®",
-      "Import z baz CrossRef oraz repozytoriów DSpace",
+      "Import z CrossRef i PBN z porównaniem i scaleniem danych z obu źródeł",
+      "Import z repozytoriów DSpace",
       "Wysyłanie rekordów do repozytorium DSpace (wersje 7–9)",
       "Eksport do systemu Primo® firmy Ex Libris",
       "Wymiana danych przez protokół OAI-PMH",

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Bibliografia Publikacji Pracowników - System zarządzania publikacjami naukowymi",
   description:
-    "Profesjonalny system informatyczny do katalogowania publikacji pracowników jednostek naukowych. Oprogramowanie open source na licencji MIT.",
+    "Profesjonalny system bibliograficzny klasy CRIS do katalogowania publikacji pracowników jednostek naukowych. Oprogramowanie open source na licencji MIT.",
   authors: [{ name: COMPANY.name }],
   publisher: COMPANY.name,
 }
