@@ -32,16 +32,17 @@ export default function HomePage() {
         {/* Hero Section */}
         <section className="pt-20 pb-2 px-4 text-center bg-gradient-to-b from-background to-muted/20">
           <div className="container mx-auto max-w-4xl">
-            <div className="mb-8 animate-fade-in">
+            {/* Logo jest nagłówkiem strony: wyszukiwarki czytają <h1> z tekstu alternatywnego. */}
+            <h1 className="mb-8 animate-fade-in">
               <Image
                 src="/images/logo-bpp-large.webp"
-                alt="Bibliografia Publikacji Pracowników - System zarządzania publikacjami naukowymi"
+                alt="Bibliografia Publikacji Pracowników — system bibliograficzny klasy CRIS"
                 width={600}
                 height={200}
                 className="mx-auto"
                 priority
               />
-            </div>
+            </h1>
 
             <Badge variant="secondary" className="mb-6 animate-fade-in" style={{ animationDelay: "0.2s" }}>
               Oprogramowanie Open Source

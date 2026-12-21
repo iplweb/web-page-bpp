@@ -40,9 +40,9 @@ import {
 } from "lucide-react"
 
 export const metadata: Metadata = withSeo("/bpp-ai", {
-  title: "Sztuczna inteligencja w BPP — asystent AI przez adres /mcp | Bibliografia Publikacji Pracowników",
+  title: "Asystent AI w BPP (serwer MCP) - Bibliografia Publikacji Pracowników",
   description:
-    "Podłącz bibliografię BPP do asystenta AI bez instalowania czegokolwiek: dopisz /mcp do adresu swojej instalacji i skorzystaj z gotowej instrukcji. Pytaj o dorobek naukowy własnymi słowami.",
+    "Podłącz BPP do asystenta AI bez instalowania czegokolwiek: dopisz /mcp do adresu swojej instalacji i pytaj o dorobek naukowy własnymi słowami.",
 })
 
 const steps = [

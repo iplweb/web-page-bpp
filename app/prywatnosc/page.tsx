@@ -6,7 +6,7 @@ import { COMPANY, COMPANY_LINE } from "@/lib/company"
 
 export const metadata: Metadata = withSeo("/prywatnosc", {
   title: "Polityka prywatności - Bibliografia Publikacji Pracowników",
-  description: "Jakie dane zbiera strona bpp.iplweb.pl, po co i jak długo je przechowujemy.",
+  description: "Jakie dane zbiera strona bpp.iplweb.pl, po co i jak długo je przechowujemy, komu je przekazujemy i jakie prawa przysługują Ci na mocy RODO.",
 })
 
 // Keep in step with what the site really loads (app/layout.tsx, components/booking-link.tsx).

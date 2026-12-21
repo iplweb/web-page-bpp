@@ -12,7 +12,7 @@ import { Phone, Mail, Headphones, Code, MessageSquare, Calendar } from "lucide-r
 
 export const metadata: Metadata = withSeo("/kontakt", {
   title: "Kontakt - Bibliografia Publikacji Pracowników",
-  description: "Skontaktuj się z zespołem BPP — wsparcie techniczne, pomoc we wdrożeniu i konfiguracji systemu.",
+  description: "Skontaktuj się z zespołem BPP — wsparcie techniczne, pomoc we wdrożeniu i konfiguracji systemu, przeniesienie danych z PBN i innych systemów bibliograficznych.",
 })
 
 export default function ContactPage() {

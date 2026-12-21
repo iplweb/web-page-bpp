@@ -8,7 +8,7 @@ import { withSeo } from "@/lib/seo"
 export const metadata: Metadata = withSeo("/harmonogram", {
   title: "Harmonogram wdrożenia - Bibliografia Publikacji Pracowników",
   description:
-    "Jak przebiega wdrożenie BPP krok po kroku: rozmowa, umowa, serwer, instalacja, przeniesienie danych z PBN, DSpace i innych systemów bibliograficznych, szkolenia i uruchomienie. Co robimy my, a co przygotowuje instytucja.",
+    "Wdrożenie BPP krok po kroku: rozmowa, umowa, serwer, instalacja, dane z PBN i DSpace, szkolenia, uruchomienie. Co robimy my, a co przygotowuje instytucja.",
 })
 
 export default function HarmonogramPage() {
