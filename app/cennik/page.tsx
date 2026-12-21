@@ -408,7 +408,7 @@ function PrintedEstimate({ budget, isMax, tier, unknown }: { budget: number; isM
   const today = new Date().toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" })
   return (
     <div className="hidden p-8 text-sm text-black print:block">
-      <h1 className="text-2xl font-bold">Bibliografia Publikacji Pracowników (BPP): szacunek kosztów</h1>
+      <p className="text-2xl font-bold">Bibliografia Publikacji Pracowników (BPP): szacunek kosztów</p>
       <p className="mt-2">
         Data wyliczenia: {today}. Sprzedawca: {COMPANY_LINE}, {COMPANY.email}.
       </p>

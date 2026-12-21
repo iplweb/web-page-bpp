@@ -27,7 +27,7 @@ import {
 export const metadata: Metadata = withSeo("/bpp-cris", {
   title: "BPP-CRIS — system informacji o nauce | Bibliografia Publikacji Pracowników",
   description:
-    "BPP ewoluuje w pełny system informacji o nauce (CRIS): interoperacyjność z euroCRIS (CERIF-XML, OpenAIRE), repozytorium, profile naukowców, projekty i granty, potencjał badawczy i więcej. Część funkcji już działa, kolejne powstają.",
+    "BPP rozwija się w pełny system informacji o nauce (CRIS): CERIF-XML i OpenAIRE, repozytorium, profile naukowców, projekty i granty. Część funkcji już działa.",
 })
 
 // Statusy gotowości modułów: available = już w BPP, soon = w planach

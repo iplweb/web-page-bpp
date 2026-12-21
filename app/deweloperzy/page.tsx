@@ -10,7 +10,7 @@ import { BookOpen, Box, Code2, ExternalLink, FileText, Github, Package, Rocket }
 
 export const metadata: Metadata = withSeo("/deweloperzy", {
   title: "Zasoby dla deweloperów - Bibliografia Publikacji Pracowników",
-  description: "Kod źródłowy BPP, repozytoria wdrożeniowe, biblioteki PBN i dokumentacja techniczna. Licencja MIT.",
+  description: "Kod źródłowy BPP na GitHubie, repozytoria wdrożeniowe (Docker, Windows, maszyna wirtualna), biblioteki do API PBN i dokumentacja. Licencja MIT.",
 })
 
 export default function DevelopersPage() {

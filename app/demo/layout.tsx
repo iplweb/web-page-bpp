@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 
 export const metadata: Metadata = withSeo("/demo", {
   title: "Demo - Bibliografia Publikacji Pracowników",
-  description: "Zamów prezentację systemu BPP — wypełnij formularz i umów bezpłatną rozmowę o wdrożeniu.",
+  description: "Zamów serwis demonstracyjny BPP dla swojej uczelni lub instytutu: wypełnij formularz i umów bezpłatną rozmowę o wdrożeniu, migracji danych i kosztach.",
 })
 
 export default function DemoLayout({ children }: { children: React.ReactNode }) {
