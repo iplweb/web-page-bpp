@@ -26,7 +26,7 @@ const SECTIONS: { title: string; paragraphs: string[] }[] = [
   {
     title: "Statystyki odwiedzin",
     paragraphs: [
-      "Liczymy odwiedziny narzędziem Plausible Analytics (Plausible Insights OÜ, Estonia, serwery w UE) oraz Vercel Web Analytics (Vercel Inc., USA). Oba działają bez ciasteczek i pokazują nam tylko zbiorcze dane: które strony są czytane, skąd przychodzą odwiedzający, z jakiego kraju i urządzenia. Nie łączymy tych danych z osobami.",
+      "Liczymy odwiedziny narzędziem Vercel Web Analytics (Vercel Inc., USA). Działa bez ciasteczek i pokazuje nam tylko zbiorcze dane: które strony są czytane, skąd przychodzą odwiedzający, z jakiego kraju i urządzenia. Nie łączymy tych danych z osobami.",
       "Podstawą jest nasz prawnie uzasadniony interes, czyli wiedza, które treści są przydatne (art. 6 ust. 1 lit. f RODO).",
     ],
   },
@@ -77,7 +77,7 @@ export default function PrywatnoscPage() {
       <main className="flex-1">
         <div className="container mx-auto max-w-3xl px-4 py-12">
           <h1 className="text-4xl font-bold">Polityka prywatności</h1>
-          <p className="mt-3 text-sm text-muted-foreground">Stan na 5 grudnia 2026 r.</p>
+          <p className="mt-3 text-sm text-muted-foreground">Stan na 22 grudnia 2026 r.</p>
           {SECTIONS.map((section) => (
             <section key={section.title} className="mt-10 border-t pt-8">
               <h2 className="text-xl font-semibold">{section.title}</h2>

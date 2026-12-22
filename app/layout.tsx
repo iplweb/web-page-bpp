@@ -100,12 +100,6 @@ export default function RootLayout({
       <head>
         <JsonLd data={STRUCTURED_DATA} />
         <Script
-          defer
-          data-domain="bpp.iplweb.pl"
-          src="https://plausible.io/js/script.hash.outbound-links.js"
-          strategy="afterInteractive"
-        />
-        <Script
           id="freshworks-settings"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
