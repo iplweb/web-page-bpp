@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
-import { BookOpen, Users, BarChart3, Download, Upload, Network, Award, Globe, Shield, Calendar, Sparkles, ArrowRight, Search, Unlock } from "lucide-react"
+import { BookOpen, Users, BarChart3, Download, Upload, Network, Award, Globe, Shield, Calendar, Sparkles, ArrowRight, Search, Unlock, PencilLine } from "lucide-react"
 import Image from "next/image"
 import { latRozwojuBpp, odmienLata } from "@/lib/staz"
 
@@ -194,6 +194,34 @@ export default function HomePage() {
                   </div>
                 </CardContent>
               </Card>
+
+              {/* Kafel na całą szerokość: 12 pozostałych wypełnia rzędy po 2 i po 3. */}
+              <Link href="/mozliwosci#redagowanie" className="group block md:col-span-2 lg:col-span-3">
+                <Card className="card-hover h-full">
+                  <CardHeader>
+                    <PencilLine className="h-10 w-10 text-primary mb-2" />
+                    <CardTitle>Redagowanie</CardTitle>
+                    <CardDescription>
+                      Moduł dla bibliotekarzy i redaktorów: wprowadzanie, poprawianie i porządkowanie bazy publikacji
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge variant="secondary">Wyszukiwanie po tytule, autorze, DOI i ISBN</Badge>
+                      <Badge variant="secondary">Dodawanie po DOI, z PBN i BibTeX</Badge>
+                      <Badge variant="secondary">Uzupełnianie z Crossref i PBN</Badge>
+                      <Badge variant="secondary">Historia zmian z przywracaniem wersji</Badge>
+                      <Badge variant="secondary">Wykrywanie duplikatów</Badge>
+                      <Badge variant="secondary">Kosz</Badge>
+                      <Badge variant="secondary">Uprawnienia przez grupy</Badge>
+                    </div>
+                    <span className="mt-4 inline-flex items-center text-sm font-medium text-primary">
+                      Możliwości redagowania
+                      <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </Link>
 
               <Link href="/bpp-ai" className="group block">
                 <Card className="card-hover h-full border-primary/40 bg-primary/5">

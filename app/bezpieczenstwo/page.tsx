@@ -48,7 +48,8 @@ const SECTIONS = [
     title: "Logowanie",
     points: [
       "Kontem instytucji: Microsoft 365 (Entra ID), LDAP / Active Directory albo serwer logowania OpenID Connect (np. Keycloak). Do istniejącego konta można też logować się przez ORCID.",
-      "Logowanie dwuskładnikowe zapewnia dostawca kont uczelni, jeśli je wymaga. BPP nie ma własnego drugiego składnika.",
+      "Logowanie dwuskładnikowe (2FA) do kont z hasłem, od najbliższego wydania BPP: kod z aplikacji w telefonie, klucz sprzętowy FIDO2 (np. YubiKey) albo jednorazowy kod zapasowy. Każdy włącza je sam w swoim profilu.",
+      "Przy logowaniu kontem Microsoft 365 lub OpenID Connect drugi składnik zapewnia dostawca kont uczelni, jeśli go wymaga.",
       "Blokada przy próbach odgadnięcia hasła.",
       "Automatyczne wylogowanie po bezczynności.",
       "Dziennik logowań.",
@@ -124,7 +125,7 @@ const DLA_IT = [
   "Linux (zalecany Ubuntu) i Docker; wymagania sprzętowe policzy kalkulator na stronie Wymagania systemowe.",
   "HTTPS: Let's Encrypt z automatycznym odnawianiem albo własny certyfikat; uzupełnianie brakującego certyfikatu pośredniego.",
   "Zapora aplikacji WWW: ModSecurity z regułami OWASP CRS, w trybie blokowania.",
-  "Logowanie: LDAP / Active Directory, Microsoft Entra ID, OpenID Connect (np. Keycloak), ORCID. MFA po stronie dostawcy tożsamości. SAML (np. PIONIER.Id) — na życzenie.",
+  "Logowanie: LDAP / Active Directory, Microsoft Entra ID, OpenID Connect (np. Keycloak), ORCID. MFA: po stronie dostawcy tożsamości (Entra ID, OpenID Connect), a dla logowania hasłem, LDAP i ORCID w BPP — TOTP i klucze FIDO2/WebAuthn (od najbliższego wydania). SAML (np. PIONIER.Id) — na życzenie.",
   "Kopie: co noc baza, pliki i konfiguracja; 7 kopii lokalnie, zaszyfrowana kopia zdalna (rclone crypt). Hasło do kopii zdalnej trzymajcie w menedżerze haseł instytucji, poza serwerem.",
   "Odtworzenie serwera z kopii zdalnej jedną procedurą; próba odtworzenia obok produkcji.",
   "Sekrety integracji (PBN, ORCID, DSpace i inne) szyfrowane w bazie danych.",
