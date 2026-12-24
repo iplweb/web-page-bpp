@@ -154,7 +154,7 @@ export function KosztCalkowity() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" data-event-used="Koszt całkowity: użyty">
       <div className="grid gap-4 sm:grid-cols-2">
         <fieldset>
           <legend className="text-sm font-medium">Okres</legend>
@@ -276,7 +276,7 @@ export function KosztCalkowity() {
       </p>
 
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="button" onClick={kopiuj}>
+        <Button type="button" data-event="Koszt całkowity: kopia" onClick={kopiuj}>
           {status === "Skopiowano." ? <Check className="mr-2 h-4 w-4" /> : <Copy className="mr-2 h-4 w-4" />}
           Kopiuj
         </Button>

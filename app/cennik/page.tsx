@@ -487,7 +487,7 @@ export default function CennikPage() {
             </p>
           </div>
 
-          <section aria-label="Budżet roczny" className="mb-8">
+          <section aria-label="Budżet roczny" data-event-used="Suwak budżetu: użyty" className="mb-8">
             <p className="mb-4 text-center text-5xl font-bold tabular-nums text-primary">
               {unknown ? "nie wiem" : `${zl(budget)}${isMax ? "+" : ""}`}
               {!unknown && <span className="ml-2 text-base font-normal text-muted-foreground">rocznie</span>}
@@ -564,7 +564,7 @@ export default function CennikPage() {
                     .
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-3">
-                    <Button size="lg" onClick={copy}>
+                    <Button size="lg" data-event="Suwak budżetu: kopia" onClick={copy}>
                       Kopiuj
                     </Button>
                     <ActionButton action="book" primary={false} />
@@ -629,7 +629,7 @@ export default function CennikPage() {
           </Card>
 
           <div className="-mt-4 mb-10 flex flex-col items-center gap-2 text-center">
-            <Button variant="outline" onClick={() => window.print()}>
+            <Button variant="outline" data-event="Suwak budżetu: PDF" onClick={() => window.print()}>
               <FileDown className="mr-2 h-4 w-4" />
               Zapisz szacunek jako PDF
             </Button>

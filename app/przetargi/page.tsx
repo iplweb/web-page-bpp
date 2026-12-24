@@ -244,6 +244,7 @@ export default function PrzetargiPage() {
               Wartości zostają w tej przeglądarce. Przed publikacją sprawdźcie treść z działem zamówień publicznych.
             </p>
             <form
+              data-event-used="OPZ: użyty"
               onSubmit={(event) => event.preventDefault()}
               className="mt-8 max-w-4xl space-y-8 rounded-lg border border-border bg-muted/40 p-6 sm:p-8"
             >
@@ -262,10 +263,10 @@ export default function PrzetargiPage() {
               </button>
             </form>
             <div className="mt-6 flex flex-wrap gap-3">
-              <button type="button" onClick={() => copy("opz", text)} className="inline-flex items-center rounded-md bg-primary font-medium text-primary-foreground hover:bg-primary/90 px-4 py-3 text-sm">
+              <button type="button" data-event="OPZ: kopia" onClick={() => copy("opz", text)} className="inline-flex items-center rounded-md bg-primary font-medium text-primary-foreground hover:bg-primary/90 px-4 py-3 text-sm">
                 {label("opz") === "Kopiuj" ? "Kopiuj cały opis" : label("opz")}
               </button>
-              <button type="button" onClick={download} className="inline-flex items-center rounded-md border font-medium hover:bg-muted px-4 py-3 text-sm">
+              <button type="button" data-event="OPZ: pobranie" onClick={download} className="inline-flex items-center rounded-md border font-medium hover:bg-muted px-4 py-3 text-sm">
                 Pobierz jako plik tekstowy
               </button>
             </div>
@@ -366,6 +367,7 @@ export default function PrzetargiPage() {
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
                   <button
                     type="button"
+                    data-event="Fragment do wniosku: kopia"
                     onClick={() => copy(title, text)}
                     className="inline-flex items-center rounded-md border font-medium hover:bg-muted mt-5 self-start px-3 py-2 text-sm"
                   >

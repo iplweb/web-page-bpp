@@ -1,6 +1,7 @@
 "use client"
 
 import { BookingLink } from "@/components/booking-link"
+import { trackEvent } from "@/components/site-events"
 import type React from "react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -65,6 +66,7 @@ export default function DemoPage() {
       .filter(Boolean)
       .join("\n")
     const subject = `BPP: wniosek o serwis demo — ${formData.institution}`
+    trackEvent("Demo: wniosek")
     window.location.href = `mailto:${COMPANY.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setSent(true)
   }

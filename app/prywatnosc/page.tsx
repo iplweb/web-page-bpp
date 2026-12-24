@@ -26,7 +26,7 @@ const SECTIONS: { title: string; paragraphs: string[] }[] = [
   {
     title: "Statystyki odwiedzin",
     paragraphs: [
-      "Liczymy odwiedziny narzędziem Vercel Web Analytics (Vercel Inc., USA). Działa bez ciasteczek i pokazuje nam tylko zbiorcze dane: które strony są czytane, skąd przychodzą odwiedzający, z jakiego kraju i urządzenia. Nie łączymy tych danych z osobami.",
+      "Liczymy odwiedziny narzędziem Vercel Web Analytics (Vercel Inc., USA). Działa bez ciasteczek i pokazuje nam tylko zbiorcze dane: które strony są czytane, skąd przychodzą odwiedzający, z jakiego kraju i urządzenia. Liczymy też użycie przycisków i narzędzi, np. „Umów rozmowę” albo kalkulatora: sam fakt użycia i stronę, bez wpisanych treści i wybranych odpowiedzi. Nie łączymy tych danych z osobami.",
       "Podstawą jest nasz prawnie uzasadniony interes, czyli wiedza, które treści są przydatne (art. 6 ust. 1 lit. f RODO).",
     ],
   },

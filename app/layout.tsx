@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/react"
+import { SiteEvents } from "@/components/site-events"
 import Script from "next/script"
 import { BackgroundImageLoader } from "@/components/background-image-loader"
 import "./globals.css"
@@ -124,6 +125,7 @@ export default function RootLayout({
         {children}
         <BackgroundImageLoader />
         <Analytics />
+        <SiteEvents />
       </body>
     </html>
   )
