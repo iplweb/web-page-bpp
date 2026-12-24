@@ -66,7 +66,7 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" data-event-used="Wymagania serwera: użyty">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-md bg-muted/40 p-4">
           <h4 className="mb-2 text-sm font-semibold">Minimalne</h4>
@@ -165,7 +165,7 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
       </p>
 
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="button" onClick={kopiuj}>
+        <Button type="button" data-event="Wymagania serwera: kopia" onClick={kopiuj}>
           {skopiowano ? <Check className="mr-2 h-4 w-4" /> : <Copy className="mr-2 h-4 w-4" />}
           {skopiowano ? "Skopiowano" : "Kopiuj wymagania"}
         </Button>

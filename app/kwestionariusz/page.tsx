@@ -6,6 +6,7 @@ import Link from "next/link"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { COMPANY } from "@/lib/company"
+import { trackEvent } from "@/components/site-events"
 import { T } from "./content"
 import { SECTIONS, isAsked, type Answers, type Field } from "./schema"
 
@@ -100,6 +101,7 @@ export default function KwestionariuszPage() {
 
   const send = (event: React.FormEvent) => {
     event.preventDefault()
+    trackEvent("Kwestionariusz: e-mail")
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`
   }
 
@@ -198,7 +200,7 @@ export default function KwestionariuszPage() {
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t.privacy}</p>
           </header>
 
-          <form onSubmit={send} className="mt-10">
+          <form data-event-used="Kwestionariusz: użyty" onSubmit={send} className="mt-10">
             {SECTIONS.map((section) => (
               <section key={section.id} className="border-t border-border pt-8 pb-4">
                 <h2 className="flex items-baseline gap-3 text-xl font-semibold text-foreground">
@@ -213,10 +215,10 @@ export default function KwestionariuszPage() {
                 <button type="submit" className="inline-flex items-center rounded-md bg-primary font-medium text-primary-foreground hover:bg-primary/90 px-4 py-3 text-sm">
                   {t.send}
                 </button>
-                <button type="button" onClick={copy} className="inline-flex items-center rounded-md border font-medium hover:bg-muted px-4 py-3 text-sm">
+                <button type="button" data-event="Kwestionariusz: kopia" onClick={copy} className="inline-flex items-center rounded-md border font-medium hover:bg-muted px-4 py-3 text-sm">
                   {t.copy}
                 </button>
-                <button type="button" onClick={download} className="inline-flex items-center rounded-md border font-medium hover:bg-muted px-4 py-3 text-sm">
+                <button type="button" data-event="Kwestionariusz: pobranie" onClick={download} className="inline-flex items-center rounded-md border font-medium hover:bg-muted px-4 py-3 text-sm">
                   {t.download}
                 </button>
                 <button type="button" onClick={clear} className="px-2 py-3 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
