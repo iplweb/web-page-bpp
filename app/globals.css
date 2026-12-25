@@ -231,6 +231,27 @@
     color: var(--braz);
   }
 
+  /* Okno ze zrzutem ekranu w skali 1:1. */
+  .powiekszenie {
+    margin: auto;
+    padding: 0;
+    width: fit-content;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow: hidden;
+    background: #fff;
+  }
+  .powiekszenie[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .powiekszenie::backdrop {
+    background: rgb(42 18 4 / 0.8);
+  }
+  html:has(.powiekszenie[open]) {
+    overflow: hidden;
+  }
+
   /* Galeria: lista pytań obok jednej odpowiedzi. */
   .galeria-lista {
     display: grid;
