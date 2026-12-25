@@ -25,6 +25,7 @@ export default function FeaturesPage() {
               raportowania i integracji z zewnętrznymi systemami. Rozwiń kategorię, aby zobaczyć konkretne funkcje.
             </p>
           </div>
+          <h2 className="sr-only">Funkcje systemu</h2>
           <FeatureAccordion />
         </div>
         <Zaproszenie>

@@ -161,7 +161,7 @@ export default function WyszukiwanieAiPage() {
                 </p>
               </div>
               <div>
-                <pre className="overflow-x-auto bg-foreground p-5 font-mono text-[1.0625rem] leading-relaxed text-white sm:p-7">
+                <pre tabIndex={0} role="region" aria-label="Zapytanie w języku DjangoQL" className="overflow-x-auto bg-foreground p-5 font-mono text-[1.0625rem] leading-relaxed text-white sm:p-7">
                   <code>{`autorzy.autor.nazwisko ~ "Billewicz"
 and jezyk.nazwa = "angielski"
 and punkty_kbn >= 100

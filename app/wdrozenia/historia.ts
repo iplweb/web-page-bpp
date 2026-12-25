@@ -45,3 +45,6 @@ export const EWALUACJE = [
   { od: 2017, do: 2021 },
   { od: 2022, do: 2025 },
 ]
+
+/** Od kiedy BPP ma wsparcie sztucznej inteligencji (strona /bpp-ai). */
+export const WSPARCIE_AI = 2026

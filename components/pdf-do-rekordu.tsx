@@ -38,7 +38,7 @@ export function PdfDoRekordu() {
         ))}
       </div>
       <div>
-        <h3 className="mb-3">BPP odczytał</h3>
+        <h3 className="mb-3">BPP odczyta</h3>
         <ul className="border-t border-[var(--input)]">
           {POLA.map((p) => (
             <li key={p.id} className="!max-w-none border-b border-[var(--input)]">

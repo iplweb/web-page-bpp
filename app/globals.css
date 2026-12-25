@@ -186,15 +186,48 @@
     }
   }
   /* Przyciski animacji: działają tylko z JS i gdy użytkownik nie prosi o ograniczenie ruchu. */
+  .sterowanie {
+    position: absolute;
+    z-index: 10;
+    width: 230px;
+    border: 2px solid var(--braz);
+    background: #fff;
+  }
+  .sterowanie:not([data-otwarte], :has(:focus-visible)) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+  .sterowanie:not([data-otwarte]) {
+    left: 0;
+    bottom: 0;
+  }
   .sterowanie button {
+    display: block;
+    width: 100%;
     min-height: 44px;
     padding: 8px 16px;
-    border: 2px solid var(--braz);
     font-weight: 700;
+    text-align: left;
     color: var(--braz);
     cursor: pointer;
   }
-  .sterowanie button:hover {
+  /* Leży na płótnie, żeby po końcu animacji jego zniknięcie nie przesuwało legendy. */
+  .zatrzymaj-wykres {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    background: var(--braz);
+    color: #fff;
+    cursor: pointer;
+  }
+  .wykres-prac:not([data-gotowe]) .zatrzymaj-wykres {
+    visibility: hidden;
+  }
+  .sterowanie button:is(:hover, :focus-visible) {
     background: var(--braz);
     color: #fff;
   }
@@ -206,7 +239,8 @@
     visibility: hidden;
   }
   @media (prefers-reduced-motion: reduce) {
-    .sterowanie {
+    .sterowanie,
+    .zatrzymaj-wykres {
       display: none;
     }
   }

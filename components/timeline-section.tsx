@@ -83,6 +83,7 @@ export function TimelineSection() {
       </div>
       <Zakladki />
       <section id="harmonogram">
+      <h2 className="sr-only">Etapy wdrożenia</h2>
       <ol className="border-t">
         {STEPS.map((step) => (
           <li

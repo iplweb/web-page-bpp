@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
+import { PokazZrzutow } from "@/components/pokaz-zrzutow"
 import { Footer } from "@/components/footer"
 import { Navigation } from "@/components/navigation"
 import { Powieksz } from "@/components/powieksz"
@@ -132,18 +133,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="relative h-72 lg:h-auto">
-              <Powieksz src="/images/ewaluacja/szczegoly-autora.webp" alt="Metryki autora w systemie BPP, dane fikcyjne" width={1600} height={1668} className="absolute inset-0">
-                <Image
-                  src="/images/ewaluacja/szczegoly-autora.webp"
-                  alt="Metryki autora w systemie BPP, dane fikcyjne"
-                  width={1600}
-                  height={1668}
-                  sizes="900px"
-                  priority
-                  className="absolute left-0 top-0 w-[620px] max-w-none shadow-[-18px_18px_0_#c25e06] lg:w-[900px]"
-                />
-              </Powieksz>
-              <span className="absolute bottom-0 left-0 bg-foreground px-3.5 py-1.5 text-xs text-white">Dane fikcyjne</span>
+              <PokazZrzutow />
             </div>
           </div>
         </section>
