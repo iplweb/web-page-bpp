@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
-import { BookOpen, Users, BarChart3, Download, Upload, Network, Award, Globe, Shield, Calendar, Sparkles, ArrowRight, Search, Unlock, PencilLine } from "lucide-react"
+import { BookOpen, Bot, Users, BarChart3, Download, Upload, Network, Award, Globe, Shield, Calendar, Sparkles, ArrowRight, Search, Unlock, PencilLine } from "lucide-react"
 import Image from "next/image"
 import { latRozwojuBpp, odmienLata } from "@/lib/staz"
 
@@ -55,7 +55,7 @@ export default function HomePage() {
                 {latRozwoju} {odmienLata(latRozwoju)}
               </span>{" "}
               tworzony dla ludzi, zaś od 2026 również z myślą o maszynach. O dorobek uczelni zapytasz zwyczajnie —
-              po polsku, a sztuczna inteligencja ma tu własne drzwi do danych: natywny serwer MCP z otwartym API.
+              po polsku, wprost w BPP albo przez swojego asystenta AI, podłączonego natywnym serwerem MCP.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-4 animate-fade-in" style={{ animationDelay: "0.4s" }}>
               <Button size="lg" asChild>
@@ -65,9 +65,9 @@ export default function HomePage() {
                 <Link href="/o-systemie">Dowiedz się więcej</Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link href="/bpp-ai">
+                <Link href="/wyszukiwanie-ai">
                   <Sparkles className="mr-2 h-5 w-5 text-primary" />
-                  Sztuczna inteligencja
+                  Wyszukiwanie AI
                 </Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
@@ -195,7 +195,7 @@ export default function HomePage() {
                 </CardContent>
               </Card>
 
-              {/* Kafel na całą szerokość: 12 pozostałych wypełnia rzędy po 2 i po 3. */}
+              {/* Dwa kafle na całą szerokość: 12 pozostałych wypełnia rzędy po 2 i po 3. */}
               <Link href="/mozliwosci#redagowanie" className="group block md:col-span-2 lg:col-span-3">
                 <Card className="card-hover h-full">
                   <CardHeader>
@@ -223,16 +223,37 @@ export default function HomePage() {
                 </Card>
               </Link>
 
-              <Link href="/bpp-ai" className="group block">
+              <Link href="/wyszukiwanie-ai" className="group block md:col-span-2 lg:col-span-3">
                 <Card className="card-hover h-full border-primary/40 bg-primary/5">
                   <CardHeader>
-                    <div className="flex items-center justify-between">
-                      <Sparkles className="h-10 w-10 text-primary mb-2" />
-                      <Badge variant="secondary">nowość</Badge>
-                    </div>
-                    <CardTitle>Sztuczna inteligencja</CardTitle>
+                    <Sparkles className="h-10 w-10 text-primary mb-2" />
+                    <CardTitle>Wyszukiwanie AI</CardTitle>
                     <CardDescription>
-                      Podłącz bazę do asystenta AI przez serwer MCP i pytaj o dorobek naukowy zwykłym językiem
+                      Redaktor pyta własnymi słowami, a BPP zamienia pytanie na zapytanie do bazy i pokazuje wynik
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge variant="secondary">„wspólne prace Kowalskiego i Nowaka”</Badge>
+                      <Badge variant="secondary">„publikacje bez DOI z lat 2021–2022”</Badge>
+                      <Badge variant="secondary">„najlepsi autorzy Wydziału Prawa”</Badge>
+                      <Badge variant="secondary">„ile prac miał każdy wydział”</Badge>
+                    </div>
+                    <span className="mt-4 inline-flex items-center text-sm font-medium text-primary">
+                      Przykłady pytań i odpowiedzi
+                      <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </Link>
+
+              <Link href="/bpp-ai" className="group block">
+                <Card className="card-hover h-full">
+                  <CardHeader>
+                    <Bot className="h-10 w-10 text-primary mb-2" />
+                    <CardTitle>Asystent AI przez serwer MCP</CardTitle>
+                    <CardDescription>
+                      Podłącz bazę do Claude, ChatGPT lub innego asystenta i pytaj o dorobek naukowy zwykłym językiem
                     </CardDescription>
                   </CardHeader>
                   <CardContent>

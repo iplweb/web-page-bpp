@@ -59,6 +59,7 @@ const STRUCTURED_DATA = {
         "Raporty dla jednostek, wydziałów i autorów",
         "Import z PBN, Crossref, Web of Science, DSpace, BibTeX i plików PDF",
         "Publiczny katalog z wyszukiwaniem pełnotekstowym",
+        "Wyszukiwanie własnymi słowami z pomocą AI",
         "Serwer MCP dla asystentów sztucznej inteligencji",
       ],
       offers: {

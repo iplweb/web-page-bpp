@@ -49,15 +49,34 @@ const navigationMenuTriggerStyle = cn(
 const NavigationMenuTrigger = React.forwardRef<
   React.ElementRef<typeof NavigationMenuPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof NavigationMenuPrimitive.Trigger>
->(({ className, children, ...props }, ref) => (
-  <NavigationMenuPrimitive.Trigger ref={ref} className={cn(navigationMenuTriggerStyle, "group", className)} {...props}>
+>(({ className, children, onPointerDown, onClick, ...props }, ref) => {
+  const pointerType = React.useRef("")
+  return (
+  <NavigationMenuPrimitive.Trigger
+    ref={ref}
+    className={cn(navigationMenuTriggerStyle, "group", className)}
+    onPointerDown={(event) => {
+      pointerType.current = event.pointerType
+      onPointerDown?.(event)
+    }}
+    // Radix toggles the menu on click, so a mouse click right after hovering would
+    // close the menu that hovering has just opened. Keep it open for the mouse;
+    // touch and keyboard (detail === 0) still need the click to close it.
+    onClick={(event) => {
+      onClick?.(event)
+      const isOpen = event.currentTarget.dataset.state === "open"
+      if (isOpen && event.detail > 0 && pointerType.current === "mouse") event.preventDefault()
+    }}
+    {...props}
+  >
     {children}{" "}
     <ChevronDown
       className="relative top-px ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180"
       aria-hidden="true"
     />
   </NavigationMenuPrimitive.Trigger>
-))
+  )
+})
 NavigationMenuTrigger.displayName = NavigationMenuPrimitive.Trigger.displayName
 
 const NavigationMenuContent = React.forwardRef<

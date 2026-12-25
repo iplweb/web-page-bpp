@@ -36,8 +36,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/wyszukiwanie-ai" className="text-muted-foreground hover:text-foreground">
+                  Wyszukiwanie AI
+                </Link>
+              </li>
+              <li>
                 <Link href="/bpp-ai" className="text-muted-foreground hover:text-foreground">
-                  Sztuczna inteligencja
+                  Asystent AI (serwer MCP)
                 </Link>
               </li>
               <li>

@@ -3,7 +3,6 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -22,7 +21,6 @@ type NavItem = {
   name: string
   href: string
   description: string
-  badge?: string
 }
 
 type NavEntry = { name: string; href: string } | { name: string; items: NavItem[] }
@@ -54,7 +52,6 @@ const navigation: NavEntry[] = [
         name: "Import z pliku PDF",
         href: "/odczyt-pdf",
         description: "Tytuł, autorzy i DOI prosto z pliku pracy",
-        badge: "nowość",
       },
       {
         name: "Metryki ewaluacyjne",
@@ -67,7 +64,16 @@ const navigation: NavEntry[] = [
         description: "Kolory, czcionki i logo Twojej uczelni",
       },
       { name: "BPP-CRIS", href: "/bpp-cris", description: "System informacji o nauce" },
-      { name: "AI w BPP", href: "/bpp-ai", description: "Serwer MCP i asystent sztucznej inteligencji", badge: "nowość" },
+      {
+        name: "Wyszukiwanie AI",
+        href: "/wyszukiwanie-ai",
+        description: "Pytanie własnymi słowami, w samym BPP",
+      },
+      {
+        name: "Asystent AI (serwer MCP)",
+        href: "/bpp-ai",
+        description: "Podłącz BPP do Claude, ChatGPT i innych",
+      },
     ],
   },
   {
@@ -176,21 +182,7 @@ export function Navigation() {
                                     pathname === item.href && "bg-accent/10",
                                   )}
                                 >
-                                  <div className="flex items-center gap-2">
-                                    <span className="text-sm font-medium leading-none">{item.name}</span>
-                                    {item.badge && (
-                                      <Badge
-                                        variant="secondary"
-                                        className={cn(
-                                          "px-1.5 py-0 text-[10px] font-medium uppercase tracking-wide transition-colors",
-                                          "group-hover/item:bg-accent-foreground/20 group-hover/item:text-accent-foreground",
-                                          "group-focus-visible/item:bg-accent-foreground/20 group-focus-visible/item:text-accent-foreground",
-                                        )}
-                                      >
-                                        {item.badge}
-                                      </Badge>
-                                    )}
-                                  </div>
+                                  <span className="text-sm font-medium leading-none">{item.name}</span>
                                   <p
                                     className={cn(
                                       "mt-1.5 text-xs leading-snug text-muted-foreground transition-colors",
@@ -263,11 +255,6 @@ export function Navigation() {
                           className="w-full justify-start text-sm font-medium"
                         >
                           {item.name}
-                          {item.badge && (
-                            <Badge variant="secondary" className="ml-2 px-1.5 py-0 text-[10px] uppercase">
-                              {item.badge}
-                            </Badge>
-                          )}
                         </Button>
                       </Link>
                     ))}

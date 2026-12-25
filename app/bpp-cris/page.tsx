@@ -156,7 +156,7 @@ export default function BppCrisPage() {
               <div className="text-center">
                 <Badge className={`mb-4 ${statusConfig.available.className}`}>
                   <Check className="mr-1 h-3 w-3" />
-                  Nowość · już dostępne
+                  Już dostępne
                 </Badge>
                 <h2 className="text-2xl font-bold mb-4">Interoperacyjność z euroCRIS</h2>
                 <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">

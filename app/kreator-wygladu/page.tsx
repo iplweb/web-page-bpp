@@ -6,9 +6,8 @@ import { Eye, History, MoonStar, Palette } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
 export const metadata: Metadata = withSeo("/kreator-wygladu", {
   title: "Kreator wyglądu - Bibliografia Publikacji Pracowników",
@@ -48,6 +47,16 @@ const themes = [
   { src: "/images/kreator-wygladu/minimalistyczny.webp", label: "Nowoczesny minimalistyczny" },
   { src: "/images/kreator-wygladu/przyrodniczy.webp", label: "Przyrodniczy" },
   { src: "/images/kreator-wygladu/ciemny.webp", label: "Tryb ciemny" },
+]
+
+const wcagCriteria = [
+  { id: "1.1.1, 1.3.1", text: "opisy grafik i etykiety pól formularzy" },
+  { id: "1.4.1", text: "kolor nie jest jedynym nośnikiem informacji" },
+  { id: "1.4.3", text: "kontrast tekstu co najmniej 4,5:1" },
+  { id: "2.1.1, 2.4.7", text: "obsługa klawiaturą i widoczne zaznaczenie" },
+  { id: "2.1.4", text: "skrót klawiszowy „/” można wyłączyć" },
+  { id: "2.5.7, 2.5.8", text: "graf powiązań bez przeciągania, odpowiednio duże przyciski" },
+  { id: "3.1.1, 3.1.2", text: "oznaczony język strony i obcojęzycznych tytułów" },
 ]
 
 export default function KreatorWygladuPage() {
@@ -126,6 +135,56 @@ export default function KreatorWygladuPage() {
               sizes="280px"
               className="mx-auto h-auto w-full max-w-[280px] rounded-2xl border shadow-sm"
             />
+          </section>
+
+          <section id="dostepnosc" className="mb-16 scroll-mt-24">
+            <h2 className="mb-4 text-3xl font-bold text-balance">Dostępność: WCAG 2.2 AA</h2>
+            <p className="mb-6 text-lg text-muted-foreground text-pretty">
+              Domyślny, zielony wygląd BPP projektujemy według WCAG 2.2 na poziomie AA. Oto co i jak w nim sprawdzamy.
+            </p>
+            <div className="grid gap-6 md:grid-cols-2">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Kryteria, które sprawdziliśmy</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    {wcagCriteria.map((c) => (
+                      <li key={c.id}>
+                        <strong className="text-foreground">{c.id}</strong> {c.text}
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Jak to sprawdzamy</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3 text-sm text-muted-foreground text-pretty">
+                  <p>
+                    <strong className="text-foreground">Automat przy każdej zmianie.</strong> Program axe-core sprawdza
+                    reguły WCAG 2.0, 2.1 i 2.2 (A i AA) na stronie uczelni, stronie autora i grafie powiązań. Jedno
+                    naruszenie wystarczy, żeby zmiana nie przeszła testów.
+                  </p>
+                  <p>
+                    <strong className="text-foreground">Pomiar z 25 grudnia 2026 (wersja 202612.1436).</strong> Bez
+                    naruszeń także: strona jednostki, przegląd lat, logowanie i „Ułatwienia dostępu”.
+                  </p>
+                  <p>
+                    <strong className="text-foreground">Co jeszcze przed nami.</strong> Na części stron, m.in. na listach
+                    źródeł i jednostek oraz w formularzu wyszukiwania, automat wskazuje jeszcze braki, głównie
+                    w kontraście drobnych napisów. Automat nie wykrywa wszystkiego, a pełnego audytu z raportem
+                    zgodności system jeszcze nie przeszedł.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+            <p className="mt-6 text-muted-foreground text-pretty">
+              Każdy odwiedzający ma też panel <strong className="text-foreground">„Ułatwienia dostępu”</strong>: wysoki
+              kontrast, tekst powiększony do 150%, większe odstępy, czytelna czcionka, podkreślone linki i wyłączenie
+              animacji. We własnym motywie kreator nie pozwoli zapisać kolorów o kontraście niższym niż 4,5:1.
+            </p>
           </section>
 
           <p className="mb-6 text-center text-sm text-muted-foreground">
