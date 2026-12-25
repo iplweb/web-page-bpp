@@ -165,6 +165,121 @@
     text-underline-offset: 4px;
   }
 
+  /* Bębenki licznika: cyfry wjeżdżają i znikają łagodnie na krawędziach. */
+  .bebenek {
+    display: block;
+    width: 0.62em;
+    height: 1em;
+    overflow: hidden;
+    text-align: center;
+    mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wykres-prac[data-gotowe] [data-suma] {
+      cursor: pointer;
+    }
+    .wykres-prac[data-gotowe] [data-scena] {
+      cursor: grab;
+    }
+    .wykres-prac[data-gotowe] [data-scena]:active {
+      cursor: grabbing;
+    }
+  }
+  /* Przyciski animacji: działają tylko z JS i gdy użytkownik nie prosi o ograniczenie ruchu. */
+  .sterowanie button {
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 2px solid var(--braz);
+    font-weight: 700;
+    color: var(--braz);
+    cursor: pointer;
+  }
+  .sterowanie button:hover {
+    background: var(--braz);
+    color: #fff;
+  }
+  .sterowanie button:focus-visible {
+    outline: 3px solid var(--braz);
+    outline-offset: 3px;
+  }
+  .wykres-prac:not([data-gotowe]) .sterowanie {
+    visibility: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sterowanie {
+      display: none;
+    }
+  }
+  .ile-instalacji {
+    fill: var(--granat);
+    stroke: #fff;
+    stroke-width: 6px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+  /* Nazwa nowej instalacji: wyskakuje z błyskiem i znika. */
+  .nowa-instalacja {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .nowa-instalacja[data-pokaz] {
+    animation: nowa-instalacja 1900ms both;
+  }
+  .nowa-instalacja > * {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .nowa-instalacja[data-pokaz] > circle {
+    animation: krag 700ms ease-out both;
+  }
+  .nowa-instalacja[data-pokaz] > g {
+    animation: wyskok 450ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+  @keyframes nowa-instalacja {
+    0%,
+    80% {
+      opacity: 1;
+    }
+  }
+  @keyframes krag {
+    from {
+      transform: scale(0.1);
+    }
+    to {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+  @keyframes wyskok {
+    from {
+      transform: translateY(24px) scale(0.4);
+    }
+  }
+  /* Tąpnięcie na koniec: liczba uderza razem z wykresem. */
+  .wykres-prac[data-final=""] [data-suma] {
+    transform-origin: left bottom;
+    animation: uderzenie 600ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  @keyframes uderzenie {
+    15% {
+      transform: translateY(14px) scale(1.06, 0.86);
+    }
+    45% {
+      transform: translateY(-8px) scale(1.04, 1.08);
+    }
+  }
+  /* Do startu animacji nie pokazujemy stanu końcowego. Gdyby skrypt nie ruszył, po 3 s i tak się pojawi. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .wykres-prac:not([data-gotowe]) :is([data-suma], svg) {
+      animation: pokaz-wykres 0s 3s both;
+    }
+  }
+  @keyframes pokaz-wykres {
+    from {
+      visibility: hidden;
+    }
+  }
+
   /* Brzoskwiniowe pasmo na całą szerokość okna, wewnątrz kolumny treści. */
   .pasmo {
     background: var(--brzoskwinia);
