@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
+import { SEKCJE } from "@/lib/sekcje"
 import { cn } from "@/lib/utils"
 
 type NavItem = {
@@ -26,7 +27,7 @@ const navigation: NavGroup[] = [
         description: "Kto korzysta: uczelnie i instytuty korzystające z systemu",
       },
       { name: "Wymagania systemowe", href: "/wymagania", description: "Serwer, system operacyjny, przeglądarka" },
-      { name: "Bezpieczeństwo i RODO", href: "/bezpieczenstwo", description: "Gdzie są dane, kopie, logowanie, dane osobowe" },
+      { name: "Bezpieczeństwo i RODO", href: "/bezpieczenstwo", description: "Gdzie są dane, kopie, logowanie i 2FA, dane osobowe" },
     ],
   },
   {
@@ -70,6 +71,11 @@ const navigation: NavGroup[] = [
     items: [
       { name: "Kontakt", href: "/kontakt", description: "Napisz do nas w sprawie wdrożenia" },
       { name: "Wsparcie techniczne", href: "/wsparcie", description: "Pomoc, utrzymanie i rozwój instalacji" },
+      {
+        name: "Baza wiedzy",
+        href: "https://support.iplweb.pl/support/solutions",
+        description: "Artykuły z odpowiedziami, otwarte dla każdego",
+      },
       { name: "Często zadawane pytania", href: "/pytania", description: "Koszty, wdrożenie, dane, utrzymanie" },
       {
         name: "Wsparcie społeczności",
@@ -82,14 +88,14 @@ const navigation: NavGroup[] = [
     name: "Pobierz",
     items: [
       { name: "Pobierz BPP", href: "/zrodla", description: "Instalacja: Windows, Linux, macOS, VirtualBox" },
-      { name: "Pobierz dane z PBN", href: "/dane-z-pbn", description: "Publikacje, autorzy i źródła z PBN w Twoim BPP" },
+      { name: "Dane z PBN i POL-on", href: "/dane-z-pbn", description: "Publikacje z PBN, pracownicy i dyscypliny z POL-on" },
       { name: "Zasoby dla deweloperów", href: "/deweloperzy", description: "Kod źródłowy, biblioteki i dokumentacja" },
     ],
   },
   {
     name: "Wdrożenie",
     items: [
-      { name: "Serwis demo", href: "/demo", description: "Zamów serwis demonstracyjny dla Waszej instytucji" },
+      { name: "Serwis demo", href: "/demo", description: "Zamów demo albo postaw je sam z gotowej maszyny" },
       { name: "Cennik", href: "/cennik", description: "Jaki masz budżet na BPP?" },
       { name: "Przetargi i wnioski", href: "/przetargi", description: "Wzór opisu zamówienia, kryteria, fragmenty do wniosków" },
       { name: "Harmonogram wdrożenia", href: "/harmonogram", description: "Wdrożenie krok po kroku, migracja danych" },
@@ -134,6 +140,10 @@ export function Navigation() {
   // Menu otwarte najechaniem zamyka się po zjechaniu, a przypięte kliknięciem zostaje.
   const [pinned, setPinned] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  // Po przewinięciu logo chowa się do wysokości paska.
+  const [scrolled, setScrolled] = useState(false)
+  // Telefon: pasek znika przy czytaniu w dół, wraca przy ruchu w górę.
+  const [hidden, setHidden] = useState(false)
   const [animateTab] = useState(!tabShown)
   const desktopRef = useRef<HTMLElement>(null)
   const closeTimer = useRef<number | undefined>(undefined)
@@ -165,13 +175,40 @@ export function Navigation() {
     }
   }, [])
 
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 40)
+      if (Math.abs(y - last) < 8) return
+      setHidden(y > last && y > 160)
+      last = y
+    }
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  const sekcje = SEKCJE[pathname]
+
   return (
-    <header className="relative z-50 bg-[var(--pomarancz)]">
+    <header
+      className={cn(
+        "sticky top-0 z-50 bg-[var(--pomarancz)] transition-transform duration-200 focus-within:translate-y-0 motion-reduce:transition-none",
+        hidden && !mobileOpen && "max-md:-translate-y-full",
+      )}
+    >
       <div className="container">
-        <div className="relative flex min-h-[116px] items-center justify-end md:min-h-24">
+        <div className="relative flex h-16 items-center justify-end">
           <Link
             href="/"
-            className={cn("absolute left-0 top-0 z-10 bg-white p-3 md:p-5 md:pb-[18px]", animateTab && "zakladka-wjazd")}
+            className={cn(
+              "absolute left-0 top-0 z-10 overflow-hidden bg-white transition-[height] duration-200 motion-reduce:transition-none",
+              scrolled || mobileOpen
+                ? "h-16 w-[72px] px-3 pt-[11px] [&_img]:[clip-path:inset(0_0_42%_0)]"
+                : "h-[136px] w-[98px] p-3 md:h-[207px] md:w-[152px] md:p-5",
+              animateTab && "zakladka-wjazd",
+            )}
           >
             <Image
               src="/images/logo-bpp-pion.png"
@@ -180,7 +217,7 @@ export function Navigation() {
               height={603}
               priority
               sizes="112px"
-              className="h-auto w-[74px] md:w-28"
+              className="h-auto w-full"
             />
           </Link>
 
@@ -245,8 +282,27 @@ export function Navigation() {
           </button>
         </div>
 
-        <nav id="menu-telefon" aria-label="Menu główne" hidden={!mobileOpen} className="pb-6 pt-6 md:hidden">
+        <nav
+          id="menu-telefon"
+          aria-label="Menu główne"
+          hidden={!mobileOpen}
+          className="absolute inset-x-0 top-16 max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain bg-[var(--pomarancz)] px-4 pb-6 pt-3 md:hidden"
+        >
           <div className="bg-white py-4">
+            {sekcje && (
+              <div className="mb-5 border-b border-border pb-4">
+                <p className="px-5 pb-1 text-sm font-semibold text-primary">Na tej stronie</p>
+                <ul>
+                  {sekcje.map(([id, nazwa]) => (
+                    <li key={id}>
+                      <a href={`#${id}`} onClick={close} className="block px-5 py-2.5 font-bold leading-tight">
+                        {nazwa}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {navigation.map((group) => (
               <div key={group.name} className="mt-5 first:mt-0">
                 <p className="px-5 pb-1 text-sm font-semibold text-primary">{group.name}</p>

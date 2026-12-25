@@ -2,6 +2,8 @@ import { withSeo } from "@/lib/seo"
 import { BookingLink } from "@/components/booking-link"
 import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
+import { Zakladki } from "@/components/zakladki"
+import { Integracje } from "@/components/integracje"
 import { Footer } from "@/components/footer"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -36,7 +38,9 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="prose prose-lg max-w-none mb-12">
+          <Zakladki />
+
+          <div id="opis" className="mb-8 space-y-4 text-lg">
             <p>
               Bibliografia Publikacji Pracowników (w skrócie BPP) to zaawansowany system informatyczny stworzony
               specjalnie dla potrzeb jednostek naukowych. Oprogramowanie umożliwia kompleksowe zarządzanie dorobkiem
@@ -65,7 +69,7 @@ export default function AboutPage() {
             .
           </p>
 
-          <Card className="mb-12">
+          <Card id="architektura" className="mb-12">
             <CardHeader>
               <CardTitle>Architektura modularna</CardTitle>
               <CardDescription>
@@ -78,157 +82,11 @@ export default function AboutPage() {
             </CardContent>
           </Card>
 
-          <Card className="mb-12">
-            <CardHeader>
-              <CardTitle>System BPP jest systemem otwartym</CardTitle>
-              <CardDescription>
-                Integracje z krajowymi i międzynarodowymi systemami, standardami wymiany danych oraz asystentami AI
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">PBN</h4>
-                    <p className="text-xs text-muted-foreground">Polska Bibliografia Naukowa</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">POL-on</h4>
-                    <p className="text-xs text-muted-foreground">System Informacji o Nauce</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">Primo</h4>
-                    <p className="text-xs text-muted-foreground">system discovery Ex Libris</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">REST API</h4>
-                    <p className="text-xs text-muted-foreground">API JSON: wyszukiwanie, odczyt i — po włączeniu — redagowanie</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">BibTeX</h4>
-                    <p className="text-xs text-muted-foreground">wymiana danych w formacie BibTeX</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">DSpace</h4>
-                    <p className="text-xs text-muted-foreground">repozytoria instytucjonalne</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">OAI-PMH</h4>
-                    <p className="text-xs text-muted-foreground">udostępnianie metadanych agregatorom</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">Dublin Core</h4>
-                    <p className="text-xs text-muted-foreground">standard metadanych</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">ORCID</h4>
-                    <p className="text-xs text-muted-foreground">identyfikatory naukowców</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">Crossref</h4>
-                    <p className="text-xs text-muted-foreground">metadane publikacji i DOI</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">PubMed</h4>
-                    <p className="text-xs text-muted-foreground">import rekordów i identyfikatorów PMID</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">Google Scholar</h4>
-                    <p className="text-xs text-muted-foreground">metadane cytowań i indeksacja prac</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">Serwer MCP</h4>
-                    <p className="text-xs text-muted-foreground">dostęp dla asystentów AI</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">Logowanie SSO</h4>
-                    <p className="text-xs text-muted-foreground">OpenID Connect, Microsoft 365, LDAP</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">XLSX / PDF</h4>
-                    <p className="text-xs text-muted-foreground">eksport raportów i zestawień</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">CERIF</h4>
-                    <p className="text-xs text-muted-foreground">eksport w standardzie euroCRIS</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">LDAP</h4>
-                    <p className="text-xs text-muted-foreground">katalog kont uczelni</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">OpenID Connect</h4>
-                    <p className="text-xs text-muted-foreground">logowanie przez dostawcę tożsamości</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">Odczyt PDF</h4>
-                    <p className="text-xs text-muted-foreground">dane publikacji z pliku</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-start space-y-3">
-                  <div>
-                    <h4 className="font-bold">CSV</h4>
-                    <p className="text-xs text-muted-foreground">import i eksport tabel</p>
-                  </div>
-                </div>
-              </div>
-
-              <p className="mt-8 text-sm text-muted-foreground text-pretty">
+          <section id="integracje" className="mb-20 border-t border-border pt-14">
+            <h2>System BPP jest systemem otwartym</h2>
+            <p>Integracje z krajowymi i międzynarodowymi systemami, standardami wymiany danych oraz asystentami AI</p>
+            <Integracje />
+              <p className="mt-10 text-pretty">
                 Przez serwer <strong>MCP</strong> dane BPP udostępnisz asystentom AI (Claude,
                 ChatGPT) — pytania zwykłym językiem zamiast eksportu do arkusza.{" "}
                 <Link
@@ -237,10 +95,9 @@ export default function AboutPage() {
                   Asystent AI w BPP →
                 </Link>
               </p>
-            </CardContent>
-          </Card>
+          </section>
 
-          <div className="bg-muted/50 p-6 mb-12">
+          <div id="licencja" className="bg-muted/50 p-6 mb-12">
             <h3 className="mb-4">Licencja i koszt</h3>
             <p className="mb-4">
               Od kwietnia 2017 roku oprogramowanie dostępne jest na <strong>otwartoźródłowej licencji MIT</strong>, co

@@ -4,11 +4,12 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import { CollapsibleFigure } from "@/components/collapsible-figure"
+import { Galeria, type Zrzut } from "@/components/galeria"
+import { Zakladki } from "@/components/zakladki"
 import {
   Bot,
   Search,
@@ -22,9 +23,6 @@ import {
   Lock,
   EyeOff,
   Cloud,
-  Quote,
-  ListChecks,
-  Table2,
   Github,
   Calendar,
   Compass,
@@ -188,70 +186,69 @@ const capabilities = [
   },
 ]
 
-const examples = [
+const PRZYKLADY: Zrzut[] = [
   {
-    icon: Users,
-    prompt:
-      "Przygotuj sylwetkę naukową prof. [Nazwisko] na podstawie całego dorobku w BPP: obszary badań, najważniejsze publikacje, główne czasopisma, dynamikę w czasie i pozycję autorską. Złóż to w estetyczną, gotową do druku kartę.",
-    answer:
-      "W odpowiedzi: wielostronicowy dokument z wykresem aktywności, rankingiem czasopism, siecią współpracy i uczciwą notą metodyczną — gotowy do wniosku, sprawozdania albo strony jednostki.",
-    image: {
-      src: "/images/bpp-ai/sylwetka_naukowca_demo.webp",
-      width: 1600,
-      height: 3738,
-      fictional: true,
-      alt: "Przykładowa sylwetka naukowca z bazy demonstracyjnej BPP (dane fikcyjne): metryki dorobku, wykres aktywności 2008–2026, główne obszary badań, ranking czasopism, najwyżej punktowane prace, sieć współpracy i pozycja autorska.",
-    },
+    id: "sylwetka_naukowca_demo",
+    nazwa: "Sylwetka naukowca",
+    pytanie: "Przygotuj sylwetkę naukową prof. [Nazwisko] na podstawie całego dorobku w BPP: obszary badań, najważniejsze publikacje, główne czasopisma, dynamikę w czasie i pozycję autorską. Złóż to w estetyczną, gotową do druku kartę.",
+    opis: "Wielostronicowy dokument z wykresem aktywności, rankingiem czasopism, siecią współpracy i uczciwą notą metodyczną — gotowy do wniosku, sprawozdania albo strony jednostki.",
+    src: "/images/bpp-ai/sylwetka_naukowca_demo.webp",
+    width: 1600,
+    height: 3738,
+    alt: "Przykładowa sylwetka naukowca z bazy demonstracyjnej BPP (dane fikcyjne): metryki dorobku, wykres aktywności 2008–2026, główne obszary badań, ranking czasopism, najwyżej punktowane prace, sieć współpracy i pozycja autorska.",
+    podpis: "Dane fikcyjne, przygotowane z pomocą modelu językowego.",
   },
   {
-    icon: Building2,
-    prompt:
-      "Złóż sylwetkę Kliniki Nefrologii: dorobek w liczbach, czołowych autorów, najważniejsze prace, dynamikę w czasie i wstępną gotowość do ewaluacji. Gotowe do druku.",
-    answer:
-      "W odpowiedzi: karta jednostki — statystyki, ranking autorów, struktura dorobku i wstępny obraz pod limit 3N do weryfikacji przez zespół.",
-    image: {
-      src: "/images/bpp-ai/sylwetka_jednostki.webp",
-      width: 1600,
-      height: 3593,
-      alt: "Sylwetka jednostki złożona z danych BPP: dorobek w liczbach, wykres aktywności 2014–2025, czołowi autorzy, struktura publikacji, najważniejsze prace oraz panel gotowości do ewaluacji pod limit 3N.",
-    },
+    id: "sylwetka_jednostki",
+    nazwa: "Sylwetka jednostki",
+    pytanie: "Złóż sylwetkę Kliniki Nefrologii: dorobek w liczbach, czołowych autorów, najważniejsze prace, dynamikę w czasie i wstępną gotowość do ewaluacji. Gotowe do druku.",
+    opis: "Karta jednostki — statystyki, ranking autorów, struktura dorobku i wstępny obraz pod limit 3N do weryfikacji przez zespół.",
+    src: "/images/bpp-ai/sylwetka_jednostki.webp",
+    width: 1600,
+    height: 3593,
+    alt: "Sylwetka jednostki złożona z danych BPP: dorobek w liczbach, wykres aktywności 2014–2025, czołowi autorzy, struktura publikacji, najważniejsze prace oraz panel gotowości do ewaluacji pod limit 3N.",
+    podpis: "Odpowiedź wprost z modelu językowego, dane zanonimizowane.",
   },
   {
-    icon: LineChart,
-    prompt:
-      "Pokaż, jak w ostatnich pięciu latach zmieniał się udział publikacji w otwartym dostępie w poszczególnych jednostkach. Przedstaw to na wykresie i wskaż jednostki z największym wzrostem.",
-    answer: "W odpowiedzi: wykres trendu w czasie i uszeregowane zestawienie jednostek.",
-    image: {
-      src: "/images/bpp-ai/pytanie1_open_access.webp",
-      width: 1600,
-      height: 2121,
-      alt: "Wykres udziału Open Access rok po roku oraz ranking jednostek z największym wzrostem, każda z pięcioletnim przebiegiem.",
-    },
+    id: "pytanie1_open_access",
+    nazwa: "Otwarty dostęp w jednostkach",
+    pytanie: "Pokaż, jak w ostatnich pięciu latach zmieniał się udział publikacji w otwartym dostępie w poszczególnych jednostkach. Przedstaw to na wykresie i wskaż jednostki z największym wzrostem.",
+    opis: "Wykres trendu w czasie i uszeregowane zestawienie jednostek.",
+    src: "/images/bpp-ai/pytanie1_open_access.webp",
+    width: 1600,
+    height: 2121,
+    alt: "Wykres udziału Open Access rok po roku oraz ranking jednostek z największym wzrostem, każda z pięcioletnim przebiegiem.",
+    podpis: "Odpowiedź wprost z modelu językowego, dane zanonimizowane.",
   },
   {
-    icon: Table2,
-    prompt:
-      "Wypisz czasopisma, w których najczęściej publikują pracownicy wybranej jednostki, wraz z liczbą prac i średnią punktacją.",
-    answer: "W odpowiedzi: tabela zbiorcza, gotowa do wklejenia do sprawozdania.",
-    image: {
-      src: "/images/bpp-ai/pytanie2_czasopisma.webp",
-      width: 1600,
-      height: 1930,
-      alt: "Tabela czasopism jednostki: nazwa, ISSN, liczba prac, średnia punktacja i suma punktów.",
-    },
+    id: "pytanie2_czasopisma",
+    nazwa: "Czasopisma jednostki",
+    pytanie: "Wypisz czasopisma, w których najczęściej publikują pracownicy wybranej jednostki, wraz z liczbą prac i średnią punktacją.",
+    opis: "Tabela zbiorcza, gotowa do wklejenia do sprawozdania.",
+    src: "/images/bpp-ai/pytanie2_czasopisma.webp",
+    width: 1600,
+    height: 1930,
+    alt: "Tabela czasopism jednostki: nazwa, ISSN, liczba prac, średnia punktacja i suma punktów.",
+    podpis: "Odpowiedź wprost z modelu językowego, dane zanonimizowane.",
   },
   {
-    icon: ListChecks,
-    prompt:
-      "Znajdź publikacje z ostatnich dwóch lat, które nie mają przypisanej dyscypliny, i pogrupuj je według jednostek.",
-    answer: "W odpowiedzi: lista rekordów do uzupełnienia — kontrola jakości danych przed ewaluacją.",
-    image: {
-      src: "/images/bpp-ai/pytanie3_bez_dyscypliny.webp",
-      width: 1600,
-      height: 4520,
-      alt: "Lista publikacji bez przypisanej dyscypliny, pogrupowana według jednostek, z rokiem, typem i czasopismem.",
-    },
+    id: "pytanie3_bez_dyscypliny",
+    nazwa: "Prace bez dyscypliny",
+    pytanie: "Znajdź publikacje z ostatnich dwóch lat, które nie mają przypisanej dyscypliny, i pogrupuj je według jednostek.",
+    opis: "Lista rekordów do uzupełnienia — kontrola jakości danych przed ewaluacją.",
+    src: "/images/bpp-ai/pytanie3_bez_dyscypliny.webp",
+    width: 1600,
+    height: 4520,
+    alt: "Lista publikacji bez przypisanej dyscypliny, pogrupowana według jednostek, z rokiem, typem i czasopismem.",
+    podpis: "Odpowiedź wprost z modelu językowego, dane zanonimizowane.",
   },
+]
+
+const EDYCJA = [
+  ["Dopasowanie", "Asystent odnajduje w bazie autorów i czasopismo i sprawdza, czy pracy już nie ma. Gdy nie wie, o którą osobę chodzi, pyta."],
+  ["Podgląd", "Pokazuje, jak będzie wyglądał rekord i co się zmieni. W bazie nic się jeszcze nie dzieje."],
+  ["Potwierdzenie", "Zapis następuje dopiero po Twojej zgodzie. Bez wcześniejszego podglądu BPP go odrzuci."],
+  ["Historia", "Każda zmiana ma w historii rekordu nazwisko i nazwę programu. Można ją cofnąć."],
 ]
 
 const privacyPoints = [
@@ -337,6 +334,8 @@ export default function BppAiPage() {
           </div>
         </section>
 
+        <Zakladki wMain />
+
         {/* Podłączenie przez /mcp */}
         <section id="podlaczenie" className="sekcja bg-secondary">
           <div className="container">
@@ -354,7 +353,7 @@ export default function BppAiPage() {
                 <Card key={step.title} className="relative">
                   <CardHeader>
                     <div className="flex items-center justify-between">
-                      <span className="text-3xl font-bold text-muted-foreground/25">{index + 1}</span>
+                      <span className="krok">{index + 1}</span>
                     </div>
                     <CardTitle>{step.title}</CardTitle>
                     <CardDescription>{step.description}</CardDescription>
@@ -426,7 +425,7 @@ export default function BppAiPage() {
         </section>
 
         {/* Po co to komu */}
-        <section className="sekcja">
+        <section id="po-co" className="sekcja">
           <div className="container">
             <div className="mb-10">
               <h2 className="mb-3">Po co i w jakim celu?</h2>
@@ -460,34 +459,54 @@ export default function BppAiPage() {
               </p>
             </div>
 
-            <div className="space-y-4">
-              {examples.map((example) => (
-                <Card key={example.prompt}>
-                  <CardHeader>
-                    <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                      <Quote className="h-4 w-4 text-primary" />
-                      Pytanie zadane asystentowi
-                    </div>
-                    <blockquote className="mt-3 border-l-4 border-primary/40 pl-4 text-lg text-pretty italic">
-                      „{example.prompt}”
-                    </blockquote>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="flex items-start gap-2 text-sm text-muted-foreground text-pretty">
-                      <example.icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                      {example.answer}
-                    </p>
-                    {example.image && <CollapsibleFigure image={example.image} />}
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+            <Galeria zrzuty={PRZYKLADY} etykieta="Przykładowe zapytania" />
 
             <p className="mt-8 text-muted-foreground text-pretty">
               Każdą z tych analiz da się rzecz jasna wykonać ręcznie — porównując tabele i podpierając się Excelem.
               Pytanie brzmi raczej: ile to zajmie i czy zrobimy ją w ogóle. Zapytania są wyłącznie przykładami; równie
               dobrze mogą dotyczyć roku, dyscypliny, punktacji czy dowolnego innego przekroju danych.
             </p>
+          </div>
+        </section>
+
+        {/* Edycja */}
+        <section id="edycja" className="sekcja bg-foreground text-white">
+          <div className="container uklad">
+            <div>
+              <h2>Asystent może też edytować publikacje</h2>
+              <p>
+                Wklejasz PDF artykułu i piszesz „wrzuć mi to do bazy”. Albo prosisz o poprawienie tomu i stron, dołączenie
+                pliku lub cofnięcie pracy do wcześniejszej wersji.
+              </p>
+              <p className="mt-4">Chcecie to włączyć u siebie? Prosimy o kontakt, pomożemy to bezpiecznie ustawić.</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button size="lg" className="border-[var(--pomarancz)] bg-[var(--pomarancz)] text-foreground hover:bg-white" asChild>
+                  <Link href="/kontakt">Skontaktuj się z nami</Link>
+                </Button>
+                <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-foreground" asChild>
+                  <a
+                    href="https://iplweb.github.io/bpp/uzytkownik/asystent-ai/#redagowanie-przez-asystenta"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Opis w dokumentacji
+                  </a>
+                </Button>
+              </div>
+            </div>
+            <ol className="grid gap-9">
+              {EDYCJA.map(([tytul, opis], index) => (
+                <li key={tytul} className="grid grid-cols-[4rem_1fr] items-start">
+                  <span aria-hidden="true" className="krok !text-[var(--pomarancz)]">
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h3>{tytul}</h3>
+                    <p className="mt-1">{opis}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
@@ -516,7 +535,7 @@ export default function BppAiPage() {
         </section>
 
         {/* Bezpieczeństwo */}
-        <section className="sekcja bg-secondary">
+        <section id="bezpieczenstwo" className="sekcja bg-secondary">
           <div className="container">
             <div className="mb-10">
               <h2 className="mb-3">Dane i bezpieczeństwo</h2>

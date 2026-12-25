@@ -41,6 +41,13 @@ export default function PytaniaPage() {
         <div className="container pb-24">
           <div className="pas">
             <h1>Często zadawane pytania</h1>
+            <p>
+              Przy każdej odpowiedzi są odnośniki do dokumentacji. Więcej odpowiedzi jest w otwartej{" "}
+              <a href="https://support.iplweb.pl/support/solutions" target="_blank" rel="noopener noreferrer">
+                bazie wiedzy
+              </a>
+              .
+            </p>
           </div>
           <div className="space-y-3">
             {faqs.map((faq) => (
@@ -51,7 +58,15 @@ export default function PytaniaPage() {
                   {faq.question}
                   <ChevronDown className="h-5 w-5 shrink-0 text-primary group-open:rotate-180" />
                 </summary>
-                <p className="mt-3 text-sm text-muted-foreground">{faq.answer}</p>
+                <p className="mt-3 text-muted-foreground">{faq.answer}</p>
+                <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                  <span className="font-semibold">Więcej w dokumentacji:</span>
+                  {faq.docs.map(([nazwa, href]) => (
+                    <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="odsylacz">
+                      {nazwa}
+                    </a>
+                  ))}
+                </p>
               </details>
             ))}
           </div>

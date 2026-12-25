@@ -1,0 +1,64 @@
+"use client"
+
+import Image from "next/image"
+import { Tabs } from "radix-ui"
+
+export type Zrzut = {
+  id: string
+  nazwa: string
+  pytanie: string
+  opis: string
+  src: string
+  width: number
+  height: number
+  alt: string
+  podpis?: string
+}
+
+/**
+ * Pytania po lewej, jedna odpowiedź po prawej. Zrzut ma najwyżej połowę swojej
+ * szerokości w pikselach, więc tekst jest ostry; długie są ucięte, całość w nowej karcie.
+ */
+export function Galeria({ zrzuty, etykieta }: { zrzuty: Zrzut[]; etykieta: string }) {
+  return (
+    <Tabs.Root orientation="vertical" defaultValue={zrzuty[0].id} className="uklad !gap-y-6">
+      <Tabs.List aria-label={etykieta} className="galeria-lista">
+        {zrzuty.map((z) => (
+          <Tabs.Trigger key={z.id} value={z.id} className="galeria-przycisk">
+            {z.nazwa}
+          </Tabs.Trigger>
+        ))}
+      </Tabs.List>
+      <div className="min-w-0">
+        {zrzuty.map((z) => (
+          <Tabs.Content key={z.id} value={z.id}>
+            <blockquote className="text-xl font-semibold leading-snug text-pretty">„{z.pytanie}”</blockquote>
+            <p className="mt-3 text-pretty">{z.opis}</p>
+            <a
+              href={z.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 block max-h-[560px] max-w-[800px] overflow-hidden border border-[var(--input)] bg-white"
+            >
+              <Image
+                src={z.src}
+                alt={z.alt}
+                width={z.width}
+                height={z.height}
+                sizes="(max-width: 832px) 100vw, 800px"
+                quality={90}
+                className="h-auto w-full"
+              />
+            </a>
+            <p className="mt-3 text-sm">
+              {z.podpis && <>{z.podpis} </>}
+              <a href={z.src} target="_blank" rel="noopener noreferrer" className="odsylacz">
+                Otwórz cały obraz w nowej karcie
+              </a>
+            </p>
+          </Tabs.Content>
+        ))}
+      </div>
+    </Tabs.Root>
+  )
+}

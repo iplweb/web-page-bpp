@@ -3,6 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Footer } from "@/components/footer"
 import { Navigation } from "@/components/navigation"
+import { Zakladki } from "@/components/zakladki"
 import { Nowosci } from "@/components/nowosci"
 import { SchematIntegracji } from "@/components/schemat-integracji"
 import { Zaproszenie } from "@/components/zaproszenie"
@@ -144,7 +145,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="sekcja">
+        <Zakladki wMain />
+        <section id="schemat" className="sekcja">
           <div className="container">
             <h2>BPP — centralny punkt przyjmowania i obróbki metadanych publikacji na uczelni</h2>
             <SchematIntegracji />
@@ -157,7 +159,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="sekcja bg-secondary">
+        <section id="mozliwosci" className="sekcja bg-secondary">
           <div className="container uklad">
             <div>
               <h2>Kluczowe możliwości systemu</h2>
@@ -189,7 +191,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="sekcja">
+        <section id="raporty" className="sekcja">
           <div className="container grid items-center gap-x-16 gap-y-8 lg:grid-cols-[5fr_7fr]">
             <div>
               <h2>Raporty i analizy</h2>
@@ -204,7 +206,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="sekcja bg-foreground text-white">
+        <section id="wyszukiwanie-ai" className="sekcja bg-foreground text-white">
           <div className="container grid items-center gap-x-16 gap-y-8 lg:grid-cols-[5fr_7fr]">
             <div>
               <h2>Wyszukiwanie AI</h2>
@@ -250,7 +252,7 @@ export default function HomePage() {
 
         <Nowosci />
 
-        <section className="sekcja">
+        <section id="w-skrocie" className="sekcja">
           <div className="container">
             <h2>BPP w skrócie</h2>
             <dl className="mt-10 grid grid-cols-2 justify-between gap-8 md:grid-cols-3 lg:grid-cols-[repeat(6,auto)]">

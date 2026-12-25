@@ -17,7 +17,7 @@ export default function HarmonogramPage() {
       <Navigation />
       <main className="flex-1">
         <div className="container pb-24">
-          <TimelineSection heading="h1" />
+          <TimelineSection />
           <MigracjaSection />
         </div>
       </main>

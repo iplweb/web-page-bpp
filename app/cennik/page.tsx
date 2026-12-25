@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Check, FileDown, Phone, X } from "lucide-react"
 import { Navigation } from "@/components/navigation"
+import { Zakladki } from "@/components/zakladki"
 import { Footer } from "@/components/footer"
 import { COMPANY, COMPANY_LINE } from "@/lib/company"
 import { ExitPopup } from "./exit-popup"
@@ -518,12 +519,14 @@ export default function CennikPage() {
           </section>
           </div>
 
+          <Zakladki />
+
           {/* Screen readers hear the short title only, not the whole card after every move. */}
           <p role="status" className="sr-only">
             {unknown ? UNKNOWN.title : tier.title}
           </p>
 
-          <section className="uklad mb-12 md:min-h-[32rem]">
+          <section id="budzet" className="uklad mb-12 md:min-h-[32rem]">
             <div>
               <h2>
                 {unknown ? UNKNOWN.title : tier.title}
@@ -650,7 +653,7 @@ export default function CennikPage() {
             <ActionButton action="book" primary />
           </section>
 
-          <section className="mb-12">
+          <section id="ewaluacja" className="mb-12">
             <h2 className="mb-3">Ewaluacja? W każdym progu, także za 0 zł.</h2>
             <p className="mb-6 max-w-3xl text-muted-foreground text-pretty">
               BPP liczy punkty i sloty każdego autora w każdej dyscyplinie, pokazuje, kto ma wolne sloty, i dobiera
@@ -667,7 +670,7 @@ export default function CennikPage() {
             </div>
           </section>
 
-          <section className="pasmo">
+          <section id="rabaty" className="pasmo">
             <h2 className="mb-2">Kiedy cena może być niższa</h2>
             <p className="mb-6">Zadzwoń, dobierzemy wariant.</p>
             <dl className="mb-4 grid gap-4 sm:grid-cols-3">

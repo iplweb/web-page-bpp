@@ -1,4 +1,5 @@
 import {
+  Archive,
   BarChart3,
   BookOpen,
   Database,
@@ -168,6 +169,35 @@ export const kategorie: Kategoria[] = [
       "Publiczne REST API",
       "Import listy pracowników i jednostek z pliku XLSX",
     ],
+  },
+  {
+    id: "dspace",
+    icon: Archive,
+    title: "Współpraca z repozytorium DSpace",
+    description: "BPP i repozytorium uczelni uzupełniają się: każde robi to, w czym jest lepsze",
+    nowosci: [
+      {
+        title: "Bibliografia czy repozytorium? Jedno i drugie",
+        description:
+          "Ich funkcje są zbliżone tylko teoretycznie. Repozytorium lepiej przechowuje i udostępnia pełne teksty, daje im trwałe adresy i widoczność w otwartym dostępie. BPP lepiej radzi sobie ze sprawozdawczością: punkty i sloty, dyscypliny, oświadczenia, PBN, raporty dla władz uczelni. Opis pracy wpisujesz raz, w BPP, a do repozytorium trafia sam.",
+        href: "https://iplweb.github.io/bpp/redaktor/eksportowanie-do-dspace/",
+        linkLabel: "Eksportowanie do DSpace w dokumentacji",
+      },
+    ],
+    details: [
+      "Wysyłanie prac do DSpace w wersjach 7–10: pojedynczo albo do 2000 naraz w tle",
+      "Razem z opisem trafiają tam jawne pliki z pełnym tekstem",
+      "Kolekcja dobierana według rodzaju pracy, pola opisu według ustawień uczelni",
+      "Ponowna wysyłka poprawia rekord w repozytorium, zamiast tworzyć drugi",
+      "Praca przeniesiona do kosza w BPP jest wycofywana z repozytorium",
+      "Import prac z DSpace do BPP",
+      "Odnośniki do repozytorium na stronach prac, także tych dodanych tam bez udziału BPP",
+      "W instalacji federacyjnej każda uczelnia ma własne repozytorium i ustawienia",
+    ],
+    link: {
+      href: "https://iplweb.github.io/bpp/administrator/integracja-dspace/",
+      label: "Integracja z DSpace: konfiguracja",
+    },
   },
   {
     id: "sztuczna-inteligencja",

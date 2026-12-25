@@ -95,6 +95,26 @@ export default function ContactPage() {
             </Card>
           </div>
 
+          <section className="uklad mb-20 border-t border-border pt-12">
+            <h2>Może odpowiedź już jest</h2>
+            <div>
+              <p>
+                <a href="https://support.iplweb.pl/support/solutions" target="_blank" rel="noopener noreferrer" className="odsylacz">
+                  Baza wiedzy
+                </a>{" "}
+                i{" "}
+                <a href="https://iplweb.github.io/bpp/" target="_blank" rel="noopener noreferrer" className="odsylacz">
+                  dokumentacja BPP
+                </a>{" "}
+                są otwarte dla każdego, bez logowania. Najczęstsze sprawy zebraliśmy też w{" "}
+                <Link href="/pytania" className="odsylacz">
+                  pytaniach i odpowiedziach
+                </Link>
+                .
+              </p>
+            </div>
+          </section>
+
           <div className="mb-16">
             <h2 className="mb-8">Rodzaje wsparcia</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6">

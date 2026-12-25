@@ -50,7 +50,7 @@ export const zaokraglij = (gb: number, krok: number) => Math.ceil(gb / krok) * k
 export const BAZA_DOMYSLNA = "srednia"
 export const PLIKI_DOMYSLNIE = 2
 
-/** Dysk (GB): minimum i zalecany z zapasem na kolejne lata. */
+/** Dysk (GB): minimum, zalecany z zapasem na kolejne lata i to, co faktycznie zajęte. */
 export function wymaganiaDysku(bazaGb: number, plikiGb: number, dyskDodatki = 0) {
   const dyskBaza = bazaGb * (1 + KOPIE_LOKALNE * KOMPRESJA_KOPII_BAZY)
   const dyskPliki = plikiGb * (1 + KOPIE_LOKALNE)
@@ -59,7 +59,7 @@ export function wymaganiaDysku(bazaGb: number, plikiGb: number, dyskDodatki = 0)
   // a próba aktualizacji na kopii bazy — ok. 2,5 × rozmiar bazy.
   const zapas = Math.max(10, zajete * 0.25) + 2.5 * bazaGb
   const min = zaokraglij(zajete + zapas, 10)
-  return { min, zalecany: zaokraglij(min * 1.5, 10) }
+  return { min, zalecany: zaokraglij(min * 1.5, 10), zajete }
 }
 
 /** Zalecany dysk w stanie początkowym kalkulatora (np. domyślna wartość w opisie zamówienia). */

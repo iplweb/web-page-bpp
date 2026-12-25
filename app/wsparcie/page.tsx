@@ -1,6 +1,7 @@
 import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
+import { Zakladki } from "@/components/zakladki"
 import { Footer } from "@/components/footer"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -24,11 +25,34 @@ export default function SupportPage() {
             <h1>Wsparcie techniczne</h1>
             <p>
               Klientom ze stałą opieką zapewniamy wsparcie techniczne w uzgodnionym zakresie. Użytkownikom wersji
-              open source pomagają dokumentacja i społeczność.
+              open source pomagają dokumentacja i społeczność. Baza wiedzy jest otwarta dla wszystkich.
             </p>
           </div>
+          <Zakladki />
 
-          <div className="mb-16">
+          <section id="baza-wiedzy" className="uklad mb-20">
+            <div>
+              <h2>Baza wiedzy i dokumentacja</h2>
+              <p>Otwarte dla każdego: bez logowania, bez umowy i bez opłat.</p>
+            </div>
+            <ul className="spis">
+              {[
+                ["Baza wiedzy", "https://support.iplweb.pl/support/solutions", "Krótkie artykuły z odpowiedziami na pytania z uczelni: PBN, POL-on i liczba N, punktacja, autorzy, zgłoszenia."],
+                ["Dokumentacja BPP", "https://iplweb.github.io/bpp/", "Instrukcje dla użytkownika, redaktora i administratora, krok po kroku, ze zrzutami ekranu."],
+                ["Dokumentacja wdrożenia", "https://iplweb.github.io/bpp-deploy/", "Dla działu IT: instalacja, aktualizacje, kopie zapasowe, logowanie kontem instytucji."],
+              ].map(([nazwa, href, opis]) => (
+                <li key={href}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="odsylacz text-xl">
+                    {nazwa}
+                  </a>
+                  <p>{opis}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <div id="kanaly" className="mb-16">
+            <h2 className="mb-8">Kanały wsparcia</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <Card>
                 <CardHeader>
@@ -150,7 +174,7 @@ export default function SupportPage() {
             </div>
           </div>
 
-          <div className="mb-16">
+          <div id="dlaczego" className="mb-16">
             <h2 className="mb-8">Dlaczego warto skorzystać z naszego wsparcia?</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               <Card>

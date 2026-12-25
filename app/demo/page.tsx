@@ -4,6 +4,7 @@ import { BookingLink } from "@/components/booking-link"
 import { trackEvent } from "@/components/site-events"
 import type React from "react"
 import { Navigation } from "@/components/navigation"
+import { Zakladki } from "@/components/zakladki"
 import { Footer } from "@/components/footer"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -12,6 +13,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Checkbox } from "@/components/ui/checkbox"
+import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
 import { Mail, Calendar } from "lucide-react"
@@ -86,9 +88,14 @@ export default function DemoPage() {
               Przygotujemy dla Waszej instytucji serwis demonstracyjny BPP, na którym przetestujecie system na
               własnych przykładach.
             </p>
+            <p>
+              Nie chcesz czekać? Możesz też sam postawić sobie serwis demo:{" "}
+              <a href="#samodzielnie">pobierz gotową maszynę wirtualną</a>.
+            </p>
           </div>
+          <Zakladki />
 
-          <div className="mb-16 grid items-start gap-x-14 gap-y-10 lg:grid-cols-[8fr_4fr]">
+          <div id="zamow" className="mb-16 grid items-start gap-x-14 gap-y-10 lg:grid-cols-[8fr_4fr]">
             <div className="bg-secondary p-6 lg:order-2">
               <Card className="border-t-0 !p-0">
                 <CardHeader>
@@ -297,6 +304,48 @@ export default function DemoPage() {
               </Card>
             </div>
           </div>
+
+          <section id="samodzielnie" className="uklad mb-24 border-t border-border pt-16">
+            <div>
+              <h2>Postaw demo samodzielnie</h2>
+              <p>
+                Pobierz gotową maszynę wirtualną z BPP i danymi demo. Importujesz jeden plik, uruchamiasz i po kilku
+                minutach otwierasz BPP w przeglądarce, bez umawiania się z nami.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button asChild size="lg" className="h-auto whitespace-normal">
+                  <a href="https://github.com/iplweb/bpp-vm/releases/download/v0.2.0/bpp-vm-0.2.0.ova">
+                    Pobierz maszynę wirtualną (ok. 1,7 GB)
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/zrodla?os=virtualbox">Instrukcja krok po kroku</Link>
+                </Button>
+              </div>
+            </div>
+            <div>
+              <Image
+                src="/images/bpp-virtualbox-firefox.webp"
+                alt="Okno VirtualBoxa z konsolą maszyny wirtualnej BPP, a obok przeglądarka z BPP wypełnionym danymi demo"
+                width={2020}
+                height={902}
+                sizes="(max-width: 1024px) 100vw, 760px"
+                className="h-auto w-full border"
+              />
+              <ul className="kwadraty mt-5">
+                <li>VirtualBox, VMware albo Proxmox, na komputerze z procesorem Intel lub AMD (nie na Macu z procesorem Apple)</li>
+                <li>4 GB pamięci i 2 rdzenie dla maszyny, ok. 15 GB miejsca na dysku</li>
+                <li>
+                  Masz Windows? Wygodniejszy będzie{" "}
+                  <Link href="/zrodla?os=windows" className="odsylacz">
+                    instalator BPP dla Windows
+                  </Link>
+                  , bez maszyny wirtualnej
+                </li>
+                <li>Do testów, szkoleń i pokazów, nie do pracy z prawdziwą bibliografią</li>
+              </ul>
+            </div>
+          </section>
 
           <div className="pasmo">
             <h2 className="mb-4">Potrzebujesz więcej informacji?</h2>

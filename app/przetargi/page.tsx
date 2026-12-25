@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Navigation } from "@/components/navigation"
+import { Zakladki } from "@/components/zakladki"
 import { Footer } from "@/components/footer"
 import { COMPANY } from "@/lib/company"
 import { FRAGMENTS, OPZ, OPZ_FIELD_GROUPS, OPZ_TITLE, PITFALLS, type OpzField } from "./content"
@@ -83,11 +84,7 @@ function readOpz(): OpzValues {
 const fieldClass =
   "mt-1.5 w-full rounded-md border border-neutral-400 bg-white px-3 py-2 text-sm text-foreground transition-colors focus:border-amber-600"
 
-const TOC = [
-  ["#opz", "Wzór opisu przedmiotu zamówienia"],
-  ["#pulapki", "Na co uważać w kryteriach"],
-  ["#wartosc", "Szacowanie wartości zamówienia"],
-  ["#wnioski", "Fragmenty do wniosków"],
+const POWIAZANE = [
   ["/harmonogram", "Harmonogram wdrożenia"],
   ["/kwestionariusz", "Kwestionariusz wdrożeniowy"],
   ["/demo", "Zapytanie o demo i wdrożenie"],
@@ -109,7 +106,7 @@ function useCopy() {
   return { copy, label }
 }
 
-const section = "mt-20 scroll-mt-24 border-t border-border pt-16"
+const section = "mt-20 border-t border-border pt-16"
 
 export default function PrzetargiPage() {
   const { copy, label } = useCopy()
@@ -208,8 +205,12 @@ export default function PrzetargiPage() {
               Dla osób, które piszą opis przedmiotu zamówienia albo wniosek o finansowanie systemu do ewidencji publikacji. Wszystko na tej
               stronie można kopiować i zmieniać bez pytania o zgodę.
             </p>
-            <aside className="mt-8 border-t-2 border-foreground pt-1">
-              <p className="font-bold">Kto to pisze</p>
+          </header>
+          <Zakladki />
+
+          <aside className="uklad">
+            <h2 className="text-[1.75rem]">Kto to pisze</h2>
+            <div className="space-y-3">
               <p>
                 IPL Michał Pasternak rozwija BPP i wdraża ten system, więc może być wykonawcą w Waszym postępowaniu. Materiały
                 na tej stronie są ogólne, publiczne i takie same dla wszystkich. Nie są poradą prawną: opis dopasujcie
@@ -219,19 +220,15 @@ export default function PrzetargiPage() {
                 Jeśli przed postępowaniem korzystacie z naszej pomocy (wycena, kwestionariusz, rozmowa o zakresie, serwis demo),
                 odnotujcie to w dokumentacji i przekażcie te same informacje wszystkim wykonawcom (art. 85 Pzp).
               </p>
-            </aside>
-            <nav aria-label="Na tej stronie" className="mt-8">
-              <ul className="flex flex-wrap gap-x-5 gap-y-2">
-                {TOC.map(([href, text]) => (
-                  <li key={href}>
-                    <a href={href} className="font-semibold underline underline-offset-4">
-                      {text}
-                    </a>
-                  </li>
+              <p className="flex flex-wrap gap-x-6 gap-y-2 pt-2">
+                {POWIAZANE.map(([href, text]) => (
+                  <Link key={href} href={href} className="odsylacz">
+                    {text}
+                  </Link>
                 ))}
-              </ul>
-            </nav>
-          </header>
+              </p>
+            </div>
+          </aside>
 
           <section id="opz" className={section}>
             <h2>Wzór opisu przedmiotu zamówienia</h2>

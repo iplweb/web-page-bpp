@@ -114,7 +114,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/dane-z-pbn" className="inline-block py-1 hover:underline">
-                  Dane z PBN
+                  Dane z PBN i POL-on
                 </Link>
               </li>
               <li>

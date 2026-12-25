@@ -1,16 +1,28 @@
 import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Globe, Laptop, Monitor, Server, Smartphone } from "lucide-react"
 import { Navigation } from "@/components/navigation"
+import { Zakladki } from "@/components/zakladki"
 import { Footer } from "@/components/footer"
 import { WymaganiaSerwera } from "@/components/wymagania-serwera"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
 export const metadata: Metadata = withSeo("/wymagania", {
   title: "Wymagania systemowe - Bibliografia Publikacji Pracowników",
   description:
     "Wymagania systemowe BPP: procesor, pamięć RAM i dysk z kalkulatorem, system operacyjny (zalecany Ubuntu GNU/Linux, Windows na życzenie, macOS do testów), przeglądarka.",
 })
+
+const SYSTEMY = [
+  { icon: Server, nazwa: "Linux", ocena: "Zalecany.", opis: "Najlepiej Ubuntu GNU/Linux (64-bit). BPP działa w kontenerach Docker, więc uruchomisz je także na innych dystrybucjach." },
+  { icon: Monitor, nazwa: "Windows", ocena: "Jeśli jest to konieczne.", opis: "Wdrożymy BPP także na nim, ale wdrożenie i utrzymanie są wtedy droższe." },
+  { icon: Laptop, nazwa: "macOS", ocena: "Do testów i demonstracji.", opis: "Nie na serwer uczelni." },
+]
+
+const UZYTKOWNICY = [
+  { icon: Globe, nazwa: "Przeglądarka WWW", opis: "Każda nowoczesna. Na komputerach niczego się nie instaluje." },
+  { icon: Smartphone, nazwa: "Telefon i tablet", opis: "Z systemem iOS albo Android." },
+]
 
 export default function WymaganiaPage() {
   return (
@@ -25,50 +37,51 @@ export default function WymaganiaPage() {
           </p>
           </div>
 
-          <div className="grid gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>System operacyjny</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3 text-sm text-muted-foreground">
-                <p>
-                  Na serwer zalecamy <strong className="text-foreground">Ubuntu GNU/Linux</strong> (64-bit).
-                </p>
-                <p>
-                  BPP działa w kontenerach <strong className="text-foreground">Docker</strong>, więc uruchomisz je
-                  także na innych dystrybucjach Linuksa. Windows — jeśli jest to konieczne, wdrożymy BPP także na nim,
-                  ale wdrożenie i utrzymanie są wtedy droższe. macOS nadaje się do testów i demonstracji.
-                  Instrukcje dla każdego systemu są na stronie{" "}
-                  <Link href="/zrodla" className="font-medium text-primary hover:underline">
-                    Pobierz BPP
-                  </Link>
-                  .
-                </p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>Serwer</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <WymaganiaSerwera />
-              </CardContent>
-            </Card>
+          <Zakladki />
 
+          <section id="serwer" className="mb-24">
+            <h2 className="mb-10">Serwer</h2>
+            <WymaganiaSerwera />
+          </section>
 
-            <Card>
-              <CardHeader>
-                <CardTitle>Użytkownicy</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li><span aria-hidden="true">• </span>Dostęp przez przeglądarkę WWW — bez instalowania czegokolwiek na komputerach</li>
-                  <li><span aria-hidden="true">• </span>Wszystkie nowoczesne przeglądarki</li>
-                  <li><span aria-hidden="true">• </span>Telefony i tablety z systemem iOS i Android</li>
-                </ul>
-              </CardContent>
-            </Card>
-          </div>
+          <section id="system" className="uklad mb-20 border-t border-border pt-14">
+            <h2>System operacyjny</h2>
+            <ul className="spis">
+              {SYSTEMY.map(({ icon: Icon, nazwa, ocena, opis }) => (
+                <li key={nazwa}>
+                  <h3 className="flex items-center gap-4">
+                    <Icon className="h-9 w-9 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
+                    {nazwa}
+                  </h3>
+                  <p>
+                    <strong>{ocena}</strong> {opis}
+                  </p>
+                </li>
+              ))}
+              <li className="!block">
+                Instrukcje dla każdego systemu są na stronie{" "}
+                <Link href="/zrodla" className="odsylacz">
+                  Pobierz BPP
+                </Link>
+                .
+              </li>
+            </ul>
+          </section>
+
+          <section id="uzytkownicy" className="uklad border-t border-border pt-14">
+            <h2>Użytkownicy</h2>
+            <ul className="grid gap-10 sm:grid-cols-2">
+              {UZYTKOWNICY.map(({ icon: Icon, nazwa, opis }) => (
+                <li key={nazwa}>
+                  <span className="znak">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4">{nazwa}</h3>
+                  <p className="mt-1">{opis}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </main>
       <Footer />

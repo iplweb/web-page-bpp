@@ -46,7 +46,7 @@ const linkClass = "font-medium text-primary hover:underline"
 
 export function MigracjaSection() {
   return (
-    <section id="migracja" className="mt-16">
+    <section id="migracja" className="mt-24">
       <h2 className="mb-3">Migracja z innego systemu</h2>
       <p className="mb-8 max-w-3xl text-lg text-muted-foreground text-pretty">
         Przenosimy dorobek z dotychczasowego systemu do BPP, sprawdzamy go z PBN i porządkujemy duplikaty.

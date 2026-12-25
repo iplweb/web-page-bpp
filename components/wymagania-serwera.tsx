@@ -2,7 +2,9 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { Tabs } from "radix-ui"
 import { Check, Copy } from "lucide-react"
+import { RysunekSerwera } from "@/components/rysunek-serwera"
 import { Button } from "@/components/ui/button"
 import {
   BAZA_DOMYSLNA,
@@ -36,7 +38,7 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
   const ramDodatki = dodatki.reduce((s, o) => s + o.ram, 0)
   const dyskDodatki = dodatki.reduce((s, o) => s + o.dysk, 0)
 
-  const { min: dyskMin, zalecany: dyskZalecany } = wymaganiaDysku(baza.gb, pliki, dyskDodatki)
+  const { min: dyskMin, zalecany: dyskZalecany, zajete } = wymaganiaDysku(baza.gb, pliki, dyskDodatki)
   const ramMin = RAM.min + ramDodatki
   const ramZalecane = RAM.zalecane + ramDodatki
 
@@ -67,94 +69,133 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
 
   return (
     <div className="space-y-6" data-event-used="Wymagania serwera: użyty">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="bg-muted/40 p-4">
-          <h4 className="mb-2 text-sm font-semibold">Minimalne</h4>
-          <ul className="space-y-1 text-sm text-muted-foreground">
-            <li><span aria-hidden="true">• </span>procesor: {CPU.min} rdzenie (vCPU), PassMark CPU Mark ≥ {fmtPkt(CPU.passmarkMin)} pkt</li>
-            <li><span aria-hidden="true">• </span>{ramMin} GB RAM</li>
-            <li><span aria-hidden="true">• </span>{dyskMin} GB przestrzeni dyskowej</li>
-          </ul>
-        </div>
-        <div className="bg-muted/40 p-4">
-          <h4 className="mb-2 text-sm font-semibold">Zalecane</h4>
-          <ul className="space-y-1 text-sm text-muted-foreground">
-            <li><span aria-hidden="true">• </span>procesor: {CPU.zalecane} rdzeni (vCPU), PassMark CPU Mark ≥ {fmtPkt(CPU.passmarkZalecane)} pkt</li>
-            <li><span aria-hidden="true">• </span>{ramZalecane} GB RAM lub więcej</li>
-            <li><span aria-hidden="true">• </span>{dyskZalecany} GB przestrzeni dyskowej (zapas na kolejne lata)</li>
-            <li><span aria-hidden="true">• </span>dla najlepszej wydajności baza danych i aplikacja mogą stać na dwóch osobnych maszynach</li>
-          </ul>
-        </div>
-      </div>
-
-      <fieldset className="border p-4">
-        <legend className="px-1 text-sm font-semibold">Wielkość bazy danych</legend>
-        <div className="grid gap-2 sm:grid-cols-3">
-          {ROZMIARY_BAZY.map((b) => (
-            <label key={b.id} className="flex cursor-pointer items-start gap-2 text-sm">
-              <input
-                type="radio"
-                name="baza" className="mt-1 accent-[var(--primary)]"
-                checked={bazaId === b.id}
-                onChange={() => setBazaId(b.id)}
-              />
-              <span>
-                <span className="font-medium">{b.nazwa}</span>
-                <span className="block text-muted-foreground">
-                  {b.opis}, ok. {fmt(b.gb)} GB
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+        <div className="space-y-9">
+          <fieldset>
+            <legend className="mb-3 text-xl font-bold">Funkcje dodatkowe</legend>
+            {OPCJE.map((o) => (
+              <label
+                key={o.id}
+                className="flex cursor-pointer items-start gap-4 border-2 border-foreground p-4 has-[:checked]:bg-[var(--pomarancz)]"
+              >
+                <input
+                  type="checkbox"
+                  className="mt-1 h-5 w-5 shrink-0 accent-[var(--braz)]"
+                  checked={wybrane.includes(o.id)}
+                  onChange={(e) =>
+                    setWybrane((prev) => (e.target.checked ? [...prev, o.id] : prev.filter((x) => x !== o.id)))
+                  }
+                />
+                <span>
+                  <span className="block text-lg font-bold">{o.nazwa}</span>
+                  <span className="block">
+                    Przeciągasz plik PDF, a BPP sam wpisuje tytuł, autorów i resztę danych. Do tego +{o.ram} GB RAM i +
+                    {o.dysk} GB dysku.
+                  </span>
                 </span>
-              </span>
+              </label>
+            ))}
+            {OPCJE.map(
+              (o) =>
+                o.href && (
+                  <Link key={o.id} href={o.href} className="odsylacz mt-3 inline-block">
+                    Zobacz, jak działa
+                  </Link>
+                ),
+            )}
+          </fieldset>
+
+          <fieldset>
+            <legend className="mb-3 text-xl font-bold">Wielkość bazy danych</legend>
+            <div className="border-t border-[var(--input)]">
+              {ROZMIARY_BAZY.map((b) => (
+                <label
+                  key={b.id}
+                  className="flex cursor-pointer items-start gap-4 border-b border-[var(--input)] px-4 py-3 has-[:checked]:bg-[var(--pomarancz)]"
+                >
+                  <input
+                    type="radio"
+                    name="baza"
+                    className="mt-1 h-5 w-5 shrink-0 accent-[var(--braz)]"
+                    checked={bazaId === b.id}
+                    onChange={() => setBazaId(b.id)}
+                  />
+                  <span>
+                    <span className="block font-bold">{b.nazwa}</span>
+                    <span className="block">
+                      {b.opis}, ok. {fmt(b.gb)} GB
+                    </span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div>
+            <label htmlFor="pliki-gb" className="mb-3 block text-xl font-bold">
+              Pliki zgłaszanych prac
             </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <fieldset className="border p-4">
-        <legend className="px-1 text-sm font-semibold">Pliki zgłaszanych prac</legend>
-        <label className="flex flex-wrap items-center gap-3 text-sm">
-          <input
-            type="number"
-            min={0}
-            max={PLIKI_MAX}
-            step={0.5}
-            value={plikiTekst}
-            onChange={(e) => setPlikiTekst(e.target.value)}
-            aria-label="Pliki zgłaszanych prac (GB)" className="w-24 border bg-background px-2 py-1"
-          />
-          <span>GB</span>
-        </label>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Pliki PDF dołączane przez autorów do zgłoszeń. Na dużej uczelni po kilku latach zgłoszeń to ok. 2 GB
-          (średnio ok. 2 MB na plik, czyli ok. 1000 plików).
-        </p>
-      </fieldset>
-
-      <fieldset className="border p-4">
-        <legend className="px-1 text-sm font-semibold">Funkcje dodatkowe</legend>
-        {OPCJE.map((o) => (
-          <label key={o.id} className="flex cursor-pointer items-start gap-2 text-sm">
-            <input
-              type="checkbox" className="mt-1 accent-[var(--primary)]"
-              checked={wybrane.includes(o.id)}
-              onChange={(e) =>
-                setWybrane((prev) => (e.target.checked ? [...prev, o.id] : prev.filter((x) => x !== o.id)))
-              }
-            />
-            <span>
-              {o.href ? (
-                <Link href={o.href} className="font-medium text-primary hover:underline">
-                  {o.nazwa}
-                </Link>
-              ) : (
-                <span className="font-medium">{o.nazwa}</span>
-              )}{" "}
-              <span className="text-muted-foreground">
-                — {o.opis}: +{o.ram} GB RAM, +{o.dysk} GB dysku
-              </span>
+            <span className="flex items-center gap-3">
+              <input
+                id="pliki-gb"
+                type="number"
+                min={0}
+                max={PLIKI_MAX}
+                step={0.5}
+                value={plikiTekst}
+                onChange={(e) => setPlikiTekst(e.target.value)}
+                className="min-h-12 w-28 border border-[var(--input)] bg-white px-3"
+              />
+              GB
             </span>
-          </label>
-        ))}
-      </fieldset>
+            <p className="mt-3">
+              Pliki PDF dołączane przez autorów do zgłoszeń. Na dużej uczelni po kilku latach zgłoszeń to ok. 2 GB
+              (średnio ok. 2 MB na plik, czyli ok. 1000 plików).
+            </p>
+          </div>
+        </div>
+
+        <Tabs.Root defaultValue="zalecane" className="lg:sticky lg:top-36">
+          <Tabs.List aria-label="Wymagania serwera" className="flex">
+            {[
+              ["zalecane", "Zalecane"],
+              ["minimalne", "Minimalne"],
+            ].map(([id, nazwa]) => (
+              <Tabs.Trigger
+                key={id}
+                value={id}
+                className="min-h-14 flex-1 px-6 text-xl font-bold underline-offset-4 hover:underline data-[state=active]:bg-secondary data-[state=active]:no-underline data-[state=inactive]:shadow-[inset_0_0_0_2px_var(--brzoskwinia)]"
+              >
+                {nazwa}
+              </Tabs.Trigger>
+            ))}
+          </Tabs.List>
+          <Tabs.Content value="zalecane">
+            <RysunekSerwera
+              rdzenie={CPU.zalecane}
+              passmark={fmtPkt(CPU.passmarkZalecane)}
+              ram={ramZalecane}
+              ramDodatki={ramDodatki}
+              dysk={dyskZalecany}
+              zajete={zajete}
+              zapas="z zapasem na kolejne lata (białe pole)"
+              plus
+            />
+            <p className="mt-4">Dla najlepszej wydajności baza danych i aplikacja mogą stać na dwóch osobnych maszynach.</p>
+          </Tabs.Content>
+          <Tabs.Content value="minimalne">
+            <RysunekSerwera
+              rdzenie={CPU.min}
+              passmark={fmtPkt(CPU.passmarkMin)}
+              ram={ramMin}
+              ramDodatki={ramDodatki}
+              dysk={dyskMin}
+              zajete={zajete}
+              zapas="z miejscem na aktualizacje (białe pole)"
+            />
+          </Tabs.Content>
+        </Tabs.Root>
+      </div>
 
       <p className="text-xs text-muted-foreground">
         Dysk liczymy z zapasem: system z obrazami Dockera, logami i monitoringiem ({DYSK_BAZOWY} GB), baza danych,
