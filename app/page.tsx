@@ -102,7 +102,7 @@ export default function HomePage() {
 
       <main className="flex-1">
         <section className="overflow-hidden bg-[var(--pomarancz)]">
-          <div className="container grid gap-x-14 gap-y-10 pt-9 md:pt-[148px] lg:min-h-[640px] lg:grid-cols-2">
+          <div className="container grid gap-x-14 gap-y-10 pt-[100px] md:pt-[148px] lg:min-h-[640px] lg:grid-cols-2">
             <div className="lg:pb-16">
               <h1>Bibliografia Publikacji Pracowników</h1>
               <p className="mt-6 font-semibold">Oprogramowanie Open Source</p>

@@ -209,7 +209,7 @@ export default function KwestionariuszPage() {
               </section>
             ))}
 
-            <div className="sticky bottom-0 -mx-4 mt-6 border-t border-border bg-background px-4 py-4">
+            <div className="-mx-4 md:sticky md:bottom-0 mt-6 border-t border-border bg-background px-4 py-4">
               <div className="flex flex-wrap gap-3">
                 <button type="submit" className="inline-flex min-h-12 items-center border-2 border-foreground bg-foreground px-5 py-2.5 font-semibold text-white hover:bg-[#4a240d]">
                   {t.send}

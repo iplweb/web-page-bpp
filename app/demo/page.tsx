@@ -24,7 +24,7 @@ const INSTITUTION_TYPES: Record<string, string> = {
   institute: "Instytut",
   research: "Placówka badawczo-naukowa",
   "other-evaluated": "Inny (podlegający ewaluacji)",
-  "other-not-evaluated": "Inny (nie podlegający ewaluacji)",
+  "other-not-evaluated": "Inny (niepodlegający ewaluacji)",
 }
 
 export default function DemoPage() {
@@ -95,32 +95,8 @@ export default function DemoPage() {
           </div>
           <Zakladki />
 
-          <div id="zamow" className="mb-16 grid items-start gap-x-14 gap-y-10 lg:grid-cols-[8fr_4fr]">
-            <div className="bg-secondary p-6 lg:order-2">
-              <Card className="border-t-0 !p-0">
-                <CardHeader>
-                  <CardTitle>Planujesz wdrożenie?</CardTitle>
-                  <CardDescription>
-                    Demo pokazuje, jak działa system. Do wyceny wdrożenia potrzebujemy kilku informacji o Waszej
-                    instytucji.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p>
-                    Kwestionariusz wdrożeniowy zbiera je w jednym miejscu: gdzie ma działać serwer, jak logują się
-                    użytkownicy, skąd przenosimy dane, połączenie z PBN, termin i tryb zakupu. Wypełnienie zajmuje
-                    kilka minut, a odpowiedzi wysyłasz e-mailem albo zapisujesz w pliku.
-                  </p>
-                  <Link
-                    href="/kwestionariusz" className="inline-flex min-h-12 items-center border-2 border-foreground bg-foreground px-5 py-2.5 font-semibold text-white hover:bg-[#4a240d]"
-                  >
-                    Wypełnij kwestionariusz wdrożeniowy
-                  </Link>
-                </CardContent>
-              </Card>
-            </div>
-
-            <div>
+          <div className="mb-16 grid items-start gap-x-14 gap-y-10 lg:grid-cols-[8fr_4fr]">
+            <div id="zamow">
               <Card>
                 <CardHeader>
                   <CardTitle>Dedykowany serwis demo</CardTitle>
@@ -183,7 +159,7 @@ export default function DemoPage() {
                     <div>
                       <Label htmlFor="institutionType" className="mb-2">Typ instytucji</Label>
                       <Select onValueChange={(value) => handleInputChange("institutionType", value)}>
-                        <SelectTrigger className="w-full">
+                        <SelectTrigger id="institutionType" className="w-full">
                           <SelectValue placeholder="Wybierz typ" />
                         </SelectTrigger>
                         <SelectContent>
@@ -191,7 +167,7 @@ export default function DemoPage() {
                           <SelectItem value="institute">Instytut</SelectItem>
                           <SelectItem value="research">Placówka badawczo-naukowa</SelectItem>
                           <SelectItem value="other-evaluated">Inny (podlegający ewaluacji)</SelectItem>
-                          <SelectItem value="other-not-evaluated">Inny (nie podlegający ewaluacji)</SelectItem>
+                          <SelectItem value="other-not-evaluated">Inny (niepodlegający ewaluacji)</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -300,6 +276,30 @@ export default function DemoPage() {
                       </p>
                     </div>
                   </form>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="bg-secondary p-6">
+              <Card className="border-t-0 !p-0">
+                <CardHeader>
+                  <CardTitle>Planujesz wdrożenie?</CardTitle>
+                  <CardDescription>
+                    Demo pokazuje, jak działa system. Do wyceny wdrożenia potrzebujemy kilku informacji o Waszej
+                    instytucji.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p>
+                    Kwestionariusz wdrożeniowy zbiera je w jednym miejscu: gdzie ma działać serwer, jak logują się
+                    użytkownicy, skąd przenosimy dane, połączenie z PBN, termin i tryb zakupu. Wypełnienie zajmuje
+                    kilka minut, a odpowiedzi wysyłasz e-mailem albo zapisujesz w pliku.
+                  </p>
+                  <Link
+                    href="/kwestionariusz" className="inline-flex min-h-12 items-center border-2 border-foreground bg-foreground px-5 py-2.5 font-semibold text-white hover:bg-[#4a240d]"
+                  >
+                    Wypełnij kwestionariusz wdrożeniowy
+                  </Link>
                 </CardContent>
               </Card>
             </div>

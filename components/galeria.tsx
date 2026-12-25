@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import { Tabs } from "radix-ui"
+import { useEffect, useRef, useState } from "react"
 
 export type Zrzut = {
   id: string
@@ -20,8 +21,24 @@ export type Zrzut = {
  * szerokości w pikselach, więc tekst jest ostry; długie są ucięte, całość w nowej karcie.
  */
 export function Galeria({ zrzuty, etykieta }: { zrzuty: Zrzut[]; etykieta: string }) {
+  const [wybrany, setWybrany] = useState(zrzuty[0].id)
+  const ref = useRef<HTMLDivElement>(null)
+
+  // Adres z „#id” zrzutu (np. z cennika) otwiera od razu ten przykład.
+  useEffect(() => {
+    const zAdresu = () => {
+      const id = window.location.hash.slice(1)
+      if (!zrzuty.some((z) => z.id === id)) return
+      setWybrany(id)
+      ref.current?.scrollIntoView()
+    }
+    zAdresu()
+    window.addEventListener("hashchange", zAdresu)
+    return () => window.removeEventListener("hashchange", zAdresu)
+  }, [zrzuty])
+
   return (
-    <Tabs.Root orientation="vertical" defaultValue={zrzuty[0].id} className="uklad !gap-y-6">
+    <Tabs.Root ref={ref} orientation="vertical" value={wybrany} onValueChange={setWybrany} className="uklad !gap-y-6">
       <Tabs.List aria-label={etykieta} className="galeria-lista">
         {zrzuty.map((z) => (
           <Tabs.Trigger key={z.id} value={z.id} className="galeria-przycisk">
@@ -31,7 +48,7 @@ export function Galeria({ zrzuty, etykieta }: { zrzuty: Zrzut[]; etykieta: strin
       </Tabs.List>
       <div className="min-w-0">
         {zrzuty.map((z) => (
-          <Tabs.Content key={z.id} value={z.id}>
+          <Tabs.Content key={z.id} value={z.id} forceMount className="data-[state=inactive]:hidden">
             <blockquote className="text-xl font-semibold leading-snug text-pretty">„{z.pytanie}”</blockquote>
             <p className="mt-3 text-pretty">{z.opis}</p>
             <a

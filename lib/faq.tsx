@@ -78,7 +78,7 @@ export const faqs: { question: string; answer: React.ReactNode; docs: Odnosnik[]
   },
   {
     question: "Czy jedna instalacja obsłuży kilka jednostek lub uczelni?",
-    docs: [["Uczelnia i jej ustawienia", `${DOCS}/redaktor/uczelnia/`], ["Dokumentacja wdrożenia", `${DEPLOY}/`]],
+    docs: [["Uczelnia i jej ustawienia", `${DOCS}/redaktor/uczelnia/`], ["Instalacja dla wielu uczelni", `${DEPLOY}/konfiguracja/multi-host/`]],
     answer:
       "Tak. Mechanizm federacji pozwala obsługiwać wiele instytucji na jednej instalacji oprogramowania, co upraszcza utrzymanie i obniża koszty dla grup jednostek.",
   },

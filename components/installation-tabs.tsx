@@ -51,7 +51,7 @@ function CodeBlock({ children }: { children: React.ReactNode }) {
       <code className="text-sm whitespace-pre-wrap break-words pr-10">{children}</code>
       <button
         data-event="Instalacja: kopia polecenia"
-        onClick={handleCopy} className="absolute top-3 right-3 p-1.5 bg-background/80 border border-border opacity-0 group-hover:opacity-100"
+        onClick={handleCopy} className="absolute top-3 right-3 p-1.5 bg-background/80 border border-border opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
         title="Kopiuj do schowka"
       >
         {copied ? <Check className="!h-4 !w-4 text-green-600" /> : <Copy className="!h-4 !w-4 text-muted-foreground" />}

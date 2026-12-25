@@ -118,6 +118,8 @@ export default function WyszukiwanieAiPage() {
           <Zakladki />
 
           <section id="pytanie" className="uklad mb-24">
+            {/* Dawny adres tej sekcji. */}
+            <span id="pytania" className="absolute" />
             <div>
               <p aria-hidden="true" className="krok">1</p>
               <h2 className="mt-4">Wpisz pytanie własnymi słowami</h2>
@@ -147,6 +149,8 @@ export default function WyszukiwanieAiPage() {
           </section>
 
           <section id="zapytanie" className="pasmo">
+            {/* Dawny adres tej sekcji. */}
+            <span id="jak-dziala" className="absolute" />
             <div className="uklad">
               <div>
                 <p aria-hidden="true" className="krok">2</p>
@@ -189,6 +193,8 @@ and rok >= 2022`}</code>
           </section>
 
           <section id="wynik" className="mb-24">
+            {/* Dawny adres tej sekcji. */}
+            <span id="odpowiedzi" className="absolute" />
             <p aria-hidden="true" className="krok">3</p>
             <h2 className="mt-4">BPP pokaże wynik z Twojej bazy</h2>
             <p className="mb-10">

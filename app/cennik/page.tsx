@@ -43,7 +43,7 @@ type Tier = {
     linkText: string
     // Open images in a pop-up on this page instead of following the link.
     popup?: boolean
-    images: { src: string; label: string }[]
+    images: { src: string; label: string; href?: string }[]
   }
   // Shown right below the list.
   note?: string
@@ -185,9 +185,9 @@ const TIERS: Tier[] = [
       href: "/bpp-ai#przyklady",
       linkText: "Zobacz pytania i pełne raporty",
       images: [
-        { src: "/images/bpp-ai/sylwetka_naukowca_demo.webp", label: "Sylwetka naukowca" },
-        { src: "/images/bpp-ai/sylwetka_jednostki.webp", label: "Sylwetka jednostki" },
-        { src: "/images/bpp-ai/pytanie1_open_access.webp", label: "Otwarty dostęp w jednostkach" },
+        { src: "/images/bpp-ai/sylwetka_naukowca_demo.webp", label: "Sylwetka naukowca", href: "/bpp-ai#sylwetka_naukowca_demo" },
+        { src: "/images/bpp-ai/sylwetka_jednostki.webp", label: "Sylwetka jednostki", href: "/bpp-ai#sylwetka_jednostki" },
+        { src: "/images/bpp-ai/pytanie1_open_access.webp", label: "Otwarty dostęp w jednostkach", href: "/bpp-ai#pytanie1_open_access" },
       ],
     },
     actions: ["book", "write"],
@@ -361,7 +361,7 @@ function Samples({ samples, eager = false }: { samples: NonNullable<Tier["sample
               {content}
             </button>
           ) : (
-            <Link key={image.src} href={samples.href} {...external} className="group block">
+            <Link key={image.src} href={image.href ?? samples.href} {...external} className="group block">
               {content}
             </Link>
           )
@@ -480,7 +480,7 @@ export default function CennikPage() {
               Przesuń suwak. Na każdą kwotę mamy odpowiedź.
             </p>
 
-          <section aria-label="Budżet roczny" data-event-used="Suwak budżetu: użyty" className="mt-9">
+          <section id="budzet" aria-label="Budżet roczny" data-event-used="Suwak budżetu: użyty" className="mt-9">
             <div className="text-[3.5rem] font-[760] leading-none tracking-tight tabular-nums [font-stretch:88%] md:text-[5.25rem]">
               {unknown ? "nie wiem" : `${zl(budget)}${isMax ? "+" : ""}`}
               {!unknown && <span className="ml-3 text-xl font-medium tracking-normal">rocznie</span>}
@@ -526,7 +526,7 @@ export default function CennikPage() {
             {unknown ? UNKNOWN.title : tier.title}
           </p>
 
-          <section id="budzet" className="uklad mb-12 md:min-h-[32rem]">
+          <section className="uklad mb-12 md:min-h-[32rem]">
             <div>
               <h2>
                 {unknown ? UNKNOWN.title : tier.title}

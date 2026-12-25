@@ -8,7 +8,7 @@ import Link from "next/link"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { ROK_STARTU } from "@/lib/staz"
-import { FEDERACJA, KLIENCI } from "./klienci"
+import { KLIENCI } from "./klienci"
 
 export const metadata: Metadata = withSeo("/wdrozenia", {
   title: "Wdrożenia - Bibliografia Publikacji Pracowników",
@@ -22,7 +22,7 @@ function Naglowek({ klient }: { klient: Klient }) {
     <div className="flex items-center gap-5">
       <div className="grid h-20 w-20 shrink-0 place-items-center border border-border bg-white p-2">
         {klient.logo ? (
-          <Image src={klient.logo} alt="" width={64} height={64} className="h-full w-full object-contain" />
+          <Image src={klient.logo} alt="" width={62} height={62} className="h-[62px] w-[62px] object-contain" />
         ) : (
           <span aria-hidden="true" className="text-xl font-bold">
             {klient.skrot}
@@ -65,38 +65,25 @@ export default function WdrozeniaPage() {
           </div>
 
           {/* Przykłady wdrożeń */}
-          <ul className="mb-20 grid gap-x-14 md:grid-cols-2">
+          <ul className="mb-20 grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
             {KLIENCI.map((k) => (
               <li key={k.nazwa} className="flex flex-col items-start border-t border-border py-9">
                 <Naglowek klient={k} />
-                <p className="mb-5 mt-4">{k.opis}</p>
+                <p className="mb-6 mt-4 lg:mb-auto lg:pb-6">
+                  {k.opis}
+                  {k.federacja && (
+                    <>
+                      {" "}
+                      <Link href="/mozliwosci#federacje" className="odsylacz">
+                        Jak działa federacja
+                      </Link>
+                    </>
+                  )}
+                </p>
                 {k.adres && <Odwiedz klient={k} />}
               </li>
             ))}
           </ul>
-
-          <section id="federacja" className="pasmo">
-            <div className="uklad">
-              <div>
-                <h2>Instalacja federacyjna: UAFM i VIZJA</h2>
-                <p>
-                  Dwie uczelnie, jedna instalacja BPP. Każda ma własny adres, logo i swoje dane, a serwer, aktualizacje
-                  i kopie zapasowe są wspólne.
-                </p>
-                <Link href="/mozliwosci#federacje" className="odsylacz mt-4 inline-block">
-                  Federacje i wiele instytucji
-                </Link>
-              </div>
-              <ul className="grid gap-6 sm:grid-cols-2">
-                {FEDERACJA.map((k) => (
-                  <li key={k.nazwa} className="flex flex-col items-start justify-between gap-6 bg-white p-6">
-                    <Naglowek klient={k} />
-                    <Odwiedz klient={k} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
 
           {/* Informacja o wdrożeniach */}
           <div className="mb-12">

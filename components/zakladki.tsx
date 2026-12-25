@@ -47,7 +47,7 @@ export function Zakladki({ wMain = false }: { wMain?: boolean }) {
 
   if (!sekcje) return null
   return (
-    <nav aria-label="Na tej stronie" className={wMain ? "zakladki !mb-0" : "zakladki"}>
+    <nav aria-label="Na tej stronie" className={wMain ? "zakladki kreska !mb-0" : "zakladki kreska"}>
       <div className={wMain ? "container" : undefined}>
       <ul ref={listRef}>
         {sekcje.map(([id, nazwa]) => (

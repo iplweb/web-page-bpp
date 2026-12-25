@@ -14,7 +14,7 @@ export default function NotFound() {
           <h1>404</h1>
           <h2 className="mt-3">Strona nie została znaleziona</h2>
           <p className="mb-8">
-            Przepraszamy, strona której szukasz nie istnieje lub została przeniesiona.
+            Przepraszamy, strona, której szukasz, nie istnieje lub została przeniesiona.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Button asChild>

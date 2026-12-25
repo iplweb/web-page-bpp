@@ -145,6 +145,7 @@ export function Navigation() {
   // Telefon: pasek znika przy czytaniu w dół, wraca przy ruchu w górę.
   const [hidden, setHidden] = useState(false)
   const [animateTab] = useState(!tabShown)
+  const headerRef = useRef<HTMLElement>(null)
   const desktopRef = useRef<HTMLElement>(null)
   const closeTimer = useRef<number | undefined>(undefined)
 
@@ -158,13 +159,18 @@ export function Navigation() {
   useEffect(() => {
     tabShown = true
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close()
+      if (event.key !== "Escape") return
+      // Fokus z zamykanego menu wraca na przycisk, który je otworzył.
+      const panel = document.activeElement?.closest("[id^='menu-']")
+      if (panel) document.querySelector<HTMLElement>(`[aria-controls="${panel.id}"]`)?.focus()
+      close()
     }
     const onPointerDown = (event: PointerEvent) => {
       if (event.target instanceof Node && desktopRef.current && !desktopRef.current.contains(event.target)) {
         setOpen(null)
         setPinned(false)
       }
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setMobileOpen(false)
     }
     document.addEventListener("keydown", onKeyDown)
     document.addEventListener("pointerdown", onPointerDown)
@@ -193,8 +199,12 @@ export function Navigation() {
 
   return (
     <header
+      ref={headerRef}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close()
+      }}
       className={cn(
-        "sticky top-0 z-50 bg-[var(--pomarancz)] transition-transform duration-200 focus-within:translate-y-0 motion-reduce:transition-none",
+        "kreska sticky top-0 z-50 bg-[var(--pomarancz)] transition-transform duration-200 focus-within:translate-y-0 motion-reduce:transition-none",
         hidden && !mobileOpen && "max-md:-translate-y-full",
       )}
     >
@@ -229,6 +239,11 @@ export function Navigation() {
                 <div
                   key={group.name}
                   className="relative"
+                  onBlur={(event) => {
+                    if (!event.relatedTarget || event.currentTarget.contains(event.relatedTarget)) return
+                    setOpen((current) => (current === group.name ? null : current))
+                    setPinned(false)
+                  }}
                   onPointerEnter={(event) => {
                     if (event.pointerType !== "mouse") return
                     window.clearTimeout(closeTimer.current)
@@ -260,7 +275,7 @@ export function Navigation() {
                     id={`menu-${index}`}
                     hidden={!isOpen}
                     className={cn(
-                      "absolute top-full w-[340px] bg-white py-3 shadow-[0_14px_34px_#2a120440]",
+                      "absolute top-full max-h-[calc(100dvh-64px)] w-[340px] overflow-y-auto overscroll-contain bg-white py-3 shadow-[0_14px_34px_#2a120440]",
                       index < 2 ? "left-0" : "right-0",
                     )}
                   >

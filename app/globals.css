@@ -7,9 +7,9 @@
   /* Jedna paleta: pomarańcz i brąz z logo BPP. */
   --pomarancz: #f7931e;
   --braz: #2a1204;
-  --rdza: #b4480c; /* linki i wyróżnienia: czytelna na bieli i na brzoskwini */
+  --rdza: #ab430a; /* linki i wyróżnienia: czytelna na bieli i na brzoskwini */
   --brzoskwinia: #ffe6c7;
-  --granat: #1f5f8b;
+  --granat: #1a5580;
   --background: #ffffff;
   --foreground: var(--braz);
   --card: transparent;
@@ -186,6 +186,19 @@
     background: var(--braz);
     border-image: conic-gradient(var(--braz) 0 0) fill 0 // 0 100vw;
   }
+  /* Kreska na dole paska: białe logo i biała zakładka nie zlewają się z treścią. */
+  .kreska::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 1px;
+    background: var(--kreska, var(--pomarancz));
+    border-image: conic-gradient(var(--kreska, var(--pomarancz)) 0 0) fill 0 // 0 100vw;
+    pointer-events: none;
+  }
+  .zakladki {
+    --kreska: var(--braz);
+  }
   .zakladki ul {
     position: relative;
     display: flex;
@@ -209,7 +222,7 @@
     border-color: #fff;
   }
   .zakladki a:focus-visible {
-    outline-color: #fff;
+    outline-color: currentColor;
     outline-offset: -5px;
   }
   .zakladki a[aria-current] {

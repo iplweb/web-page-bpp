@@ -31,6 +31,7 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
   const [plikiTekst, setPlikiTekst] = useState(String(PLIKI_DOMYSLNIE))
   const plikiOdczyt = Number(plikiTekst.replace(",", "."))
   const pliki = Number.isFinite(plikiOdczyt) ? Math.min(PLIKI_MAX, Math.max(0, plikiOdczyt)) : 0
+  const plikiPozaZakresem = !Number.isFinite(plikiOdczyt) || plikiOdczyt < 0 || plikiOdczyt > PLIKI_MAX
   const [skopiowano, setSkopiowano] = useState(false)
 
   const baza = ROZMIARY_BAZY.find((b) => b.id === bazaId) ?? ROZMIARY_BAZY[1]
@@ -133,9 +134,8 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
 
           <div>
             <label htmlFor="pliki-gb" className="mb-3 block text-xl font-bold">
-              Pliki zgłaszanych prac
+              Pliki zgłaszanych prac (GB)
             </label>
-            <span className="flex items-center gap-3">
               <input
                 id="pliki-gb"
                 type="number"
@@ -145,9 +145,12 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
                 value={plikiTekst}
                 onChange={(e) => setPlikiTekst(e.target.value)}
                 className="min-h-12 w-28 border border-[var(--input)] bg-white px-3"
+                aria-invalid={plikiPozaZakresem}
+                aria-describedby="pliki-gb-blad"
               />
-              GB
-            </span>
+            <p id="pliki-gb-blad" role="alert" className="mt-2 font-semibold text-destructive empty:hidden">
+              {plikiPozaZakresem ? `Wpisz liczbę od 0 do ${PLIKI_MAX}. Przy większych zbiorach napisz do nas.` : ""}
+            </p>
             <p className="mt-3">
               Pliki PDF dołączane przez autorów do zgłoszeń. Na dużej uczelni po kilku latach zgłoszeń to ok. 2 GB
               (średnio ok. 2 MB na plik, czyli ok. 1000 plików).
@@ -170,7 +173,7 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
               </Tabs.Trigger>
             ))}
           </Tabs.List>
-          <Tabs.Content value="zalecane">
+          <Tabs.Content value="zalecane" forceMount className="data-[state=inactive]:hidden">
             <RysunekSerwera
               rdzenie={CPU.zalecane}
               passmark={fmtPkt(CPU.passmarkZalecane)}
@@ -183,7 +186,7 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
             />
             <p className="mt-4">Dla najlepszej wydajności baza danych i aplikacja mogą stać na dwóch osobnych maszynach.</p>
           </Tabs.Content>
-          <Tabs.Content value="minimalne">
+          <Tabs.Content value="minimalne" forceMount className="data-[state=inactive]:hidden">
             <RysunekSerwera
               rdzenie={CPU.min}
               passmark={fmtPkt(CPU.passmarkMin)}
@@ -203,7 +206,7 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
       </p>
 
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="button" data-event="Wymagania serwera: kopia" onClick={kopiuj}>
+        <Button type="button" data-event="Wymagania serwera: kopia" onClick={kopiuj} disabled={plikiPozaZakresem}>
           {skopiowano ? <Check className="mr-2 h-4 w-4" /> : <Copy className="mr-2 h-4 w-4" />}
           {skopiowano ? "Skopiowano" : "Kopiuj wymagania"}
         </Button>

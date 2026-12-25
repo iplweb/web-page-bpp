@@ -33,7 +33,7 @@ export default function WymaganiaPage() {
           <div className="pas">
           <h1>Wymagania systemowe</h1>
           <p>
-            Wybierz wielkość bazy, ilość plików i funkcje dodatkowe — wymagania serwera przeliczą się same. Gotowy opis skopiujesz jednym przyciskiem.
+            Wybierz wielkość bazy, łączny rozmiar plików i funkcje dodatkowe — wymagania serwera przeliczą się same. Gotowy opis skopiujesz jednym przyciskiem.
           </p>
           </div>
 

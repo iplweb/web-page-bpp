@@ -243,7 +243,7 @@ export const FRAGMENTS: Fragment[] = [
   },
   {
     title: "Bezpieczeństwo logowania",
-    text: "Dostęp do systemu będzie chroniony logowaniem dwuskładnikowym (2FA). Przy logowaniu hasłem użytkownik potwierdzi tożsamość jednorazowym kodem z aplikacji w telefonie (TOTP) albo sprzętowym kluczem bezpieczeństwa w standardzie FIDO2/WebAuthn lub równoważnym, który chroni także przed wyłudzeniem hasła na fałszywej stronie. Administrator będzie mógł wymagać drugiego składnika od wybranych kont albo od wszystkich użytkowników. Przy logowaniu kontem instytucji drugi składnik zapewnia jej system logowania.",
+    text: "Dostęp do systemu będzie chroniony logowaniem dwuskładnikowym (2FA). Przy logowaniu hasłem użytkownik potwierdzi tożsamość jednorazowym kodem z aplikacji w telefonie (TOTP) albo sprzętowym kluczem bezpieczeństwa w standardzie FIDO2/WebAuthn lub równoważnym, który chroni także przed wyłudzeniem hasła na fałszywej stronie. Administrator będzie mógł wymagać drugiego składnika od wybranych kont albo od wszystkich użytkowników logujących się hasłem w systemie. Przy logowaniu kontem instytucji drugi składnik zapewnia jej system logowania, jeśli go wymaga.",
   },
   {
     title: "Ryzyka i ich ograniczenie",

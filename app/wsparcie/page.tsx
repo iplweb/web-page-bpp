@@ -108,7 +108,7 @@ export default function SupportPage() {
                   </div>
                   <CardTitle className="text-2xl">Wsparcie społeczności</CardTitle>
                   <CardDescription className="text-lg">
-                    Wsparcie dla użytkowników wersji opensource
+                    Wsparcie dla użytkowników wersji open source
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">

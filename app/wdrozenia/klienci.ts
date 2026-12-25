@@ -7,6 +7,8 @@ type Klient = {
   opis: string
   adres?: string
   link?: string
+  /** Wspólna instalacja kilku uczelni: dodajemy odnośnik do opisu federacji. */
+  federacja?: boolean
 }
 
 export const KLIENCI: Klient[] = [
@@ -38,6 +40,36 @@ export const KLIENCI: Klient[] = [
     link: "Odwiedź system BPP APoż",
   },
   {
+    nazwa: "Uniwersytet Andrzeja Frycza Modrzewskiego w Krakowie",
+    rodzaj: "Uczelnia w federacji",
+    logo: "/images/logo-uafm-official.webp",
+    skrot: "UAFM",
+    opis: "Instalacja federacyjna: jeden system BPP wspólnie z Uniwersytetem VIZJA i Uniwersytetem Zachodnim.",
+    federacja: true,
+    adres: "https://nauka.uafm.edu.pl",
+    link: "Odwiedź bibliografię UAFM",
+  },
+  {
+    nazwa: "Uniwersytet VIZJA",
+    rodzaj: "Uczelnia w federacji",
+    logo: "/images/logo-vizja-official.webp",
+    skrot: "VIZJA",
+    opis: "Instalacja federacyjna: jeden system BPP wspólnie z UAFM i Uniwersytetem Zachodnim.",
+    federacja: true,
+    adres: "https://nauka.vizja.pl",
+    link: "Odwiedź bibliografię VIZJA",
+  },
+  {
+    nazwa: "Uniwersytet Zachodni we Wrocławiu",
+    rodzaj: "Uczelnia w federacji, dawniej MWSLiT",
+    logo: "/images/logo-uzw-official.webp",
+    skrot: "UZW",
+    opis: "Instalacja federacyjna: jeden system BPP wspólnie z UAFM i Uniwersytetem VIZJA.",
+    federacja: true,
+    adres: "https://nauka.mwsl.eu",
+    link: "Odwiedź bibliografię UZW",
+  },
+  {
     nazwa: "PIWet-PIB w Puławach",
     rodzaj: "Instytut badawczy, weterynaria",
     logo: "/images/logo-piwet-official.webp",
@@ -51,36 +83,12 @@ export const KLIENCI: Klient[] = [
     rodzaj: "Instytut Polskiej Akademii Nauk",
     logo: "/images/logo-ipis-official.webp",
     skrot: "IPIŚ",
-    opis: "Instytut Podstaw Inżynierii Środowiska Polskiej Akademii Nauk.",
-    adres: "https://bpp.ipispan.edu.pl",
-    link: "Odwiedź system BPP IPIŚ PAN",
+    opis: "Instytut Podstaw Inżynierii Środowiska Polskiej Akademii Nauk. System działa w sieci wewnętrznej, dlatego nie ma tu odnośnika.",
   },
   {
     nazwa: "Instytut Hematologii i Transfuzjologii",
     rodzaj: "Instytut badawczy, medycyna",
     skrot: "IHiT",
     opis: "Bibliografia instytutu w Warszawie. System działa w sieci wewnętrznej, dlatego nie ma tu odnośnika.",
-  },
-]
-
-/** Dwie uczelnie na jednej instalacji BPP. */
-export const FEDERACJA: Klient[] = [
-  {
-    nazwa: "Uniwersytet Andrzeja Frycza Modrzewskiego w Krakowie",
-    rodzaj: "Uniwersytet",
-    logo: "/images/logo-uafm-official.webp",
-    skrot: "UAFM",
-    opis: "",
-    adres: "https://nauka.uafm.edu.pl",
-    link: "Odwiedź bibliografię UAFM",
-  },
-  {
-    nazwa: "Uniwersytet VIZJA",
-    rodzaj: "Uniwersytet",
-    logo: "/images/logo-vizja-official.webp",
-    skrot: "VIZJA",
-    opis: "",
-    adres: "https://nauka.vizja.pl",
-    link: "Odwiedź bibliografię VIZJA",
   },
 ]
