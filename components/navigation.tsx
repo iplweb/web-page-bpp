@@ -61,7 +61,7 @@ const navigation: NavEntry[] = [
       {
         name: "Kreator wyglądu",
         href: "/kreator-wygladu",
-        description: "Kolory, czcionki i logo Twojej uczelni",
+        description: "Kolory, czcionki i logo uczelni · WCAG 2.2 AA",
       },
       { name: "BPP-CRIS", href: "/bpp-cris", description: "System informacji o nauce" },
       {
