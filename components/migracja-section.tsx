@@ -46,8 +46,8 @@ const linkClass = "font-medium text-primary hover:underline"
 
 export function MigracjaSection() {
   return (
-    <section id="migracja" className="mt-16 scroll-mt-24">
-      <h2 className="mb-3 text-3xl font-bold text-balance">Migracja z innego systemu</h2>
+    <section id="migracja" className="mt-24">
+      <h2 className="mb-3">Migracja z innego systemu</h2>
       <p className="mb-8 max-w-3xl text-lg text-muted-foreground text-pretty">
         Przenosimy dorobek z dotychczasowego systemu do BPP, sprawdzamy go z PBN i porządkujemy duplikaty.
       </p>
@@ -63,7 +63,7 @@ export function MigracjaSection() {
       </div>
 
       <div className="mb-12">
-        <h3 className="mb-4 text-2xl font-semibold text-balance">Jak przebiega migracja</h3>
+        <h3 className="mb-4">Jak przebiega migracja</h3>
         <ol className="border-t">
           {KROKI.map((krok, i) => (
         <li key={krok.title} className="grid gap-2 border-b py-5 sm:grid-cols-[3rem_1fr]">
@@ -98,8 +98,8 @@ export function MigracjaSection() {
         </p>
       </div>
 
-      <div className="rounded-lg border bg-muted/40 p-6">
-        <h3 className="mb-2 text-xl font-semibold">Ile to kosztuje</h3>
+      <div className="border bg-muted/40 p-6">
+        <h3 className="mb-2">Ile to kosztuje</h3>
         <p className="text-muted-foreground text-pretty">
           Konwersja danych z dotychczasowego systemu jest w cenie opieki, a duże migracje z wielu systemów wyceniamy osobno — patrz{" "}
           <Link href="/cennik" className={linkClass}>

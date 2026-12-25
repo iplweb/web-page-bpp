@@ -1,12 +1,13 @@
 import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
 import Link from "next/link"
-import { Code, DatabaseBackup, History, KeyRound, Lock, Server, ShieldCheck, Users } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
+import { Code, DatabaseBackup, History, KeyRound, Lock, Server, ShieldCheck, Smartphone, Ticket, Usb, Users } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Navigation } from "@/components/navigation"
+import { Zakladki } from "@/components/zakladki"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 
 export const metadata: Metadata = withSeo("/bezpieczenstwo", {
   title: "Bezpieczeństwo i RODO - Bibliografia Publikacji Pracowników",
@@ -22,7 +23,15 @@ export const metadata: Metadata = withSeo("/bezpieczenstwo", {
 const DOCS = "https://iplweb.github.io/bpp"
 const DEPLOY_DOCS = "https://iplweb.github.io/bpp-deploy"
 
-const SECTIONS = [
+type Sekcja = { icon: LucideIcon; title: string; points: string[]; link?: { href: string; text: string } }
+
+const DRUGI_SKLADNIK = [
+  { icon: Usb, title: "Klucz sprzętowy", text: "FIDO2 / WebAuthn, np. YubiKey. Nie da się nim zalogować na podrobionej stronie. Do konta można dodać kilka kluczy." },
+  { icon: Smartphone, title: "Kod z aplikacji", text: "Sześć cyfr z aplikacji w telefonie (TOTP), zmienianych co pół minuty. Działa bez zasięgu." },
+  { icon: Ticket, title: "Kod zapasowy", text: "Jednorazowe kody na wypadek zgubienia telefonu lub klucza." },
+]
+
+const DANE: Sekcja[] = [
   {
     icon: Server,
     title: "Gdzie są dane",
@@ -43,19 +52,22 @@ const SECTIONS = [
     ],
     link: { href: `${DEPLOY_DOCS}/eksploatacja/backup-i-rclone/`, text: "Kopie zapasowe w dokumentacji wdrożenia" },
   },
+]
+
+const LOGOWANIE: Sekcja =
   {
     icon: KeyRound,
     title: "Logowanie",
     points: [
       "Kontem instytucji: Microsoft 365 (Entra ID), LDAP / Active Directory albo serwer logowania OpenID Connect (np. Keycloak). Do istniejącego konta można też logować się przez ORCID.",
-      "Logowanie dwuskładnikowe (2FA) do kont z hasłem: kod z aplikacji w telefonie, klucz sprzętowy FIDO2 (np. YubiKey) albo jednorazowy kod zapasowy. Każdy włącza je sam w swoim profilu.",
-      "Przy logowaniu kontem Microsoft 365 lub OpenID Connect drugi składnik zapewnia dostawca kont uczelni, jeśli go wymaga.",
       "Blokada przy próbach odgadnięcia hasła.",
       "Automatyczne wylogowanie po bezczynności.",
       "Dziennik logowań.",
     ],
     link: { href: `${DOCS}/administrator/metody-logowania/`, text: "Metody logowania w dokumentacji" },
-  },
+  }
+
+const OCHRONA: Sekcja[] = [
   {
     icon: Users,
     title: "Uprawnienia",
@@ -136,48 +148,97 @@ const DLA_IT = [
 
 const linkClass = "font-medium text-primary hover:underline"
 
+function Sekcje({ sekcje }: { sekcje: Sekcja[] }) {
+  return (
+    <div className="grid gap-x-14 gap-y-12 md:grid-cols-2">
+      {sekcje.map(({ icon: Icon, title, points, link }) => (
+        <div key={title}>
+          <span className="znak">
+            <Icon aria-hidden="true" />
+          </span>
+          <h3 className="mb-2 mt-4">{title}</h3>
+          <ul className="kwadraty">
+            {points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+          {link && (
+            <a href={link.href} target="_blank" rel="noopener noreferrer" className="odsylacz mt-3 inline-block">
+              {link.text}
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 export default function BezpieczenstwoPage() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">
-        <div className="container mx-auto max-w-5xl px-4 py-12">
-          <div className="mb-12 text-center">
-            <h1 className="mb-6 text-4xl font-bold text-balance">Bezpieczeństwo i RODO</h1>
-            <p className="mx-auto max-w-3xl text-xl text-muted-foreground text-pretty">
+        <div className="container pb-24">
+          <div className="pas">
+            <h1>Bezpieczeństwo i RODO</h1>
+            <p>
               BPP działa na Waszym serwerze. Poniżej: gdzie są dane, jak są chronione i jakie dane osobowe system
               przechowuje.
             </p>
           </div>
 
-          <div className="mb-16 grid gap-6 md:grid-cols-2">
-            {SECTIONS.map((section) => (
-              <Card key={section.title}>
-                <CardHeader>
-                  <section.icon className="mb-2 h-8 w-8 text-primary" />
-                  <CardTitle>{section.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3 text-sm text-muted-foreground">
-                  <ul className="space-y-2">
-                    {section.points.map((point) => (
-                      <li key={point}><span aria-hidden="true">• </span>{point}</li>
-                    ))}
-                  </ul>
-                  {section.link && (
-                    <p>
-                      <a href={section.link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                        {section.link.text} →
-                      </a>
-                    </p>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          <Zakladki />
 
-          <section id="rodo" className="mb-16 scroll-mt-24">
-            <h2 className="mb-4 text-3xl font-bold text-balance">RODO: jakie dane osobowe są w BPP</h2>
-            <dl className="divide-y rounded-lg border">
+          <section id="dane" className="mb-20">
+            <h2 className="mb-10">Dane i kopie zapasowe</h2>
+            <Sekcje sekcje={DANE} />
+          </section>
+
+          <section id="logowanie-2fa" className="pasmo">
+            <h2>Logowanie dwuskładnikowe (2FA) i klucze sprzętowe</h2>
+            <p>
+              Samo hasło to za mało: można je podejrzeć albo wyłudzić. Do kont z hasłem BPP dokłada drugi składnik.
+            </p>
+            <ul className="mt-10 grid gap-10 md:grid-cols-3">
+              {DRUGI_SKLADNIK.map(({ icon: Icon, title, text }) => (
+                <li key={title}>
+                  <span className="znak">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4">{title}</h3>
+                  <p className="mt-1">{text}</p>
+                </li>
+              ))}
+            </ul>
+            <ul className="kwadraty mt-10">
+              <li>Każdy włącza 2FA sam, w swoim profilu.</li>
+              <li>Administrator może wymagać 2FA od wybranych kont albo od wszystkich, którzy logują się hasłem.</li>
+              <li>
+                Przy logowaniu kontem Microsoft 365 lub OpenID Connect drugi składnik zapewnia dostawca kont uczelni,
+                jeśli go wymaga.
+              </li>
+            </ul>
+            <h3 className="mt-12 text-2xl">Konto instytucji i ochrona logowania</h3>
+            <ul className="kwadraty mt-3">
+              {LOGOWANIE.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            {LOGOWANIE.link && (
+              <a href={LOGOWANIE.link.href} target="_blank" rel="noopener noreferrer" className="odsylacz mt-5 inline-block">
+                {LOGOWANIE.link.text}
+              </a>
+            )}
+          </section>
+
+          <section id="ochrona" className="mb-20">
+            <h2 className="mb-10">Ochrona i aktualizacje</h2>
+            <Sekcje sekcje={OCHRONA} />
+          </section>
+
+          <section id="rodo" className="mb-16">
+            <h2 className="mb-4">RODO: jakie dane osobowe są w BPP</h2>
+            <dl className="divide-y border">
               {DANE_OSOBOWE.map((row) => (
                 <div key={row.kto} className="grid gap-1 p-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
                   <dt className="font-medium">{row.kto}</dt>
@@ -194,9 +255,9 @@ export default function BezpieczenstwoPage() {
             </ul>
           </section>
 
-          <section id="dla-it" className="mb-16 scroll-mt-24">
-            <h2 className="mb-4 text-3xl font-bold text-balance">Dla działu IT</h2>
-            <details className="rounded-lg border p-4">
+          <section id="dla-it" className="mb-16">
+            <h2 className="mb-4">Dla działu IT</h2>
+            <details className="border p-4">
               <summary className="cursor-pointer font-medium">Szczegóły techniczne: narzędzia i konfiguracja</summary>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-muted-foreground">
                 {DLA_IT.map((point) => (
@@ -217,7 +278,7 @@ export default function BezpieczenstwoPage() {
             </p>
           </section>
 
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
               <BookingLink>Umów rozmowę</BookingLink>
             </Button>

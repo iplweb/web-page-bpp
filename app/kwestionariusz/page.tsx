@@ -140,7 +140,7 @@ export default function KwestionariuszPage() {
     if (field.kind === "radio" || field.kind === "checkbox") {
       const selected = answers[field.id]
       return (
-        <fieldset key={field.id} className="py-4">
+        <fieldset key={field.id} className="py-4 [&>legend]:float-left [&>legend]:w-full [&>legend+*]:clear-both">
           <legend className="font-medium text-foreground">{label}</legend>
           <div className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2">
             {field.options.map((option) => (
@@ -149,8 +149,7 @@ export default function KwestionariuszPage() {
                   type={field.kind}
                   name={field.id}
                   checked={field.kind === "radio" ? selected === option : ((selected as string[] | undefined) ?? []).includes(option)}
-                  onChange={() => (field.kind === "radio" ? set(field.id, option) : toggle(field.id, option))}
-                  className="h-4 w-4 shrink-0 accent-amber-600"
+                  onChange={() => (field.kind === "radio" ? set(field.id, option) : toggle(field.id, option))} className="h-4 w-4 shrink-0 accent-amber-600"
                 />
                 {t.options[option]}
               </label>
@@ -190,35 +189,35 @@ export default function KwestionariuszPage() {
   return (
     <div className="min-h-screen flex flex-col">
       <Navigation />
-      <main className="flex-1 pb-20 pt-12">
-        <div className="container mx-auto max-w-3xl px-4">
-          <header>
-            <h1 className="text-4xl font-bold text-foreground text-balance">
+      <main className="flex-1 pb-20">
+        <div className="container">
+          <header className="pas">
+            <h1>
               {t.title}
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{t.lead}</p>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t.privacy}</p>
+            <p>{t.lead}</p>
+            <p>{t.privacy}</p>
           </header>
 
           <form data-event-used="Kwestionariusz: użyty" onSubmit={send} className="mt-10">
             {SECTIONS.map((section) => (
-              <section key={section.id} className="border-t border-border pt-8 pb-4">
-                <h2 className="flex items-baseline gap-3 text-xl font-semibold text-foreground">
+              <section key={section.id} className="uklad border-t border-border pt-8 pb-4">
+                <h2>
                   {t.sections[section.id]}
                 </h2>
                 <div className="divide-y divide-border">{section.fields.map(renderField)}</div>
               </section>
             ))}
 
-            <div className="sticky bottom-0 -mx-4 mt-6 border-t border-border bg-background px-4 py-4">
+            <div className="-mx-4 md:sticky md:bottom-0 mt-6 border-t border-border bg-background px-4 py-4">
               <div className="flex flex-wrap gap-3">
-                <button type="submit" className="inline-flex items-center rounded-md bg-primary font-medium text-primary-foreground hover:bg-primary/90 px-4 py-3 text-sm">
+                <button type="submit" className="inline-flex min-h-12 items-center border-2 border-foreground bg-foreground px-5 py-2.5 font-semibold text-white hover:bg-[#4a240d]">
                   {t.send}
                 </button>
-                <button type="button" data-event="Kwestionariusz: kopia" onClick={copy} className="inline-flex items-center rounded-md border font-medium hover:bg-muted px-4 py-3 text-sm">
+                <button type="button" data-event="Kwestionariusz: kopia" onClick={copy} className="inline-flex min-h-12 items-center border-2 border-foreground px-5 py-2.5 font-semibold hover:bg-foreground hover:text-white">
                   {t.copy}
                 </button>
-                <button type="button" data-event="Kwestionariusz: pobranie" onClick={download} className="inline-flex items-center rounded-md border font-medium hover:bg-muted px-4 py-3 text-sm">
+                <button type="button" data-event="Kwestionariusz: pobranie" onClick={download} className="inline-flex min-h-12 items-center border-2 border-foreground px-5 py-2.5 font-semibold hover:bg-foreground hover:text-white">
                   {t.download}
                 </button>
                 <button type="button" onClick={clear} className="px-2 py-3 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
@@ -229,8 +228,8 @@ export default function KwestionariuszPage() {
                 {status ? t[status] : loaded && Object.keys(answers).length > 0 ? t.saved : ""}
               </p>
             </div>
-            <section aria-labelledby="rodo" className="mt-8 rounded-lg border border-border bg-muted/40 p-5 text-sm leading-relaxed text-muted-foreground">
-              <h2 id="rodo" className="font-medium text-foreground">
+            <section aria-labelledby="rodo" className="mt-8 border border-border bg-muted/40 p-5 text-sm text-muted-foreground">
+              <h2 id="rodo" className="text-xl font-bold">
                 {t.rodoTitle}
               </h2>
               {t.rodo.map((paragraph) => (

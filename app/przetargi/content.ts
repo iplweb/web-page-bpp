@@ -148,6 +148,7 @@ export const OPZ: OpzBlock[] = [
       { text: "Logowanie kontem instytucji (np. Microsoft Entra ID, LDAP lub OpenID Connect).", when: "sso" },
       { text: "Logowanie dwuskładnikowe (2FA) dla kont logujących się hasłem w systemie, także do części administracyjnej: jednorazowe kody z aplikacji w telefonie (TOTP) oraz zapasowe kody jednorazowe na wypadek utraty telefonu. Użytkownik włącza je samodzielnie, a administrator może je wyłączyć na koncie osoby, która utraciła drugi składnik.", when: "mfa" },
       { text: "Obsługa sprzętowych kluczy bezpieczeństwa (standard FIDO2/WebAuthn lub równoważny) jako drugiego składnika logowania, z możliwością dodania więcej niż jednego klucza do konta.", when: "mfa" },
+      { text: "Administrator może wymagać logowania dwuskładnikowego od wybranych kont albo od wszystkich użytkowników logujących się hasłem w systemie. Osoba objęta wymogiem dodaje drugi składnik przy najbliższym logowaniu, zanim uzyska dostęp do systemu.", when: "mfa" },
       { text: "Przetwarzanie danych osobowych zgodnie z RODO. Umowa powierzenia przetwarzania (art. 28 RODO), jeśli Wykonawca przetwarza dane osobowe w imieniu Zamawiającego." },
     ],
   },
@@ -239,6 +240,10 @@ export const FRAGMENTS: Fragment[] = [
   {
     title: "Trwałość projektu",
     text: "Po zakończeniu projektu system będzie utrzymywany przez [nazwa instytucji] ze środków własnych, w ramach umowy serwisowej obejmującej aktualizacje, kopie zapasowe i dostosowanie do zmian przepisów o ewaluacji. Szacowany koszt: [kwota] zł netto rocznie, do tego koszt serwera lub hostingu. Oprogramowanie nie wymaga opłat licencyjnych, a dane można w każdej chwili wyeksportować w otwartym formacie, więc utrzymanie można powierzyć dowolnemu wykonawcy.",
+  },
+  {
+    title: "Bezpieczeństwo logowania",
+    text: "Dostęp do systemu będzie chroniony logowaniem dwuskładnikowym (2FA). Przy logowaniu hasłem użytkownik potwierdzi tożsamość jednorazowym kodem z aplikacji w telefonie (TOTP) albo sprzętowym kluczem bezpieczeństwa w standardzie FIDO2/WebAuthn lub równoważnym, który chroni także przed wyłudzeniem hasła na fałszywej stronie. Administrator będzie mógł wymagać drugiego składnika od wybranych kont albo od wszystkich użytkowników logujących się hasłem w systemie. Przy logowaniu kontem instytucji drugi składnik zapewnia jej system logowania, jeśli go wymaga.",
   },
   {
     title: "Ryzyka i ich ograniczenie",

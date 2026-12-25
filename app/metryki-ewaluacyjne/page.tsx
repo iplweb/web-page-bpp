@@ -6,7 +6,6 @@ import { BarChart3, FileText, Target, Users } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
@@ -82,10 +81,10 @@ export default function MetrykiEwaluacyjnePage() {
       <Navigation />
 
       <main className="flex-1">
-        <div className="container mx-auto max-w-5xl px-4 py-12">
-          <div className="mb-12 text-center">
-            <h1 className="mb-6 text-4xl font-bold text-balance">Metryki ewaluacyjne</h1>
-            <p className="mx-auto max-w-3xl text-xl text-muted-foreground text-pretty">
+        <div className="container pb-24">
+          <div className="pas">
+            <h1>Metryki ewaluacyjne</h1>
+            <p>
               Ile punktów i slotów wnosi każdy autor w każdej dyscyplinie? Kto ma wolne sloty, a kto prace na zapas? BPP
               odpowiada na podstawie danych, które już w nim są.
             </p>
@@ -95,7 +94,6 @@ export default function MetrykiEwaluacyjnePage() {
             {points.map((point) => (
               <Card key={point.title}>
                 <CardHeader>
-                  <point.icon className="mb-2 h-10 w-10 text-primary" />
                   <CardTitle>{point.title}</CardTitle>
                   <CardDescription>{point.description}</CardDescription>
                 </CardHeader>
@@ -104,8 +102,8 @@ export default function MetrykiEwaluacyjnePage() {
           </div>
 
           <section className="mb-16">
-            <h2 className="mb-3 text-center text-3xl font-bold text-balance">Raport, z którym kierownik idzie na zebranie</h2>
-            <p className="mx-auto mb-6 max-w-3xl text-center text-muted-foreground text-pretty">
+            <h2 className="mb-3">Raport, z którym kierownik idzie na zebranie</h2>
+            <p className="mb-6 max-w-3xl text-muted-foreground text-pretty">
               Kto jest filarem jednostki, komu podziękować, kogo wesprzeć i ile punktów jest jeszcze do zdobycia. Z
               zaleceniami dla każdej grupy osób, gotowe w PDF.
             </p>
@@ -128,7 +126,7 @@ export default function MetrykiEwaluacyjnePage() {
                 </a>
               ))}
             </div>
-            <div className="flex flex-wrap justify-center gap-3">
+            <div className="flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <a href="/pliki/przyklad-metryki-jednostki-dane-fikcyjne.pdf" target="_blank" rel="noopener noreferrer">
                   Pobierz raport jednostki (PDF)
@@ -146,7 +144,7 @@ export default function MetrykiEwaluacyjnePage() {
             {shots.map((shot) => (
               <figure key={shot.src}>
                 <figcaption className="mb-4">
-                  <h2 className="text-2xl font-bold">{shot.title}</h2>
+                  <h2>{shot.title}</h2>
                   <p className="text-muted-foreground">{shot.text}</p>
                 </figcaption>
                 <Image
@@ -165,7 +163,7 @@ export default function MetrykiEwaluacyjnePage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
               <BookingLink>Umów rozmowę</BookingLink>
             </Button>

@@ -23,7 +23,7 @@ export const PAGES: { path: string; name: string; priority: number }[] = [
   { path: "/bpp-ai", name: "Asystent AI (serwer MCP)", priority: 0.9 },
   { path: "/wdrozenia", name: "Wdrożenia", priority: 0.7 },
   { path: "/zrodla", name: "Pobierz BPP", priority: 0.7 },
-  { path: "/dane-z-pbn", name: "Pobierz dane z PBN", priority: 0.7 },
+  { path: "/dane-z-pbn", name: "Dane z PBN i POL-on", priority: 0.7 },
   { path: "/deweloperzy", name: "Zasoby dla deweloperów", priority: 0.6 },
   { path: "/demo", name: "Serwis demo", priority: 0.9 },
   { path: "/cennik", name: "Cennik", priority: 0.9 },

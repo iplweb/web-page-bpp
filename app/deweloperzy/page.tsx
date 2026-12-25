@@ -78,23 +78,19 @@ export default function DevelopersPage() {
       <Navigation />
 
       <main className="flex-1">
-        <div className="container mx-auto px-4 py-12">
-          <div className="mb-12 text-center">
-            <Badge variant="secondary" className="mb-4">
-              Pobierz
-            </Badge>
-            <h1 className="text-4xl font-bold mb-6">Zasoby dla deweloperów</h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
+        <div className="container pb-24">
+          <div className="pas">
+            <h1>Zasoby dla deweloperów</h1>
+            <p>
               Kod źródłowy, repozytoria wdrożeniowe, biblioteki i dokumentacja techniczna BPP.
             </p>
           </div>
 
           <div className="mb-16">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-stagger">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {resources.map((resource, index) => (
-                <Card key={index} className="h-full card-hover">
+                <Card key={index} className="h-full">
                   <CardHeader>
-                    <resource.icon className="h-10 w-10 text-primary mb-3" />
                     <Badge variant="outline" className="w-fit mb-2">
                       {resource.type}
                     </Badge>
@@ -102,7 +98,7 @@ export default function DevelopersPage() {
                     <CardDescription>{resource.description}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <Button asChild className="w-full">
+                    <Button asChild>
                       <Link href={resource.url} target="_blank" rel="noopener noreferrer">
                         Przejdź <ExternalLink className="ml-2 h-4 w-4" />
                       </Link>
@@ -113,14 +109,13 @@ export default function DevelopersPage() {
             </div>
           </div>
 
-          <div className="bg-muted/50 rounded-lg p-8 text-center">
-            <FileText className="h-12 w-12 text-primary mx-auto mb-4" />
-            <h2 className="text-2xl font-bold mb-4">Licencja MIT</h2>
-            <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
+          <div className="pasmo">
+            <h2 className="mb-4">Licencja MIT</h2>
+            <p className="text-muted-foreground mb-6 max-w-2xl">
               System BPP jest dostępny na otwartej licencji MIT, co oznacza pełną swobodę użytkowania, modyfikacji i
               dystrybucji oprogramowania bez dodatkowych opłat.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4">
               <Button asChild>
                 <Link href="https://github.com/iplweb/bpp" target="_blank">
                   Zobacz kod źródłowy

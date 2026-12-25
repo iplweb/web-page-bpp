@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { GeistSans } from "geist/font/sans"
+import { Archivo } from "next/font/google"
 import { GeistMono } from "geist/font/mono"
 import { Analytics } from "@vercel/analytics/react"
 import { SiteEvents } from "@/components/site-events"
@@ -11,6 +11,8 @@ import { COMPANY } from "@/lib/company"
 import { SITE_NAME, SITE_URL } from "@/lib/seo"
 import { JsonLd } from "@/components/json-ld"
 import { BreadcrumbsJsonLd } from "@/components/breadcrumbs-json-ld"
+
+const archivo = Archivo({ subsets: ["latin", "latin-ext"], axes: ["wdth"], variable: "--font-archivo" })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -121,7 +123,7 @@ export default function RootLayout({
           defer
         />
       </head>
-      <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
+      <body className={`font-sans ${archivo.variable} ${GeistMono.variable} antialiased`}>
         <BreadcrumbsJsonLd />
         {children}
         <BackgroundImageLoader />

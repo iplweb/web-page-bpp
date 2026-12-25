@@ -16,8 +16,8 @@ export default function HarmonogramPage() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">
-        <div className="container mx-auto px-4 py-12">
-          <TimelineSection heading="h1" />
+        <div className="container pb-24">
+          <TimelineSection />
           <MigracjaSection />
         </div>
       </main>

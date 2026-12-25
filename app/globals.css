@@ -4,79 +4,35 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Updated color palette to match BPP academic theme with amber/orange primary colors */
-  --background: oklch(0.98 0.01 85); /* Light beige background */
-  --foreground: oklch(0.25 0.01 240); /* Dark gray text */
-  --card: oklch(1 0 0); /* White cards */
-  --card-foreground: oklch(0.25 0.01 240); /* Dark gray card text */
-  --popover: oklch(1 0 0); /* White popovers */
-  --popover-foreground: oklch(0.25 0.01 240); /* Dark gray popover text */
-  --primary: oklch(0.65 0.15 45); /* Amber primary color matching BPP logo */
-  --primary-foreground: oklch(1 0 0); /* White primary text */
-  --secondary: oklch(0.98 0.01 85); /* Light beige secondary */
-  --secondary-foreground: oklch(0.25 0.01 240); /* Dark gray secondary text */
-  --muted: oklch(0.96 0.005 240); /* Light gray muted */
-  --muted-foreground: oklch(0.45 0.01 240); /* Medium gray muted text */
-  --accent: oklch(0.65 0.15 45); /* Amber accent */
-  --accent-foreground: oklch(1 0 0); /* White accent text */
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.9 0.005 240); /* Light gray borders */
-  --input: oklch(0.8 0.01 240); /* Szare ramki pól formularzy */
-  --ring: oklch(0.65 0.15 45); /* Amber focus rings */
-  --chart-1: oklch(0.55 0.2 200); /* Cyan for charts */
-  --chart-2: oklch(0.55 0.2 150); /* Emerald for charts */
-  --chart-3: oklch(0.65 0.15 45); /* Amber for charts */
-  --chart-4: oklch(0.577 0.245 27.325); /* Red for charts */
-  --chart-5: oklch(0.45 0.01 240); /* Dark gray for charts */
-  --radius: 0.5rem;
-  --sidebar: oklch(1 0 0); /* White sidebar */
-  --sidebar-foreground: oklch(0.25 0.01 240); /* Dark gray sidebar text */
-  --sidebar-primary: oklch(0.65 0.15 45); /* Amber sidebar primary */
-  --sidebar-primary-foreground: oklch(1 0 0); /* White sidebar primary text */
-  --sidebar-accent: oklch(0.98 0.01 85); /* Light beige sidebar accent */
-  --sidebar-accent-foreground: oklch(0.25 0.01 240); /* Dark gray sidebar accent text */
-  --sidebar-border: oklch(0.9 0.005 240); /* Light gray sidebar border */
-  --sidebar-ring: oklch(0.65 0.15 45); /* Amber sidebar focus rings */
-}
-
-.dark {
-  --background: oklch(0.1 0.01 240);
-  --foreground: oklch(0.98 0.01 85);
-  --card: oklch(0.15 0.01 240);
-  --card-foreground: oklch(0.98 0.01 85);
-  --popover: oklch(0.15 0.01 240);
-  --popover-foreground: oklch(0.98 0.01 85);
-  --primary: oklch(0.7 0.15 45);
-  --primary-foreground: oklch(0.1 0.01 240);
-  --secondary: oklch(0.2 0.01 240);
-  --secondary-foreground: oklch(0.98 0.01 85);
-  --muted: oklch(0.2 0.01 240);
-  --muted-foreground: oklch(0.7 0.01 240);
-  --accent: oklch(0.7 0.15 45);
-  --accent-foreground: oklch(0.1 0.01 240);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.2 0.01 240);
-  --input: oklch(0.2 0.01 240);
-  --ring: oklch(0.7 0.15 45);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.7 0.15 45);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.15 0.01 240);
-  --sidebar-foreground: oklch(0.98 0.01 85);
-  --sidebar-primary: oklch(0.7 0.15 45);
-  --sidebar-primary-foreground: oklch(0.1 0.01 240);
-  --sidebar-accent: oklch(0.2 0.01 240);
-  --sidebar-accent-foreground: oklch(0.98 0.01 85);
-  --sidebar-border: oklch(0.2 0.01 240);
-  --sidebar-ring: oklch(0.7 0.15 45);
+  /* Jedna paleta: pomarańcz i brąz z logo BPP. */
+  --pomarancz: #f7931e;
+  --braz: #2a1204;
+  --rdza: #ab430a; /* linki i wyróżnienia: czytelna na bieli i na brzoskwini */
+  --brzoskwinia: #ffe6c7;
+  --granat: #1a5580;
+  --background: #ffffff;
+  --foreground: var(--braz);
+  --card: transparent;
+  --card-foreground: var(--braz);
+  --popover: #ffffff;
+  --popover-foreground: var(--braz);
+  --primary: var(--rdza);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brzoskwinia);
+  --secondary-foreground: var(--braz);
+  --muted: var(--brzoskwinia);
+  --muted-foreground: #54392a;
+  --accent: var(--brzoskwinia);
+  --accent-foreground: var(--braz);
+  --destructive: #a5160c;
+  --destructive-foreground: #ffffff;
+  --border: #dcc9b8;
+  --input: #8d705c;
+  --ring: var(--granat);
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-archivo), Arial, sans-serif;
   --font-mono: var(--font-geist-mono);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -97,248 +53,408 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  /* Stare strony używają odcieni amber: tu wskazują na wspólną paletę. */
+  --color-amber-50: var(--brzoskwinia);
+  --color-amber-100: var(--brzoskwinia);
+  --color-amber-200: var(--border);
+  --color-amber-600: var(--rdza);
+  --color-amber-700: var(--rdza);
+  --color-amber-800: var(--braz);
+  --color-amber-900: var(--braz);
+  --text-xs: 0.9375rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.55;
+}
+
+/* Jedna szerokość treści na wszystkich stronach: 1200 px. */
+@utility container {
+  width: 100%;
+  max-width: 1232px;
+  margin-inline: auto;
+  padding-inline: 1rem;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px; /* przyklejone menu */
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground text-base;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 3px solid var(--granat);
+    outline-offset: 3px;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  h1,
+  h2 {
+    font-stretch: 88%;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 1.9rem + 3.1vw, 4.25rem);
+    line-height: 0.98;
+    font-weight: 760;
+    max-width: 18ch;
+  }
+  h2 {
+    font-size: clamp(2rem, 1.6rem + 1.4vw, 2.625rem);
+    line-height: 1.05;
+    font-weight: 720;
+    max-width: 26ch;
+  }
+  h3 {
+    font-size: 1.3125rem;
+    line-height: 1.25;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  h2 + p {
+    margin-top: 0.75rem;
+  }
+  main p,
+  main li {
+    max-width: 75ch;
+  }
+  main ol > li {
+    max-width: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-/* Page Transition Animations */
-@keyframes fadeIn {
+@layer components {
+  /* Pomarańczowy pas z tytułem: tło na całą szerokość okna, treść w kolumnie. */
+  .pas {
+    background: var(--pomarancz);
+    border-image: conic-gradient(var(--pomarancz) 0 0) fill 0 // 0 100vw;
+    padding-block: 180px 64px;
+    margin-bottom: 72px;
+  }
+  .pas p {
+    max-width: 68ch;
+    margin-top: 22px;
+    font-size: 1.1875rem;
+    font-weight: 500;
+    color: var(--braz) !important; /* także zamiast text-muted-foreground */
+  }
+  .pas a:not([data-slot="button"]) {
+    color: var(--braz) !important;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Brzoskwiniowe pasmo na całą szerokość okna, wewnątrz kolumny treści. */
+  .pasmo {
+    background: var(--brzoskwinia);
+    border-image: conic-gradient(var(--brzoskwinia) 0 0) fill 0 // 0 100vw;
+    padding-block: 72px;
+    margin-block: 72px;
+  }
+  .pasmo:last-child {
+    margin-bottom: -96px; /* styka się ze stopką: znosi pb-24 kolumny */
+  }
+
+  /* Zakładki z sekcjami strony, pod menu. */
+  .zakladki {
+    display: none;
+    position: sticky;
+    top: 64px;
+    z-index: 30;
+    margin-bottom: 72px;
+    background: var(--braz);
+    border-image: conic-gradient(var(--braz) 0 0) fill 0 // 0 100vw;
+  }
+  /* Kreska na dole paska: białe logo i biała zakładka nie zlewają się z treścią. */
+  .kreska::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 1px;
+    background: var(--kreska, var(--pomarancz));
+    border-image: conic-gradient(var(--kreska, var(--pomarancz)) 0 0) fill 0 // 0 100vw;
+    pointer-events: none;
+  }
+  .zakladki {
+    --kreska: var(--braz);
+  }
+  .zakladki ul {
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-left: -16px;
+  }
+  .zakladki li {
+    flex: none;
+  }
+  .zakladki a {
+    display: block;
+    padding: 14px 16px 10px;
+    border-bottom: 4px solid transparent;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .zakladki a:hover {
+    border-color: #fff;
+  }
+  .zakladki a:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -5px;
+  }
+  .zakladki a[aria-current] {
+    background: #fff;
+    border-color: #fff;
+    color: var(--braz);
+  }
+
+  /* Galeria: lista pytań obok jednej odpowiedzi. */
+  .galeria-lista {
+    display: grid;
+    height: auto;
+    width: 100%;
+    padding: 0;
+    background: none;
+    border-top: 1px solid var(--input);
+  }
+  .galeria-przycisk {
+    justify-content: flex-start;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 0;
+    border-bottom: 1px solid var(--input);
+    color: var(--braz);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-align: left;
+    white-space: normal;
+    box-shadow: none !important;
+  }
+  .galeria-przycisk:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .galeria-przycisk[data-state="active"] {
+    background: var(--braz) !important;
+    color: #fff !important;
+  }
+
+  /* Znak integracji: brązowy rysunek na pomarańczowym kwadracie. */
+  .znak {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    background: var(--pomarancz);
+    color: var(--braz);
+  }
+  .znak svg {
+    width: 34px;
+    height: 34px;
+  }
+  .krok {
+    font-size: 4.5rem;
+    font-weight: 760;
+    font-stretch: 88%;
+    line-height: 0.85;
+    color: var(--rdza);
+  }
+
+  .sekcja {
+    padding-block: 96px;
+  }
+  /* Tytuł po lewej, treść po prawej. */
+  .uklad {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px 56px;
+    align-items: start;
+  }
+  .odsylacz {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .odsylacz:hover {
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--pomarancz);
+  }
+  .spis > li {
+    max-width: none;
+    display: grid;
+    gap: 4px 32px;
+    padding-block: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .spis > li:first-child {
+    border-top: 0;
+    padding-top: 4px;
+  }
+  .kwadraty > li {
+    position: relative;
+    padding: 6px 0 6px 22px;
+  }
+  .kwadraty > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.95em;
+    width: 9px;
+    height: 9px;
+    background: var(--pomarancz);
+  }
+
+  /* Schemat: wejście, BPP, wyjście. */
+  .schemat {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .schemat svg {
+    display: none;
+  }
+  .schemat .hub {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    align-self: center;
+    border: 9px solid var(--pomarancz);
+    padding: 20px 16px;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .schemat li {
+    padding-block: 7px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .schemat-ai {
+    display: inline-block;
+    padding: 4px 10px;
+    background: var(--pomarancz);
+    font-weight: 600;
+  }
+  .schemat-ai:hover {
+    background: var(--braz);
+    color: #fff;
+  }
+
+  @media (max-width: 767px) {
+    .sekcja {
+      padding-block: 60px;
+    }
+    .pas {
+      padding-block: 92px 40px;
+      margin-bottom: 48px;
+    }
+  }
+  @media (min-width: 768px) {
+    html:has(.zakladki) {
+      scroll-padding-top: 140px;
+    }
+    .pas:has(+ .zakladki),
+    .pas:has(+ * .zakladki) {
+      margin-bottom: 0;
+    }
+    .zakladki {
+      display: block;
+    }
+    .spis > li {
+      grid-template-columns: 270px minmax(0, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .uklad {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+    .schemat {
+      grid-template-columns: 190px 1fr 230px 1fr 250px;
+      gap: 0;
+    }
+    .schemat .podpis {
+      height: 52px;
+      margin-top: -52px;
+    }
+    .schemat ul {
+      height: 560px;
+      display: grid;
+      grid-auto-rows: 1fr;
+    }
+    .schemat li {
+      display: flex;
+      align-items: center;
+      padding: 0 0 0 14px;
+    }
+    .schemat .wejscie li,
+    .schemat .wejscie .podpis {
+      justify-content: flex-end;
+      text-align: right;
+      padding: 0 14px 0 0;
+    }
+    .schemat .wyjscie .podpis {
+      padding-left: 14px;
+    }
+    .schemat .schemat-ai {
+      margin-inline: 0;
+    }
+    .schemat > * {
+      grid-row: 1;
+    }
+    .schemat .hub {
+      grid-column: 3;
+      grid-row: 1;
+    }
+    .schemat svg {
+      display: block;
+      width: 100%;
+      height: 560px;
+    }
+  }
+}
+
+/* Zakładka z logo wysuwa się raz, przy wejściu na stronę. */
+@keyframes zakladka {
   from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateY(-100%);
   }
 }
-
-@keyframes fadeOut {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
+.zakladka-wjazd {
+  animation: zakladka 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Page transition classes */
-.page-transition-wrapper {
-  will-change: opacity, transform;
-}
-
-.page-idle {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.page-enter {
-  animation: fadeIn 0.4s ease-out forwards;
-}
-
-.page-exit {
-  animation: fadeOut 0.3s ease-in forwards;
-  pointer-events: none;
-}
-
-/* Staggered animations for child elements */
-.animate-stagger > * {
-  opacity: 0;
-  animation: slideInLeft 0.5s ease-out forwards;
-}
-
-.animate-stagger > *:nth-child(1) { animation-delay: 0.1s; }
-.animate-stagger > *:nth-child(2) { animation-delay: 0.15s; }
-.animate-stagger > *:nth-child(3) { animation-delay: 0.2s; }
-.animate-stagger > *:nth-child(4) { animation-delay: 0.25s; }
-.animate-stagger > *:nth-child(5) { animation-delay: 0.3s; }
-.animate-stagger > *:nth-child(6) { animation-delay: 0.35s; }
-.animate-stagger > *:nth-child(7) { animation-delay: 0.4s; }
-.animate-stagger > *:nth-child(8) { animation-delay: 0.45s; }
-
-/* Smooth scroll behavior */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Enhanced link transitions */
-a {
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-a:hover {
-  transform: translateX(2px);
-}
-
-/* Button hover effects */
-button {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1);
-}
-
-button:active {
-  transform: translateY(0);
-}
-
-/* Card hover effects */
-.card-hover {
-  transition:
-    transform 0.25s ease-out,
-    border-color 0.25s ease-out,
-    box-shadow 0.25s ease-out;
-  border-left-width: 3px;
-  border-left-color: transparent;
-}
-
-.card-hover:hover {
-  transform: translateX(6px);
-  border-left-color: var(--primary);
-  box-shadow: -6px 0 16px -12px rgba(0, 0, 0, 0.25);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .card-hover:hover {
-    transform: none;
+  .zakladka-wjazd {
+    animation: none;
   }
-}
-
-/* Fade animations for elements */
-.animate-fade-in {
-  opacity: 0;
-  animation: fadeIn 0.6s ease-out forwards;
-}
-
-.animate-fade-in-slow {
-  opacity: 0;
-  animation: fadeIn 1s ease-out forwards;
-}
-
-.animate-slide-in-left {
-  opacity: 0;
-  animation: slideInLeft 0.5s ease-out forwards;
-}
-
-.animate-slide-in-right {
-  opacity: 0;
-  animation: slideInRight 0.5s ease-out forwards;
-}
-
-.animate-scale-in {
-  opacity: 0;
-  animation: scaleIn 0.6s ease-out forwards;
-}
-
-/* Disable hover effects on tab triggers and links inside installation tabs */
-.installation-tabs button:hover,
-.installation-tabs button:active,
-[data-slot="tabs-trigger"]:hover,
-[data-slot="tabs-trigger"]:active,
-[data-slot="accordion-trigger"]:hover,
-[data-slot="accordion-trigger"]:active {
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-.installation-tabs a:hover {
-  transform: none !important;
-}
-
-/* Disable animations for logo */
-.no-animation,
-.no-animation:hover,
-.no-animation:active,
-.no-animation:focus,
-.no-animation:visited,
-.no-animation * {
-  transition: none !important;
-  transform: none !important;
-  animation: none !important;
-  backface-visibility: hidden !important;
-  perspective: none !important;
-}
-
-/* Specific rules for logo container to prevent any movement */
-.no-animation img,
-.no-animation img:hover,
-.no-animation img:active,
-.no-animation img:focus {
-  transition: none !important;
-  transform: none !important;
-  animation: none !important;
-  backface-visibility: hidden !important;
-  filter: none !important;
-}
-
-/* Override global link hover effect for logo */
-header a.no-animation:hover {
-  transform: none !important;
 }
 
 /* Printing the pricing estimate: no help widget on the page. */
 @media print {
+  .zakladki {
+    display: none !important;
+  }
   #freshworks-container,
   #freshworks-frame,
   #launcher-frame {

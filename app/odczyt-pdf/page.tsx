@@ -2,12 +2,12 @@ import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { FileUp, Inbox, ScanText, ShieldCheck } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Navigation } from "@/components/navigation"
+import { PdfDoRekordu } from "@/components/pdf-do-rekordu"
+import { Zakladki } from "@/components/zakladki"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
 export const metadata: Metadata = withSeo("/odczyt-pdf", {
   title: "Import publikacji z pliku PDF - Bibliografia Publikacji Pracowników",
@@ -15,84 +15,20 @@ export const metadata: Metadata = withSeo("/odczyt-pdf", {
     "Przeciągnij plik PDF z pracą, a BPP sam odczyta tytuł, autorów z afiliacjami, DOI, czasopismo, streszczenie i słowa kluczowe. Technologia GROBID, działa na serwerze uczelni.",
 })
 
-const points = [
-  {
-    icon: FileUp,
-    title: "Przeciągnij i gotowe",
-    description:
-      "Autor przeciąga plik PDF z pracą na stronę i zatwierdza. Nie trzeba niczego przepisywać ręcznie.",
-  },
-  {
-    icon: ScanText,
-    title: "Co system odczyta",
-    description:
-      "Tytuł, autorów z afiliacjami, DOI, czasopismo, streszczenie i słowa kluczowe. Gdy w pliku jest DOI, brakujące dane uzupełni z Crossref i PBN.",
-  },
-  {
-    icon: Inbox,
-    title: "Gdzie to działa",
-    description:
-      "W importerze publikacji (plik można upuścić w dowolnym miejscu strony) oraz w formularzu „Zgłoś publikację”, gdzie PDF dołącza się do zgłoszenia.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Plik zostaje na serwerze uczelni",
-    description:
-      "Odczyt odbywa się na Waszym serwerze. Plik PDF nie jest wysyłany do żadnej zewnętrznej usługi — do Crossref i PBN trafia tylko odczytany numer DOI.",
-  },
-]
-
-const editorShots = [
-  {
-    src: "/images/odczyt-pdf/importer.webp",
-    width: 1600,
-    height: 1067,
-    alt: "Importer publikacji: kafelki źródeł danych, wśród nich „Plik PDF”",
-    caption: "Upuść plik w dowolnym miejscu okna albo wybierz kafelek „Plik PDF”.",
-  },
-  {
-    src: "/images/odczyt-pdf/importer-autorzy.webp",
-    width: 1600,
-    height: 1313,
-    alt: "Importer publikacji, krok „Autorzy”: trzej autorzy z pliku dopasowani do osób w bazie, z jednostkami",
-    caption: "Autorzy odczytani z pliku od razu dopasowani do osób w bazie, z jednostką i dyscypliną.",
-  },
-]
-
-const authorShots = [
-  {
-    src: "/images/odczyt-pdf/zgloszenie-start.webp",
-    width: 1600,
-    height: 733,
-    alt: "Formularz „Zgłoś publikację”: pytanie „Masz plik PDF pracy?” i przycisk „Wskaż plik PDF”",
-    caption: "Autor zaczyna zgłoszenie od pliku. Bez pliku wypełni formularz ręcznie.",
-  },
-  {
-    src: "/images/odczyt-pdf/zgloszenie-dane.webp",
-    width: 1600,
-    height: 590,
-    alt: "Zgłoszenie po odczytaniu pliku: tytuł, rok i autorzy pracy, rozpoznani w bazie BPP",
-    caption: "Po chwili widzi tytuł, rok i autorów. Sprawdza je i poprawia, jeśli trzeba.",
-  },
-]
-
-function Shots({ shots }: { shots: typeof editorShots }) {
+function Zrzut({ src, width, height, alt, podpis }: { src: string; width: number; height: number; alt: string; podpis: string }) {
   return (
-    <div className="space-y-8">
-      {shots.map((shot) => (
-        <figure key={shot.src}>
-          <Image
-            src={shot.src}
-            alt={shot.alt}
-            width={shot.width}
-            height={shot.height}
-            sizes="(max-width: 1024px) 100vw, 992px"
-            className="h-auto w-full rounded-lg border shadow-sm"
-          />
-          <figcaption className="mt-3 text-center text-sm text-muted-foreground">{shot.caption}</figcaption>
-        </figure>
-      ))}
-    </div>
+    <figure>
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes="(max-width: 1024px) 100vw, 760px"
+        quality={90}
+        className="h-auto w-full border border-[var(--input)]"
+      />
+      <figcaption className="mt-3">{podpis}</figcaption>
+    </figure>
   )
 }
 
@@ -101,77 +37,136 @@ export default function OdczytPdfPage() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">
-        <div className="container mx-auto max-w-5xl px-4 py-12">
-          <div className="mb-12 text-center">
-            <h1 className="mb-6 text-4xl font-bold text-balance">Import publikacji z pliku PDF</h1>
-            <p className="mx-auto max-w-3xl text-xl text-muted-foreground text-pretty">
-              Przeciągnij plik — dane pracy wpiszą się same.
-            </p>
-          </div>
-
-          <div className="mb-16 grid gap-6 md:grid-cols-2">
-            {points.map((point) => (
-              <Card key={point.title}>
-                <CardHeader>
-                  <point.icon className="mb-2 h-10 w-10 text-primary" />
-                  <CardTitle>{point.title}</CardTitle>
-                  <CardDescription>{point.description}</CardDescription>
-                </CardHeader>
-              </Card>
-            ))}
-          </div>
-
-          <section id="przyklad" className="mb-16 scroll-mt-24">
-            <h2 className="mb-4 text-3xl font-bold text-balance">Od pliku do rekordu</h2>
-            <div className="grid items-center gap-8 md:grid-cols-2">
-              <p className="text-lg text-muted-foreground text-pretty">
-                Tak wygląda pierwsza strona przykładowego artykułu. Nie ma w nim numeru DOI, więc tytuł, rok
-                i autorów BPP odczytał z samego pliku.
+        <div className="container pb-24">
+          <div className="pas overflow-x-clip lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14 lg:!pb-0">
+            <div className="lg:pb-16">
+              <h1>Import publikacji z pliku PDF</h1>
+              <p className="!text-2xl !font-semibold !leading-snug">Przeciągnij plik — dane pracy wpiszą się same.</p>
+              <p>
+                BPP odczytuje tytuł, autorów z afiliacjami, DOI, czasopismo, streszczenie i słowa kluczowe. Nie trzeba
+                niczego przepisywać ręcznie.
               </p>
-              <Image
-                src="/images/odczyt-pdf/plik.webp"
-                alt="Pierwsza strona przykładowego artykułu w PDF: tytuł, trzech autorów z afiliacjami, streszczenie i słowa kluczowe"
-                width={1075}
-                height={1021}
-                sizes="(max-width: 768px) 100vw, 480px"
-                className="h-auto w-full rounded-lg border shadow-sm"
-              />
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button asChild size="lg">
+                  <a href="#przyklad">Zobacz na przykładzie</a>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/demo">Zamów serwis demo</Link>
+                </Button>
+              </div>
             </div>
+            <div className="mt-10 lg:mt-0 lg:h-0 lg:min-h-full">
+              <div className="bg-white p-2 shadow-[-14px_0_0_var(--rdza)] max-lg:ml-3.5 lg:h-full">
+                <Image
+                  src="/images/odczyt-pdf/masz-plik.webp"
+                  alt="Formularz „Zgłoś publikację” w BPP: pytanie „Masz plik PDF pracy?” i przycisk „Wskaż plik PDF”"
+                  width={940}
+                  height={465}
+                  priority
+                  quality={90}
+                  sizes="(max-width: 1024px) 100vw, 560px"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            </div>
+          </div>
+          <Zakladki />
 
-            <h3 className="mb-4 mt-12 text-2xl font-bold">Redaktor: importer publikacji</h3>
-            <Shots shots={editorShots} />
-
-            <h3 className="mb-4 mt-12 text-2xl font-bold">Autor: „Zgłoś publikację”</h3>
-            <Shots shots={authorShots} />
-
-            <p className="mt-6 text-center text-sm text-muted-foreground">
-              Zrzuty z bazy demonstracyjnej. Artykuł i osoby są zmyślone.
-            </p>
+          <section id="przyklad" className="mb-24">
+            <h2>Od pliku do rekordu</h2>
+            <p className="mb-10">Wskaż pole, a zobaczysz, skąd BPP wziął dane.</p>
+            <PdfDoRekordu />
           </section>
 
-          <section id="technologia" className="mb-16 scroll-mt-24">
-            <h2 className="mb-4 text-3xl font-bold text-balance">Technologia</h2>
-            <p className="text-lg text-muted-foreground text-pretty">
-              <strong className="text-foreground">GROBID</strong> — otwarte oprogramowanie (licencja Apache 2.0), które
-              rozpoznaje budowę artykułów naukowych za pomocą uczenia maszynowego. Działa jako osobna usługa obok BPP, na
-              tym samym serwerze.
-            </p>
+          <section id="autor" className="uklad mb-24 border-t border-border pt-14">
+            <div>
+              <h2>Autor zgłasza pracę plikiem</h2>
+              <ul className="kwadraty mt-5">
+                <li>W formularzu „Zgłoś publikację” zaczyna od pliku PDF.</li>
+                <li>Po chwili widzi tytuł, rok i autorów. Sprawdza je i poprawia, jeśli trzeba.</li>
+                <li>Plik dołącza się do zgłoszenia, które trafia do biblioteki.</li>
+                <li>Bez pliku wypełni formularz ręcznie.</li>
+              </ul>
+              <a
+                href="https://iplweb.github.io/bpp/uzytkownik/zgloszenie-publikacji/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="odsylacz mt-5 inline-block"
+              >
+                Zgłaszanie publikacji w dokumentacji
+              </a>
+            </div>
+            <Zrzut
+              src="/images/odczyt-pdf/zgloszenie-dane.webp"
+              width={1600}
+              height={590}
+              alt="Zgłoszenie po odczytaniu pliku: tytuł, rok i autorzy pracy, rozpoznani w bazie BPP"
+              podpis="Zgłoszenie z tego samego artykułu: trzej autorzy rozpoznani w bazie."
+            />
           </section>
 
-          <section id="wymagania" className="mb-16 scroll-mt-24">
-            <h2 className="mb-4 text-3xl font-bold text-balance">Dodatkowe wymagania</h2>
-            <p className="mb-4 text-lg text-muted-foreground text-pretty">
-              Funkcja jest opcjonalna — włącza ją administrator. Potrzebuje dodatkowo ok. 5 GB pamięci RAM i 4 GB miejsca
-              na dysku.
-            </p>
-            <p className="text-sm">
-              <Link href="/wymagania" className="font-medium text-primary hover:underline">
-                Wymagania systemowe →
-              </Link>
-            </p>
+          <section id="redaktor" className="uklad mb-24 border-t border-border pt-14">
+            <div>
+              <h2>Redaktor ma od razu dopasowanych autorów</h2>
+              <ul className="kwadraty mt-5">
+                <li>Plik można upuścić w dowolnym miejscu okna importera publikacji.</li>
+                <li>Autorzy z pliku łączą się z osobami w bazie, z jednostką i dyscypliną.</li>
+                <li>Gdy w pliku jest DOI, brakujące dane uzupełnią Crossref i PBN.</li>
+              </ul>
+              <a
+                href="https://iplweb.github.io/bpp/redaktor/importer-publikacji/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="odsylacz mt-5 inline-block"
+              >
+                Importer publikacji w dokumentacji
+              </a>
+            </div>
+            <Zrzut
+              src="/images/odczyt-pdf/importer-autorzy.webp"
+              width={1600}
+              height={1313}
+              alt="Importer publikacji, krok „Autorzy”: trzej autorzy z pliku dopasowani do osób w bazie, z jednostkami"
+              podpis="Zrzuty z bazy demonstracyjnej. Artykuł i osoby są zmyślone."
+            />
           </section>
 
-          <div className="flex flex-wrap justify-center gap-3">
+          <section id="technologia" className="pasmo">
+            <div className="grid gap-12 md:grid-cols-2">
+              <div>
+                <h2>Plik zostaje na serwerze uczelni</h2>
+                <p>
+                  Odczyt odbywa się na Waszym serwerze. Plik PDF nie jest wysyłany do żadnej zewnętrznej usługi — do
+                  Crossref i PBN trafia tylko odczytany numer DOI.
+                </p>
+                <p className="mt-4">
+                  Pracę wykonuje <strong>GROBID</strong>: otwarte oprogramowanie (licencja Apache 2.0), które rozpoznaje
+                  budowę artykułów naukowych za pomocą uczenia maszynowego. Działa jako osobna usługa obok BPP.
+                </p>
+              </div>
+              <div id="wymagania">
+                <h2>Czego potrzebuje</h2>
+                <p className="!mt-5 text-5xl font-[760] leading-none [font-stretch:88%]">+5 GB RAM</p>
+                <p className="mt-3 text-5xl font-[760] leading-none [font-stretch:88%]">+4 GB dysku</p>
+                <p className="mt-5">Funkcja jest opcjonalna, włącza ją administrator.</p>
+                <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                  <Link href="/wymagania" className="odsylacz">
+                    Policz wymagania serwera
+                  </Link>
+                  <a
+                    href="https://iplweb.github.io/bpp/administrator/odczyt-pdf-grobid/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="odsylacz"
+                  >
+                    Konfiguracja w dokumentacji
+                  </a>
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
               <BookingLink>Umów rozmowę</BookingLink>
             </Button>

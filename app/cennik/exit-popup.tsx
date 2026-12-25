@@ -72,37 +72,34 @@ export function ExitPopup() {
       }}
       className="m-auto w-[min(36rem,92vw)] rounded-lg border border-amber-200 bg-amber-50 p-0 text-amber-900 shadow-2xl backdrop:bg-black/60"
     >
-      <div className="relative p-4 text-center sm:p-8">
+      <div className="relative p-4 sm:p-8">
         <button
           type="button"
           onClick={() => dialogRef.current?.close()}
-          aria-label="Zamknij"
-          className="absolute right-3 top-3 rounded-full p-2 hover:bg-amber-100"
+          aria-label="Zamknij" className="absolute right-3 top-3 rounded-full p-2 hover:bg-amber-100"
         >
           <X className="h-5 w-5" />
         </button>
-        <h2 id="exit-popup-title" className="mb-4 px-8 text-lg font-bold text-balance sm:text-2xl">
+        <h2 id="exit-popup-title" className="mb-4">
           W naszych analizach optymalizacja slotów dawała przeciętnie 9%&nbsp;punktów więcej.
         </h2>
         <a
           href="/pliki/przyklad-metryki-jednostki-dane-fikcyjne.pdf"
           target="_blank"
-          rel="noopener noreferrer"
-          className="relative mx-auto mb-4 block h-44 max-w-sm overflow-hidden rounded-lg border border-amber-200 shadow-sm sm:h-56"
+          rel="noopener noreferrer" className="relative mb-4 block h-44 max-w-sm overflow-hidden border border-amber-200 sm:h-56"
         >
           <Image
             src="/images/ewaluacja/raport-pdf-2.webp"
             alt="Strona przykładowego raportu dla kierownika jednostki"
             fill
-            sizes="384px"
-            className="object-cover object-top"
+            sizes="384px" className="object-cover object-top"
           />
         </a>
         <p className="mb-4 text-pretty">
           Raport: kto jest filarem jednostki, kogo wesprzeć i co zrobić dalej, z nazwiskami i zaleceniami. Prosto z BPP,
           dane i nazwiska przykładowe.
         </p>
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="flex flex-wrap gap-3">
           <Button asChild size="lg">
             <a
               href="/pliki/przyklad-metryki-jednostki-dane-fikcyjne.pdf"

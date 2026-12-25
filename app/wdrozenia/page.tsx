@@ -1,18 +1,68 @@
 import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Building2, Users, Info, ExternalLink } from "lucide-react"
+import { Info, ExternalLink } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { ROK_STARTU } from "@/lib/staz"
+import { KLIENCI } from "./klienci"
 
 export const metadata: Metadata = withSeo("/wdrozenia", {
   title: "Wdrożenia - Bibliografia Publikacji Pracowników",
   description: "Przykłady wdrożeń systemu BPP w polskich uczelniach i instytutach badawczych — uniwersytety, akademie i instytuty naukowe.",
 })
+
+type Klient = (typeof KLIENCI)[number]
+
+// Ramka federacji stoi w miejscu, w którym te uczelnie są na liście.
+const pierwsza = KLIENCI.findIndex((k) => k.federacja)
+const FEDERACJA = KLIENCI.filter((k) => k.federacja)
+const UCZELNIE = KLIENCI.slice(0, pierwsza)
+const INSTYTUTY = KLIENCI.slice(pierwsza + FEDERACJA.length)
+
+function Naglowek({ klient }: { klient: Klient }) {
+  return (
+    <div className="flex items-center gap-5">
+      <div className="grid h-20 w-20 shrink-0 place-items-center border border-border bg-white p-2">
+        {klient.logo ? (
+          <Image src={klient.logo} alt="" width={62} height={62} className="h-[62px] w-[62px] object-contain" />
+        ) : (
+          <span aria-hidden="true" className="text-xl font-bold">
+            {klient.skrot}
+          </span>
+        )}
+      </div>
+      <div>
+        <h3>{klient.nazwa}</h3>
+        <p>{klient.rodzaj}</p>
+      </div>
+    </div>
+  )
+}
+
+function Odwiedz({ klient }: { klient: Klient }) {
+  return (
+    <Button asChild>
+      <a href={klient.adres} target="_blank" rel="noopener noreferrer">
+        {klient.link}
+        <ExternalLink className="ml-2 h-4 w-4" />
+      </a>
+    </Button>
+  )
+}
+
+function Pozycja({ klient }: { klient: Klient }) {
+  return (
+    <li className="flex flex-col items-start border-t border-border py-9">
+      <Naglowek klient={klient} />
+      <p className="mb-6 mt-4 lg:mb-auto lg:pb-6">{klient.opis}</p>
+      {klient.adres && <Odwiedz klient={klient} />}
+    </li>
+  )
+}
 
 export default function WdrozeniaPage() {
   return (
@@ -20,222 +70,53 @@ export default function WdrozeniaPage() {
       <Navigation />
 
       <main className="flex-1">
-        <div className="container mx-auto px-4 py-12 max-w-4xl">
+        <div className="container pb-24">
           {/* Header */}
-          <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold text-amber-900 mb-4 text-balance">Przykłady wdrożeń</h1>
-            <p className="text-lg text-amber-700 max-w-3xl mx-auto text-pretty">
+          <div className="pas">
+            <h1>Przykłady wdrożeń</h1>
+            <p>
               System Bibliografia Publikacji Pracowników jest z powodzeniem wykorzystywany w polskich instytucjach
               naukowych do zarządzania dorobkiem naukowym.
             </p>
           </div>
 
           {/* Przykłady wdrożeń */}
-          <div className="grid md:grid-cols-2 gap-8 mb-12 animate-stagger">
-            {/* Uniwersytet Medyczny w Lublinie */}
-            <Card className="hover:shadow-lg transition-shadow card-hover">
-              <CardHeader>
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-16 h-16 bg-white rounded-lg p-2 shadow-sm">
-                    <Image
-                      src="/images/logo-umlub-official.webp"
-                      alt="Logo Uniwersytet Medyczny w Lublinie"
-                      width={60}
-                      height={60}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div>
-                    <CardTitle className="text-amber-900">Uniwersytet Medyczny w Lublinie</CardTitle>
-                    <CardDescription>Uczelnia medyczna</CardDescription>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="secondary" className="bg-green-100 text-green-800">
-                    <Building2 className="w-3 h-3 mr-1" />
-                    Uniwersytet
-                  </Badge>
-                  <Badge variant="secondary" className="bg-blue-100 text-blue-800">
-                    <Users className="w-3 h-3 mr-1" />
-                    Sektor medyczny
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Kompleksowe zarządzanie dorobkiem naukowym pracowników uczelni medycznej, integracja z systemami
-                  krajowymi i międzynarodowymi.
-                </p>
-                <div className="space-y-2 text-sm text-gray-500 mb-4">
-                  <div>• Zarządzanie publikacjami naukowymi</div>
-                  <div>• Integracja z PBN</div>
-                  <div>• Raporty ewaluacyjne</div>
-                </div>
-                <Button asChild className="w-full">
-                  <a href="https://bpp.umlub.pl" target="_blank" rel="noopener noreferrer">
-                    Odwiedź system BPP UMLUB
-                    <ExternalLink className="w-4 h-4 ml-2" />
-                  </a>
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Uniwersytet Przyrodniczy w Lublinie */}
-            <Card className="hover:shadow-lg transition-shadow card-hover">
-              <CardHeader>
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-16 h-16 bg-white rounded-lg p-2 shadow-sm">
-                    <Image
-                      src="/images/logo-up-official.webp"
-                      alt="Logo Uniwersytet Przyrodniczy w Lublinie"
-                      width={60}
-                      height={60}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div>
-                    <CardTitle className="text-amber-900">Uniwersytet Przyrodniczy w Lublinie</CardTitle>
-                    <CardDescription>Uniwersytet</CardDescription>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="secondary" className="bg-green-100 text-green-800">
-                    <Building2 className="w-3 h-3 mr-1" />
-                    Uniwersytet
-                  </Badge>
-                  <Badge variant="secondary" className="bg-green-100 text-green-800">
-                    <Users className="w-3 h-3 mr-1" />
-                    Nauki przyrodnicze
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Zarządzanie dorobkiem naukowym w obszarze nauk przyrodniczych i rolniczych, wsparcie procesów
-                  ewaluacyjnych.
-                </p>
-                <div className="space-y-2 text-sm text-gray-500 mb-4">
-                  <div>• Katalogowanie publikacji</div>
-                  <div>• Współpraca z PBN</div>
-                  <div>• Analiza dorobku naukowego</div>
-                </div>
-                <Button asChild className="w-full">
-                  <a href="https://publikacje.up.lublin.pl/" target="_blank" rel="noopener noreferrer">
-                    Odwiedź system publikacji UP
-                    <ExternalLink className="w-4 h-4 ml-2" />
-                  </a>
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Akademia Pożarnicza */}
-            <Card className="hover:shadow-lg transition-shadow card-hover">
-              <CardHeader>
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-16 h-16 bg-white rounded-lg p-2 shadow-sm">
-                    <Image
-                      src="/images/logo-apoz-official.webp"
-                      alt="Logo Akademia Pożarnicza"
-                      width={60}
-                      height={60}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div>
-                    <CardTitle className="text-amber-900">Akademia Pożarnicza</CardTitle>
-                    <CardDescription>Uczelnia służb państwowych</CardDescription>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="secondary" className="bg-red-100 text-red-800">
-                    <Building2 className="w-3 h-3 mr-1" />
-                    Akademia
-                  </Badge>
-                  <Badge variant="secondary" className="bg-orange-100 text-orange-800">
-                    <Users className="w-3 h-3 mr-1" />
-                    Bezpieczeństwo pożarowe
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Jedyna w Polsce uczelnia kształcąca kadry oficerskie dla Państwowej Straży Pożarnej oraz specjalistów
-                  cywilnych w zakresie bezpieczeństwa pożarowego i ochrony ludności.
-                </p>
-                <div className="space-y-2 text-sm text-gray-500 mb-4">
-                  <div>• Zarządzanie publikacjami naukowymi</div>
-                  <div>• Integracja z PBN</div>
-                  <div>• Raporty ewaluacyjne</div>
-                </div>
-                <Button asChild className="w-full">
-                  <a href="https://bpp.apoz.edu.pl" target="_blank" rel="noopener noreferrer">
-                    Odwiedź system BPP APoż
-                    <ExternalLink className="w-4 h-4 ml-2" />
-                  </a>
-                </Button>
-              </CardContent>
-            </Card>
-
-            {/* Państwowy Instytut Weterynaryjny - PIB */}
-            <Card className="hover:shadow-lg transition-shadow card-hover">
-              <CardHeader>
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-16 h-16 bg-white rounded-lg p-2 shadow-sm">
-                    <Image
-                      src="/images/logo-piwet-official.webp"
-                      alt="Logo Państwowy Instytut Weterynaryjny - PIB"
-                      width={60}
-                      height={60}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div>
-                    <CardTitle className="text-amber-900">PIWet-PIB w Puławach</CardTitle>
-                    <CardDescription>Instytut badawczy</CardDescription>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="secondary" className="bg-emerald-100 text-emerald-800">
-                    <Building2 className="w-3 h-3 mr-1" />
-                    Instytut badawczy
-                  </Badge>
-                  <Badge variant="secondary" className="bg-teal-100 text-teal-800">
-                    <Users className="w-3 h-3 mr-1" />
-                    Weterynaria
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 mb-4">
-                  Państwowy Instytut Weterynaryjny — Państwowy Instytut Badawczy w Puławach. Instytut
-                  naukowo-badawczy działający od 1945 roku, posiadający status PIB od 2003 roku.
-                </p>
-                <div className="space-y-2 text-sm text-gray-500 mb-4">
-                  <div>• Katalogowanie publikacji</div>
-                  <div>• Współpraca z PBN</div>
-                  <div>• Analiza dorobku naukowego</div>
-                </div>
-                <Button asChild className="w-full">
-                  <a href="http://bpp.piwet.pulawy.pl/" target="_blank" rel="noopener noreferrer">
-                    Odwiedź system BPP PIWet
-                    <ExternalLink className="w-4 h-4 ml-2" />
-                  </a>
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
+          <ul className="mb-20 grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
+            {UCZELNIE.map((k) => (
+              <Pozycja key={k.nazwa} klient={k} />
+            ))}
+            <li className="mb-9 max-w-none border-[3px] border-[var(--pomarancz)] px-5 pb-6 pt-5 md:col-span-full xl:-mx-6 xl:px-[21px]">
+              <p>
+                <strong>Instalacja federacyjna:</strong> trzy uczelnie, jeden system BPP.{" "}
+                <Link href="/mozliwosci#federacje" className="odsylacz">
+                  Jak działa federacja
+                </Link>
+              </p>
+              <ul className="mt-6 grid gap-x-10 gap-y-9 lg:grid-cols-3">
+                {FEDERACJA.map((k) => (
+                  <li key={k.nazwa} className="flex flex-col items-start justify-between gap-6">
+                    <Naglowek klient={k} />
+                    <Odwiedz klient={k} />
+                  </li>
+                ))}
+              </ul>
+            </li>
+            {INSTYTUTY.map((k) => (
+              <Pozycja key={k.nazwa} klient={k} />
+            ))}
+          </ul>
 
           {/* Informacja o wdrożeniach */}
           <div className="mb-12">
-            <Card className="border-amber-200 bg-amber-50 card-hover animate-fade-in">
+            <Card className="border-t-0 bg-secondary px-6">
               <CardHeader>
                 <div className="flex items-center gap-3">
                   <Info className="h-6 w-6 text-amber-600" />
-                  <CardTitle className="text-amber-900">Informacja o wdrożeniach</CardTitle>
+                  <CardTitle>Informacja o wdrożeniach</CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
-                <p className="text-amber-800">
+                <p>
                   Część naszych Klientów korzysta z oprogramowania za VPN lub w sieciach wewnętrznych, co uniemożliwia
                   publiczne prezentowanie pełnej listy wszystkich wdrożeń.
                 </p>
@@ -244,22 +125,22 @@ export default function WdrozeniaPage() {
           </div>
 
           {/* Statystyki */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 animate-stagger">
-            <div className="text-center bg-card p-6 rounded-lg border card-hover">
-              <div className="text-3xl font-bold text-amber-600 mb-2">7+</div>
-              <div className="text-sm text-gray-600">Aktywnych wdrożeń</div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+            <div className="border-t-[9px] border-[var(--pomarancz)] pt-4">
+              <div className="mb-2 text-5xl font-[760] leading-none">7+</div>
+              <div className="text-sm text-muted-foreground">Aktywnych wdrożeń</div>
             </div>
-            <div className="text-center bg-card p-6 rounded-lg border card-hover">
-              <div className="text-3xl font-bold text-amber-600 mb-2">4+</div>
-              <div className="text-sm text-gray-600">Rodzaje instytucji</div>
+            <div className="border-t-[9px] border-[var(--pomarancz)] pt-4">
+              <div className="mb-2 text-5xl font-[760] leading-none">4+</div>
+              <div className="text-sm text-muted-foreground">Rodzaje instytucji</div>
             </div>
-            <div className="text-center bg-card p-6 rounded-lg border card-hover">
-              <div className="text-3xl font-bold text-amber-600 mb-2">{ROK_STARTU}</div>
-              <div className="text-sm text-gray-600">Rozwijany od roku</div>
+            <div className="border-t-[9px] border-[var(--pomarancz)] pt-4">
+              <div className="mb-2 text-5xl font-[760] leading-none">{ROK_STARTU}</div>
+              <div className="text-sm text-muted-foreground">Rozwijany od roku</div>
             </div>
-            <div className="text-center bg-card p-6 rounded-lg border card-hover">
-              <div className="text-3xl font-bold text-amber-600 mb-2">MIT</div>
-              <div className="text-sm text-gray-600">Licencja open source, bez opłat licencyjnych</div>
+            <div className="border-t-[9px] border-[var(--pomarancz)] pt-4">
+              <div className="mb-2 text-5xl font-[760] leading-none">MIT</div>
+              <div className="text-sm text-muted-foreground">Licencja open source, bez opłat licencyjnych</div>
             </div>
           </div>
         </div>

@@ -4,18 +4,19 @@ import { BookingLink } from "@/components/booking-link"
 import { trackEvent } from "@/components/site-events"
 import type React from "react"
 import { Navigation } from "@/components/navigation"
+import { Zakladki } from "@/components/zakladki"
 import { Footer } from "@/components/footer"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Checkbox } from "@/components/ui/checkbox"
+import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
-import { Users, Building, Mail, CheckCircle, Calendar } from "lucide-react"
+import { Mail, Calendar } from "lucide-react"
 import { COMPANY, COMPANY_LINE } from "@/lib/company"
 
 const INSTITUTION_TYPES: Record<string, string> = {
@@ -23,7 +24,7 @@ const INSTITUTION_TYPES: Record<string, string> = {
   institute: "Instytut",
   research: "Placówka badawczo-naukowa",
   "other-evaluated": "Inny (podlegający ewaluacji)",
-  "other-not-evaluated": "Inny (nie podlegający ewaluacji)",
+  "other-not-evaluated": "Inny (niepodlegający ewaluacji)",
 }
 
 export default function DemoPage() {
@@ -80,50 +81,25 @@ export default function DemoPage() {
       <Navigation />
 
       <main className="flex-1">
-        <div className="container mx-auto px-4 py-12">
-          <div className="mb-12 text-center">
-            <Badge variant="secondary" className="mb-4">
-              Serwis demo
-            </Badge>
-            <h1 className="text-4xl font-bold mb-6">Zamów serwis demo</h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
+        <div className="container pb-24">
+          <div className="pas">
+            <h1>Zamów serwis demo</h1>
+            <p>
               Przygotujemy dla Waszej instytucji serwis demonstracyjny BPP, na którym przetestujecie system na
               własnych przykładach.
             </p>
+            <p>
+              Nie chcesz czekać? Możesz też sam postawić sobie serwis demo:{" "}
+              <a href="#samodzielnie">pobierz gotową maszynę wirtualną</a>.
+            </p>
           </div>
+          <Zakladki />
 
-          <div className="mx-auto mb-16 max-w-3xl space-y-8">
-            <div>
-              <Card className="border-amber-200 bg-amber-50 animate-fade-in">
+          <div className="mb-16 grid items-start gap-x-14 gap-y-10 lg:grid-cols-[8fr_4fr]">
+            <div id="zamow">
+              <Card>
                 <CardHeader>
-                  <CheckCircle className="h-10 w-10 text-amber-600 mb-3" />
-                  <CardTitle className="text-2xl text-amber-900">Planujesz wdrożenie?</CardTitle>
-                  <CardDescription className="text-amber-800">
-                    Demo pokazuje, jak działa system. Do wyceny wdrożenia potrzebujemy kilku informacji o Waszej
-                    instytucji.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4 text-sm text-amber-900">
-                  <p>
-                    Kwestionariusz wdrożeniowy zbiera je w jednym miejscu: gdzie ma działać serwer, jak logują się
-                    użytkownicy, skąd przenosimy dane, połączenie z PBN, termin i tryb zakupu. Wypełnienie zajmuje
-                    kilka minut, a odpowiedzi wysyłasz e-mailem albo zapisujesz w pliku.
-                  </p>
-                  <Link
-                    href="/kwestionariusz"
-                    className="inline-flex items-center rounded-md bg-amber-600 px-4 py-2 font-medium text-white hover:bg-amber-700"
-                  >
-                    Wypełnij kwestionariusz wdrożeniowy
-                  </Link>
-                </CardContent>
-              </Card>
-            </div>
-
-            <div>
-              <Card className="animate-fade-in">
-                <CardHeader>
-                  <Building className="h-10 w-10 text-primary mb-3" />
-                  <CardTitle className="text-2xl">Dedykowany serwis demo</CardTitle>
+                  <CardTitle>Dedykowany serwis demo</CardTitle>
                   <CardDescription>Zamów serwis demo dostosowany do Twojej uczelni</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -131,7 +107,7 @@ export default function DemoPage() {
                     {/* ... existing form fields ... */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <Label htmlFor="name">Imię i nazwisko *</Label>
+                        <Label htmlFor="name" className="mb-2">Imię i nazwisko *</Label>
                         <Input
                           id="name"
                           value={formData.name}
@@ -140,7 +116,7 @@ export default function DemoPage() {
                         />
                       </div>
                       <div>
-                        <Label htmlFor="email">E-mail *</Label>
+                        <Label htmlFor="email" className="mb-2">E-mail *</Label>
                         <Input
                           id="email"
                           type="email"
@@ -152,7 +128,7 @@ export default function DemoPage() {
                     </div>
 
                     <div>
-                      <Label htmlFor="institution">Nazwa uczelni/instytucji *</Label>
+                      <Label htmlFor="institution" className="mb-2">Nazwa uczelni/instytucji *</Label>
                       <Input
                         id="institution"
                         value={formData.institution}
@@ -163,7 +139,7 @@ export default function DemoPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <Label htmlFor="position">Stanowisko</Label>
+                        <Label htmlFor="position" className="mb-2">Stanowisko</Label>
                         <Input
                           id="position"
                           value={formData.position}
@@ -171,7 +147,7 @@ export default function DemoPage() {
                         />
                       </div>
                       <div>
-                        <Label htmlFor="phone">Telefon</Label>
+                        <Label htmlFor="phone" className="mb-2">Telefon</Label>
                         <Input
                           id="phone"
                           value={formData.phone}
@@ -181,9 +157,9 @@ export default function DemoPage() {
                     </div>
 
                     <div>
-                      <Label htmlFor="institutionType">Typ instytucji</Label>
+                      <Label htmlFor="institutionType" className="mb-2">Typ instytucji</Label>
                       <Select onValueChange={(value) => handleInputChange("institutionType", value)}>
-                        <SelectTrigger>
+                        <SelectTrigger id="institutionType" className="w-full">
                           <SelectValue placeholder="Wybierz typ" />
                         </SelectTrigger>
                         <SelectContent>
@@ -191,13 +167,13 @@ export default function DemoPage() {
                           <SelectItem value="institute">Instytut</SelectItem>
                           <SelectItem value="research">Placówka badawczo-naukowa</SelectItem>
                           <SelectItem value="other-evaluated">Inny (podlegający ewaluacji)</SelectItem>
-                          <SelectItem value="other-not-evaluated">Inny (nie podlegający ewaluacji)</SelectItem>
+                          <SelectItem value="other-not-evaluated">Inny (niepodlegający ewaluacji)</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
 
                     <div>
-                      <Label htmlFor="plannedDeploymentDate">Planowany termin wdrożenia</Label>
+                      <Label htmlFor="plannedDeploymentDate" className="mb-2">Planowany termin wdrożenia</Label>
                       <Input
                         id="plannedDeploymentDate"
                         type="date"
@@ -207,7 +183,7 @@ export default function DemoPage() {
                     </div>
 
                     <div>
-                      <Label htmlFor="description">Dodatkowe informacje</Label>
+                      <Label htmlFor="description" className="mb-2">Dodatkowe informacje</Label>
                       <Textarea
                         id="description"
                         placeholder="Opisz swoje potrzeby, obecny system, planowany termin wdrożenia..."
@@ -271,7 +247,7 @@ export default function DemoPage() {
 
                     <div aria-live="polite">
                       {sent && (
-                        <p className="rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-800">
+                        <p className="border border-green-200 bg-green-50 p-3 text-sm text-green-800">
                           Otworzyliśmy Twój program pocztowy z gotową wiadomością. Wyślij ją, a skontaktujemy się z Państwem.
                           Jeśli program się nie otworzył, napisz na{" "}
                           <a href={`mailto:${COMPANY.email}`} className="underline">
@@ -282,7 +258,7 @@ export default function DemoPage() {
                       )}
                     </div>
 
-                    <div className="rounded-lg border bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
+                    <div className="border p-4 text-xs text-muted-foreground">
                       <p className="font-medium text-foreground">Informacja o danych osobowych</p>
                       <p className="mt-1">
                         Formularz nic nie wysyła sam: przygotowuje wiadomość w Twoim programie pocztowym. Administratorem
@@ -303,16 +279,81 @@ export default function DemoPage() {
                 </CardContent>
               </Card>
             </div>
+
+            <div className="bg-secondary p-6">
+              <Card className="border-t-0 !p-0">
+                <CardHeader>
+                  <CardTitle>Planujesz wdrożenie?</CardTitle>
+                  <CardDescription>
+                    Demo pokazuje, jak działa system. Do wyceny wdrożenia potrzebujemy kilku informacji o Waszej
+                    instytucji.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p>
+                    Kwestionariusz wdrożeniowy zbiera je w jednym miejscu: gdzie ma działać serwer, jak logują się
+                    użytkownicy, skąd przenosimy dane, połączenie z PBN, termin i tryb zakupu. Wypełnienie zajmuje
+                    kilka minut, a odpowiedzi wysyłasz e-mailem albo zapisujesz w pliku.
+                  </p>
+                  <Link
+                    href="/kwestionariusz" className="inline-flex min-h-12 items-center border-2 border-foreground bg-foreground px-5 py-2.5 font-semibold text-white hover:bg-[#4a240d]"
+                  >
+                    Wypełnij kwestionariusz wdrożeniowy
+                  </Link>
+                </CardContent>
+              </Card>
+            </div>
           </div>
 
-          <div className="bg-muted/50 rounded-lg p-8 text-center">
-            <Users className="h-12 w-12 text-primary mx-auto mb-4" />
-            <h2 className="text-2xl font-bold mb-4">Potrzebujesz więcej informacji?</h2>
-            <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
+          <section id="samodzielnie" className="uklad mb-24 border-t border-border pt-16">
+            <div>
+              <h2>Postaw demo samodzielnie</h2>
+              <p>
+                Pobierz gotową maszynę wirtualną z BPP i danymi demo. Importujesz jeden plik, uruchamiasz i po kilku
+                minutach otwierasz BPP w przeglądarce, bez umawiania się z nami.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button asChild size="lg" className="h-auto whitespace-normal">
+                  <a href="https://github.com/iplweb/bpp-vm/releases/download/v0.2.0/bpp-vm-0.2.0.ova">
+                    Pobierz maszynę wirtualną (ok. 1,7 GB)
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <Link href="/zrodla?os=virtualbox">Instrukcja krok po kroku</Link>
+                </Button>
+              </div>
+            </div>
+            <div>
+              <Image
+                src="/images/bpp-virtualbox-firefox.webp"
+                alt="Okno VirtualBoxa z konsolą maszyny wirtualnej BPP, a obok przeglądarka z BPP wypełnionym danymi demo"
+                width={2020}
+                height={902}
+                sizes="(max-width: 1024px) 100vw, 760px"
+                className="h-auto w-full border"
+              />
+              <ul className="kwadraty mt-5">
+                <li>VirtualBox, VMware albo Proxmox, na komputerze z procesorem Intel lub AMD (nie na Macu z procesorem Apple)</li>
+                <li>4 GB pamięci i 2 rdzenie dla maszyny, ok. 15 GB miejsca na dysku</li>
+                <li>
+                  Masz Windows? Wygodniejszy będzie{" "}
+                  <Link href="/zrodla?os=windows" className="odsylacz">
+                    instalator BPP dla Windows
+                  </Link>
+                  , bez maszyny wirtualnej
+                </li>
+                <li>Do testów, szkoleń i pokazów, nie do pracy z prawdziwą bibliografią</li>
+              </ul>
+            </div>
+          </section>
+
+          <div className="pasmo">
+            <h2 className="mb-4">Potrzebujesz więcej informacji?</h2>
+            <p className="text-muted-foreground mb-6 max-w-2xl">
               Skontaktuj się z nami, aby omówić szczegóły wdrożenia lub uzyskać pomoc w testowaniu systemu. Rozmowa
               jest bezpłatna.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4">
               <Button asChild size="lg">
                 <Link href="/kontakt">Skontaktuj się z nami</Link>
               </Button>

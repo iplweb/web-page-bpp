@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { kategorie } from "./content"
 import type { Nowosc } from "./content"
@@ -11,23 +11,22 @@ const ids = kategorie.map((k) => k.id)
 
 function NowoscBox({ nowosc }: { nowosc: Nowosc }) {
   return (
-    <div className="mb-4 rounded-lg border border-primary/30 bg-primary/5 p-4">
-      <h4 className="mb-1 font-semibold">{nowosc.title}</h4>
-      <p className="text-sm text-muted-foreground text-pretty">{nowosc.description}</p>
+    <div className="mb-5 bg-secondary px-6 py-5">
+      <h4 className="mb-1.5 text-lg font-bold leading-tight">{nowosc.title}</h4>
+      <p className="text-pretty">{nowosc.description}</p>
       {nowosc.technologia && (
-        <p className="mt-2 text-sm text-pretty">
+        <p className="mt-2 text-pretty">
           <span className="font-medium">Technologia: </span>
-          <span className="text-muted-foreground">{nowosc.technologia}</span>
+          {nowosc.technologia}
         </p>
       )}
-      {nowosc.uwagi && <p className="mt-2 text-sm text-muted-foreground text-pretty">{nowosc.uwagi}</p>}
+      {nowosc.uwagi && <p className="mt-2 text-pretty">{nowosc.uwagi}</p>}
       {nowosc.href && (
         <Link
           href={nowosc.href}
-          className="group mt-3 inline-flex items-center text-sm font-medium text-primary hover:underline"
+          className="odsylacz mt-3 inline-block"
         >
           {nowosc.linkLabel ?? "Więcej"}
-          <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
       )}
     </div>
@@ -69,48 +68,46 @@ export function FeatureAccordion() {
 
   return (
     <div>
-      <div className="mb-3 flex justify-end">
-        <button
+      <div className="mb-5 flex justify-end">
+        <Button
           type="button"
+          size="lg"
+          variant="outline"
           onClick={() => setOpen(allOpen ? [] : ids)}
-          className="text-sm font-medium text-primary hover:underline"
         >
           {allOpen ? "Zwiń wszystkie" : "Rozwiń wszystkie"}
-        </button>
+        </Button>
       </div>
-      <Accordion type="multiple" value={open} onValueChange={setOpen} className="rounded-lg border bg-card">
+      <Accordion type="multiple" value={open} onValueChange={setOpen} className="border-y">
         {kategorie.map((kategoria) => (
-          <AccordionItem key={kategoria.id} value={kategoria.id} id={kategoria.id} className="group/item scroll-mt-24 border-l-[3px] border-l-transparent px-4 transition-colors hover:border-l-primary hover:bg-primary/[0.03] sm:px-6">
-            <AccordionTrigger className="hover:no-underline [&_.kat-tytul]:transition-colors hover:[&_.kat-tytul]:text-primary">
-              <span className="flex items-start gap-4">
-                <kategoria.icon className="mt-0.5 h-8 w-8 shrink-0 text-primary" aria-hidden />
-                <span>
-                  <span className="kat-tytul block text-lg font-semibold">{kategoria.title}</span>
-                  <span className="mt-0.5 block text-sm font-normal text-muted-foreground">
-                    {kategoria.description}
-                  </span>
+          <AccordionItem key={kategoria.id} value={kategoria.id} id={kategoria.id} className="scroll-mt-6">
+            <AccordionTrigger className="group/kat items-baseline py-6 text-base font-normal hover:no-underline">
+              <span className="uklad flex-1 !gap-y-1.5">
+                <span className="text-[1.5625rem] font-bold leading-tight decoration-[var(--pomarancz)] decoration-[3px] underline-offset-[6px] [font-stretch:88%] group-hover/kat:underline">
+                  {kategoria.title}
                 </span>
+                <span>{kategoria.description}</span>
               </span>
             </AccordionTrigger>
-            <AccordionContent className="pl-0 sm:pl-12">
+            <AccordionContent className="pb-9 text-base">
+              <div className="uklad">
+              <div className="lg:col-start-2 lg:pr-20">
               {kategoria.nowosci?.map((n) => <NowoscBox key={n.title} nowosc={n} />)}
-              <ul className="space-y-2">
+              <ul className="kwadraty">
                 {kategoria.details.map((detail) => (
-                  <li key={detail} className="flex items-start text-sm text-muted-foreground">
-                    <span className="mr-2 text-primary">•</span>
-                    {detail}
-                  </li>
+                  <li key={detail}>{detail}</li>
                 ))}
               </ul>
               {kategoria.link && (
                 <Link
                   href={kategoria.link.href}
-                  className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
+                  className="odsylacz mt-4 inline-block"
                 >
                   {kategoria.link.label}
-                  <ArrowRight className="h-4 w-4" aria-hidden />
                 </Link>
               )}
+              </div>
+              </div>
             </AccordionContent>
           </AccordionItem>
         ))}

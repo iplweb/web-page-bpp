@@ -1,4 +1,5 @@
 import {
+  Archive,
   BarChart3,
   BookOpen,
   Database,
@@ -170,6 +171,35 @@ export const kategorie: Kategoria[] = [
     ],
   },
   {
+    id: "dspace",
+    icon: Archive,
+    title: "Współpraca z repozytorium DSpace",
+    description: "BPP i repozytorium uczelni uzupełniają się: każde robi to, w czym jest lepsze",
+    nowosci: [
+      {
+        title: "Bibliografia czy repozytorium? Jedno i drugie",
+        description:
+          "Ich funkcje są zbliżone tylko teoretycznie. Repozytorium lepiej przechowuje i udostępnia pełne teksty, daje im trwałe adresy i widoczność w otwartym dostępie. BPP lepiej radzi sobie ze sprawozdawczością: punkty i sloty, dyscypliny, oświadczenia, PBN, raporty dla władz uczelni. Opis pracy wpisujesz raz, w BPP, a do repozytorium trafia sam.",
+        href: "https://iplweb.github.io/bpp/redaktor/eksportowanie-do-dspace/",
+        linkLabel: "Eksportowanie do DSpace w dokumentacji",
+      },
+    ],
+    details: [
+      "Wysyłanie prac do DSpace w wersjach 7–10: pojedynczo albo do 2000 naraz w tle",
+      "Razem z opisem trafiają tam jawne pliki z pełnym tekstem",
+      "Kolekcja dobierana według rodzaju pracy, pola opisu według ustawień uczelni",
+      "Ponowna wysyłka poprawia rekord w repozytorium, zamiast tworzyć drugi",
+      "Praca przeniesiona do kosza w BPP jest wycofywana z repozytorium",
+      "Import prac z DSpace do BPP",
+      "Odnośniki do repozytorium na stronach prac, także tych dodanych tam bez udziału BPP",
+      "W instalacji federacyjnej każda uczelnia ma własne repozytorium i ustawienia",
+    ],
+    link: {
+      href: "https://iplweb.github.io/bpp/administrator/integracja-dspace/",
+      label: "Integracja z DSpace: konfiguracja",
+    },
+  },
+  {
     id: "sztuczna-inteligencja",
     icon: Sparkles,
     title: "Sztuczna inteligencja",
@@ -202,8 +232,18 @@ export const kategorie: Kategoria[] = [
     icon: Network,
     title: "Federacje i wiele instytucji",
     description: "Jedna instalacja dla wielu jednostek i uczelni",
+    nowosci: [
+      {
+        title: "Wspólny system, wspólne koszty",
+        description:
+          "Zamiast kilku serwerów, wdrożeń i umów na opiekę jest jeden system, a koszty dzielicie między siebie. To dobre rozwiązanie dla uczelni, które rozsądnie gospodarują swoim budżetem i wolą wydać go na naukę i kształcenie niż na kilka kopii tego samego oprogramowania.",
+        href: "https://iplweb.github.io/bpp-deploy/konfiguracja/multi-host/",
+        linkLabel: "Instalacja dla wielu uczelni w dokumentacji",
+      },
+    ],
     details: [
       "Obsługa wielu instytucji na jednej instalacji oprogramowania",
+      "Każda uczelnia ma własny adres, logo i osobne połączenie z PBN",
       "Wspólna infrastruktura przy zachowaniu odrębności danych",
       "Niższe koszty utrzymania dla grup instytucji",
     ],

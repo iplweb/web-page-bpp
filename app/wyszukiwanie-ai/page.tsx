@@ -1,39 +1,20 @@
 import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
-import { Bot, Coins, MessageSquare, Search, ShieldCheck, SlidersHorizontal, Sparkles, UserCheck } from "lucide-react"
+import { Coins, ShieldCheck, SlidersHorizontal, UserCheck } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
+import { Galeria, type Zrzut } from "@/components/galeria"
 import { Navigation } from "@/components/navigation"
+import { Zakladki } from "@/components/zakladki"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
 export const metadata: Metadata = withSeo("/wyszukiwanie-ai", {
   title: "Wyszukiwanie AI własnymi słowami - Bibliografia Publikacji Pracowników",
   description:
     "Zadaj pytanie po polsku, a BPP zamieni je na zapytanie do bazy i pokaże listę prac, ranking autorów albo tabelę. Przykłady pytań i odpowiedzi, zasada działania, dane i koszty.",
 })
-
-const steps = [
-  {
-    icon: MessageSquare,
-    title: "Piszesz pytanie",
-    description: "Zwykłym zdaniem, po polsku lub po angielsku. Literówki nie przeszkadzają.",
-  },
-  {
-    icon: Sparkles,
-    title: "Model układa zapytanie",
-    description:
-      "Model językowy zamienia pytanie na zapytanie do bazy. BPP sprawdza je i próbnie wykonuje, a błędne odsyła do poprawy.",
-  },
-  {
-    icon: Search,
-    title: "BPP szuka",
-    description:
-      "Wyniki pochodzą wprost z Twojej bazy, nie od modelu. Zapytanie widać nad nimi: możesz je poprawić, a wyniki pobrać.",
-  },
-]
 
 const questions = [
   {
@@ -60,38 +41,36 @@ const questions = [
   },
 ]
 
-const answers = [
+const ODPOWIEDZI: Zrzut[] = [
   {
-    question: "prace Billewicza po angielsku za co najmniej 100 punktow od 2022",
-    text: "Lista prac. Nazwisko, język, punkty i lata trafiły do zapytania, które widać w polu nad wynikami. Wyniki pobierzesz jako CSV, XLSX, HTML lub DOCX.",
+    id: "lista",
+    nazwa: "Lista prac",
+    pytanie: "prace Billewicza po angielsku za co najmniej 100 punktow od 2022",
+    opis: "Nazwisko, język, punkty i lata trafiły do zapytania, które widać w polu nad wynikami.",
     src: "/images/wyszukiwanie-ai/lista.webp",
     width: 1600,
     height: 1207,
     alt: "Wyniki wyszukiwania: zapytanie z nazwiskiem Billewicz, językiem angielskim, progiem 100 punktów i rokiem od 2022, pod nim dwie znalezione prace",
   },
   {
-    question: "ile prac miał każdy wydział w latach 2021–2024, rok po roku",
-    text: "Tabela krzyżowa: wydziały w wierszach, lata w kolumnach. Wiersze, kolumny i to, co liczone, zmienisz z listy, bez zadawania pytania od nowa.",
-    src: "/images/wyszukiwanie-ai/tabela.webp",
-    width: 1600,
-    height: 1613,
-    alt: "Tabela krzyżowa z liczbą prac czterech wydziałów w latach 2021–2024 i sumami",
-  },
-  {
-    question: "najlepsi autorzy Wydziału Prawa i Sejmikowania w latach 2022–2024",
-    text: "Ranking autorów według punktów. Nad wynikami BPP pisze, jak zrozumiał pytanie: jaka kolejność, jakie lata i który wydział.",
+    id: "ranking",
+    nazwa: "Ranking autorów",
+    pytanie: "najlepsi autorzy Wydziału Prawa i Sejmikowania w latach 2022–2024",
+    opis: "Ranking autorów według punktów. Nad wynikami BPP pisze, jak zrozumiał pytanie: jaka kolejność, jakie lata i który wydział.",
     src: "/images/wyszukiwanie-ai/ranking.webp",
     width: 1600,
     height: 976,
     alt: "Ranking autorów Wydziału Prawa i Sejmikowania za lata 2022–2024, od najwyższej sumy punktów",
   },
   {
-    question: "która praca jest najciekawsza",
-    text: "Tego z bazy nie da się odczytać. BPP nie zgaduje, tylko mówi dlaczego i podpowiada, o co zapytać.",
-    src: "/images/wyszukiwanie-ai/odmowa.webp",
+    id: "tabela",
+    nazwa: "Tabela krzyżowa",
+    pytanie: "ile prac miał każdy wydział w latach 2021–2024, rok po roku",
+    opis: "Wydziały w wierszach, lata w kolumnach. Wiersze, kolumny i to, co liczone, zmienisz z listy, bez zadawania pytania od nowa.",
+    src: "/images/wyszukiwanie-ai/tabela-wynik.webp",
     width: 1600,
-    height: 260,
-    alt: "Komunikat: pytanie jest ocenne i nieostre, można wyszukać prace według liczby cytowań, punktacji lub tematu",
+    height: 740,
+    alt: "Tabela krzyżowa z liczbą prac czterech wydziałów w latach 2021–2024 i sumami",
   },
 ]
 
@@ -127,103 +106,133 @@ export default function WyszukiwanieAiPage() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">
-        <div className="container mx-auto max-w-5xl px-4 py-12">
-          <div className="mb-12 text-center">
-            <h1 className="mb-6 text-4xl font-bold text-balance">Wyszukiwanie AI: pytaj własnymi słowami</h1>
-            <p className="mx-auto max-w-3xl text-xl text-muted-foreground text-pretty">
+        <div className="container pb-24">
+          <div className="pas">
+            <h1>Wyszukiwanie AI: pytaj własnymi słowami</h1>
+            <p>
               Napisz, czego szukasz, zwykłym zdaniem. BPP zamieni je na zapytanie do bazy i pokaże listę prac, ranking
               autorów albo tabelę.
             </p>
           </div>
 
-          <figure className="mb-16">
-            <Image
-              src="/images/wyszukiwanie-ai/formularz.webp"
-              alt="Formularz wyszukiwania: przykłady pytań do kliknięcia, a pod nimi pole z pytaniem o prace Billewicza po angielsku"
-              width={1600}
-              height={903}
-              priority
-              sizes="(max-width: 1024px) 100vw, 992px"
-              className="h-auto w-full rounded-lg border shadow-sm"
-            />
-            <figcaption className="mt-3 text-center text-sm text-muted-foreground">
-              Przykład można kliknąć, a potem wpisać własne nazwisko, jednostkę i lata
-            </figcaption>
-          </figure>
+          <Zakladki />
 
-          <section id="jak-dziala" className="mb-16 scroll-mt-24">
-            <h2 className="mb-6 text-3xl font-bold text-balance">Jak to działa</h2>
-            <ol className="grid gap-6 md:grid-cols-3">
-              {steps.map((step, index) => (
-                <li key={step.title}>
-                  <Card className="h-full">
-                    <CardHeader>
-                      <step.icon className="mb-2 h-10 w-10 text-primary" aria-hidden />
-                      <CardTitle>
-                        {index + 1}. {step.title}
-                      </CardTitle>
-                      <CardDescription>{step.description}</CardDescription>
-                    </CardHeader>
-                  </Card>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 text-muted-foreground text-pretty">
-              Wyszukiwanie obejmuje opisy publikacji i autorów; tematu szuka w tytułach i słowach kluczowych. Nie
-              przeszukuje treści plików PDF i niczego w bazie nie zmienia.
-            </p>
-          </section>
-
-          <section id="pytania" className="mb-16 scroll-mt-24">
-            <h2 className="mb-6 text-3xl font-bold text-balance">O co można zapytać</h2>
-            <div className="grid gap-6 md:grid-cols-2">
-              {questions.map((group) => (
-                <Card key={group.title}>
-                  <CardHeader>
-                    <CardTitle>{group.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2 text-sm text-muted-foreground">
+          <section id="pytanie" className="uklad mb-24">
+            {/* Dawny adres tej sekcji. */}
+            <span id="pytania" className="absolute" />
+            <div>
+              <p aria-hidden="true" className="krok">1</p>
+              <h2 className="mt-4">Wpisz pytanie własnymi słowami</h2>
+              <p>Zwykłym zdaniem, po polsku lub po angielsku. Literówki nie przeszkadzają.</p>
+            </div>
+            <div>
+              <div className="border-2 border-foreground bg-white p-5 sm:p-7">
+                <p className="text-sm font-semibold">Zadaj pytanie po polsku:</p>
+                <p className="mt-2 text-2xl font-semibold leading-snug">
+                  prace Billewicza po angielsku za co najmniej 100 punktow od 2022
+                </p>
+              </div>
+              <h3 className="mt-10">O co można zapytać</h3>
+              <div className="mt-4 grid gap-x-12 gap-y-7 sm:grid-cols-2">
+                {questions.map((group) => (
+                  <div key={group.title}>
+                    <h4 className="font-bold">{group.title}</h4>
+                    <ul className="kwadraty">
                       {group.items.map((item) => (
                         <li key={item}>„{item}”</li>
                       ))}
                     </ul>
-                  </CardContent>
-                </Card>
-              ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </section>
 
-          <section id="odpowiedzi" className="mb-16 scroll-mt-24">
-            <h2 className="mb-6 text-3xl font-bold text-balance">Cztery pytania i odpowiedzi</h2>
-            <div className="space-y-12">
-              {answers.map((answer) => (
-                <article key={answer.src}>
-                  <h3 className="mb-2 text-xl font-semibold text-balance">„{answer.question}”</h3>
-                  <p className="mb-4 text-muted-foreground text-pretty">{answer.text}</p>
-                  <Image
-                    src={answer.src}
-                    alt={answer.alt}
-                    width={answer.width}
-                    height={answer.height}
-                    sizes="(max-width: 1024px) 100vw, 992px"
-                    className="h-auto w-full rounded-lg border shadow-sm"
-                  />
-                </article>
-              ))}
+          <section id="zapytanie" className="pasmo">
+            {/* Dawny adres tej sekcji. */}
+            <span id="jak-dziala" className="absolute" />
+            <div className="uklad">
+              <div>
+                <p aria-hidden="true" className="krok">2</p>
+                <h2 className="mt-4">BPP zamieni je na zapytanie do bazy</h2>
+                <p>
+                  Model językowy zapisuje pytanie w języku DjangoQL. BPP sprawdza zapytanie i próbnie je wykonuje, a błędne
+                  odsyła do poprawy.
+                </p>
+              </div>
+              <div>
+                <pre className="overflow-x-auto bg-foreground p-5 font-mono text-[1.0625rem] leading-relaxed text-white sm:p-7">
+                  <code>{`autorzy.autor.nazwisko ~ "Billewicz"
+and jezyk.nazwa = "angielski"
+and punkty_kbn >= 100
+and rok >= 2022`}</code>
+                </pre>
+                <dl className="mt-8 grid gap-x-12 gap-y-7 sm:grid-cols-2">
+                  <div>
+                    <dt className="font-bold">Pytanie o najlepszych autorów</dt>
+                    <dd className="mt-1">BPP otworzy gotowy ranking autorów, z latami i wydziałem z pytania.</dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold">Pytanie „ile”</dt>
+                    <dd className="mt-1">BPP ułoży tabelę krzyżową, np. wydziały i lata.</dd>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <dt className="font-bold">Pytanie, na które baza nie odpowie</dt>
+                    <dd className="mt-1">
+                      Na „która praca jest najciekawsza” BPP nie zgaduje, tylko mówi dlaczego i podpowiada, o co zapytać:
+                      <span className="mt-3 block border-l-[6px] border-[#a5160c] bg-white px-5 py-4">
+                        Pytanie jest ocenne i nieostre — nie ma obiektywnego kryterium określającego, która praca jest
+                        „najciekawsza”. Można natomiast wyszukać prace według konkretnych kryteriów, np. liczby cytowań,
+                        punktacji lub tematu.
+                      </span>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
             </div>
-            <p className="mt-6 text-center text-sm text-muted-foreground">
-              Prawdziwe odpowiedzi systemu na bazie demonstracyjnej. Osoby i prace są zmyślone.
+          </section>
+
+          <section id="wynik" className="mb-24">
+            {/* Dawny adres tej sekcji. */}
+            <span id="odpowiedzi" className="absolute" />
+            <p aria-hidden="true" className="krok">3</p>
+            <h2 className="mt-4">BPP pokaże wynik z Twojej bazy</h2>
+            <p className="mb-10">
+              Wyniki pochodzą wprost z bazy, nie od modelu. Poniżej prawdziwe odpowiedzi systemu na bazie demonstracyjnej;
+              osoby i prace są zmyślone.
             </p>
+            <Galeria zrzuty={ODPOWIEDZI} etykieta="Rodzaje odpowiedzi" />
           </section>
 
-          <section id="dane-i-koszty" className="mb-16 scroll-mt-24">
-            <h2 className="mb-6 text-3xl font-bold text-balance">Dostęp, dane i koszty</h2>
+          <section id="poprawki" className="uklad mb-24 border-t border-border pt-14">
+            <div>
+              <p aria-hidden="true" className="krok">4</p>
+              <h2 className="mt-4">Popraw zapytanie, pobierz wyniki</h2>
+            </div>
+            <ul className="kwadraty text-lg">
+              <li>Zapytanie widać nad wynikami: możesz je poprawić i uruchomić jeszcze raz.</li>
+              <li>Wyniki pobierzesz jako CSV, XLSX, HTML lub DOCX.</li>
+              <li>Tematu BPP szuka w tytułach i słowach kluczowych. Nie przeszukuje treści plików PDF.</li>
+              <li>Wyszukiwanie niczego w bazie nie zmienia.</li>
+              <li>
+                <a
+                  href="https://iplweb.github.io/bpp/uzytkownik/wyszukiwanie-precyzyjne/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="odsylacz"
+                >
+                  Wyszukiwanie precyzyjne w dokumentacji
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section id="dane-i-koszty" className="mb-16">
+            <h2 className="mb-6">Dostęp, dane i koszty</h2>
             <div className="grid gap-6 md:grid-cols-2">
               {facts.map((fact) => (
                 <Card key={fact.title}>
                   <CardHeader>
-                    <fact.icon className="mb-2 h-10 w-10 text-primary" aria-hidden />
                     <CardTitle>{fact.title}</CardTitle>
                     <CardDescription>{fact.description}</CardDescription>
                   </CardHeader>
@@ -236,8 +245,7 @@ export default function WyszukiwanieAiPage() {
             </p>
           </section>
 
-          <section className="mb-12 flex gap-4 rounded-lg border border-primary/30 bg-primary/5 p-6">
-            <Bot className="mt-1 h-8 w-8 shrink-0 text-primary" aria-hidden />
+          <section className="mb-12 flex gap-4 bg-secondary p-6">
             <div>
               <h2 className="mb-2 text-xl font-bold">Masz już asystenta AI?</h2>
               <p className="mb-3 text-muted-foreground text-pretty">
@@ -250,7 +258,7 @@ export default function WyszukiwanieAiPage() {
             </div>
           </section>
 
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
               <BookingLink>Umów rozmowę</BookingLink>
             </Button>

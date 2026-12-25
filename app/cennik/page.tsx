@@ -5,14 +5,13 @@ import Image from "next/image"
 import Link from "next/link"
 import { Check, FileDown, Phone, X } from "lucide-react"
 import { Navigation } from "@/components/navigation"
+import { Zakladki } from "@/components/zakladki"
 import { Footer } from "@/components/footer"
 import { COMPANY, COMPANY_LINE } from "@/lib/company"
 import { ExitPopup } from "./exit-popup"
 import { BookingLink } from "@/components/booking-link"
 import { KosztCalkowity } from "@/components/koszt-calkowity"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card"
 
 // Non-linear slider: every 1 000 zł up to 90 000, then every 5 000 up to 300 000.
 // On a linear scale all the thresholds would fit in the first fifth of the track.
@@ -44,7 +43,7 @@ type Tier = {
     linkText: string
     // Open images in a pop-up on this page instead of following the link.
     popup?: boolean
-    images: { src: string; label: string }[]
+    images: { src: string; label: string; href?: string }[]
   }
   // Shown right below the list.
   note?: string
@@ -186,9 +185,9 @@ const TIERS: Tier[] = [
       href: "/bpp-ai#przyklady",
       linkText: "Zobacz pytania i pełne raporty",
       images: [
-        { src: "/images/bpp-ai/sylwetka_naukowca_demo.webp", label: "Sylwetka naukowca" },
-        { src: "/images/bpp-ai/sylwetka_jednostki.webp", label: "Sylwetka jednostki" },
-        { src: "/images/bpp-ai/pytanie1_open_access.webp", label: "Otwarty dostęp w jednostkach" },
+        { src: "/images/bpp-ai/sylwetka_naukowca_demo.webp", label: "Sylwetka naukowca", href: "/bpp-ai#sylwetka_naukowca_demo" },
+        { src: "/images/bpp-ai/sylwetka_jednostki.webp", label: "Sylwetka jednostki", href: "/bpp-ai#sylwetka_jednostki" },
+        { src: "/images/bpp-ai/pytanie1_open_access.webp", label: "Otwarty dostęp w jednostkach", href: "/bpp-ai#pytanie1_open_access" },
       ],
     },
     actions: ["book", "write"],
@@ -339,7 +338,7 @@ function Samples({ samples, eager = false }: { samples: NonNullable<Tier["sample
         {samples.images.map((image) => {
           const content = (
             <>
-              <span className="relative block h-64 overflow-hidden rounded-lg border shadow-sm">
+              <span className="relative block h-64 overflow-hidden border">
                 <Image
                   src={image.src}
                   alt={`Przykład: ${image.label}`}
@@ -349,7 +348,7 @@ function Samples({ samples, eager = false }: { samples: NonNullable<Tier["sample
                   className="object-cover object-top transition-transform group-hover:scale-[1.02]"
                 />
               </span>
-              <span className="mt-2 block text-center text-sm font-medium group-hover:underline">{image.label}</span>
+              <span className="mt-2 block text-sm font-medium group-hover:underline">{image.label}</span>
             </>
           )
           return samples.popup ? (
@@ -357,19 +356,18 @@ function Samples({ samples, eager = false }: { samples: NonNullable<Tier["sample
               key={image.src}
               type="button"
               aria-haspopup="dialog"
-              onClick={() => openPopup(image)}
-              className="group block cursor-zoom-in"
+              onClick={() => openPopup(image)} className="group block cursor-zoom-in"
             >
               {content}
             </button>
           ) : (
-            <Link key={image.src} href={samples.href} {...external} className="group block">
+            <Link key={image.src} href={image.href ?? samples.href} {...external} className="group block">
               {content}
             </Link>
           )
         })}
       </div>
-      <p className="mt-3 text-center">
+      <p className="mt-3">
         <Link href={samples.href} {...external} className="text-sm font-medium text-primary underline">
           {samples.linkText}
         </Link>
@@ -386,8 +384,7 @@ function Samples({ samples, eager = false }: { samples: NonNullable<Tier["sample
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            aria-label="Zamknij"
-            className="sticky top-2 z-10 float-right mr-2 -mb-10 rounded-full bg-white/90 p-2 text-black shadow hover:bg-neutral-200"
+            aria-label="Zamknij" className="sticky top-2 z-10 float-right mr-2 -mb-10 rounded-full bg-white/90 p-2 text-black hover:bg-neutral-200"
           >
             <X className="h-5 w-5" />
           </button>
@@ -476,22 +473,18 @@ export default function CennikPage() {
       </div>
 
       <main className="flex-1 print:hidden">
-        <div className="container mx-auto max-w-4xl px-4 py-12">
-          <div className="mb-8 text-center">
-            <Badge variant="secondary" className="mb-4">
-              Cennik
-            </Badge>
-            <h1 className="mb-4 text-4xl font-bold text-balance">Jaki masz budżet na BPP?</h1>
-            <p className="text-xl text-muted-foreground text-pretty">
+        <div className="container pb-24">
+          <div className="pas">
+            <h1>Jaki masz budżet na BPP?</h1>
+            <p>
               Przesuń suwak. Na każdą kwotę mamy odpowiedź.
             </p>
-          </div>
 
-          <section aria-label="Budżet roczny" data-event-used="Suwak budżetu: użyty" className="mb-8">
-            <p className="mb-4 text-center text-5xl font-bold tabular-nums text-primary">
+          <section id="budzet" aria-label="Budżet roczny" data-event-used="Suwak budżetu: użyty" className="mt-9">
+            <div className="text-[3.5rem] font-[760] leading-none tracking-tight tabular-nums [font-stretch:88%] md:text-[5.25rem]">
               {unknown ? "nie wiem" : `${zl(budget)}${isMax ? "+" : ""}`}
-              {!unknown && <span className="ml-2 text-base font-normal text-muted-foreground">rocznie</span>}
-            </p>
+              {!unknown && <span className="ml-3 text-xl font-medium tracking-normal">rocznie</span>}
+            </div>
             <input
               type="range"
               min={0}
@@ -500,14 +493,13 @@ export default function CennikPage() {
               onChange={(e) => choose(STEPS[Number(e.target.value)])}
               aria-label="Roczny budżet na BPP"
               aria-valuetext={`${zl(budget)}${isMax ? " lub więcej" : ""}`}
-              className={`h-10 w-full cursor-pointer accent-primary ${unknown ? "opacity-40" : ""}`}
+              className={`mt-4 h-11 w-full cursor-pointer accent-[var(--braz)] ${unknown ? "opacity-40" : ""}`}
             />
-            <div className="mt-3 grid grid-cols-3 gap-1.5 lg:grid-cols-9">
+            <div className="mt-2 grid grid-cols-3 border-l-2 border-t-2 border-foreground lg:grid-cols-9">
               {TIERS.map((t) => (
                 <Button
                   key={t.label}
-                  size="sm"
-                  className="w-full px-1 text-xs"
+                  size="lg" className="w-full border-l-0 border-t-0 px-1 hover:border-foreground"
                   variant={!unknown && t === tier ? "default" : "outline"}
                   aria-pressed={!unknown && t === tier}
                   onClick={() => choose(t.shortcut)}
@@ -516,8 +508,7 @@ export default function CennikPage() {
                 </Button>
               ))}
               <Button
-                size="sm"
-                className="w-full px-1 text-xs"
+                size="lg" className="w-full border-l-0 border-t-0 px-1 hover:border-foreground"
                 variant={unknown ? "default" : "outline"}
                 aria-pressed={unknown}
                 onClick={() => setUnknown(true)}
@@ -526,20 +517,23 @@ export default function CennikPage() {
               </Button>
             </div>
           </section>
+          </div>
+
+          <Zakladki />
 
           {/* Screen readers hear the short title only, not the whole card after every move. */}
           <p role="status" className="sr-only">
             {unknown ? UNKNOWN.title : tier.title}
           </p>
 
-          <Card className="mb-8 md:min-h-[32rem]">
-            <CardHeader>
-              <h2 className="text-2xl leading-none font-semibold text-balance sm:text-3xl">
+          <section className="uklad mb-12 md:min-h-[32rem]">
+            <div>
+              <h2>
                 {unknown ? UNKNOWN.title : tier.title}
               </h2>
-              <CardDescription className="text-base text-pretty">{unknown ? UNKNOWN.lead : tier.lead}</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
+              <p className="mt-4 text-lg">{unknown ? UNKNOWN.lead : tier.lead}</p>
+            </div>
+            <div className="space-y-6">
               {unknown ? (
                 <>
                   <p className="text-pretty">{UNKNOWN.body}</p>
@@ -553,7 +547,7 @@ export default function CennikPage() {
                   </ul>
                   <div>
                     <p className="mb-2 text-sm font-medium">Do wklejenia:</p>
-                    <blockquote className="rounded-lg border bg-muted/50 p-4">{UNKNOWN.paste}</blockquote>
+                    <blockquote className="border bg-muted/50 p-4">{UNKNOWN.paste}</blockquote>
                   </div>
                   <p className="text-sm text-muted-foreground text-pretty">
                     Piszesz opis przedmiotu zamówienia albo wniosek o finansowanie? Wzór do wypełnienia i gotowe
@@ -563,7 +557,7 @@ export default function CennikPage() {
                     </Link>
                     .
                   </p>
-                  <div className="flex flex-wrap items-center justify-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <Button size="lg" data-event="Suwak budżetu: kopia" onClick={copy}>
                       Kopiuj
                     </Button>
@@ -598,7 +592,7 @@ export default function CennikPage() {
                   ))}
                   {tier.note && <p className="text-pretty">{tier.note}</p>}
                   {tier.projects && (
-                    <div className="rounded-lg border border-amber-200 bg-amber-50 p-5 text-amber-900">
+                    <div className="bg-secondary p-6">
                       <p className="mb-3 text-pretty">{tier.projects.lead}</p>
                       <ul className="space-y-2">
                         {tier.projects.items.map((project) => (
@@ -606,8 +600,7 @@ export default function CennikPage() {
                             <Link
                               href={project.href}
                               target="_blank"
-                              rel="noopener noreferrer"
-                              className="font-mono font-semibold underline"
+                              rel="noopener noreferrer" className="font-mono font-semibold underline"
                             >
                               {project.name}
                             </Link>
@@ -618,17 +611,17 @@ export default function CennikPage() {
                     </div>
                   )}
                   {tier.samples && <Samples key={tier.label} samples={tier.samples} eager />}
-                  <div className="flex flex-wrap justify-center gap-3">
+                  <div className="flex flex-wrap gap-3">
                     {tier.actions.map((action, i) => (
                       <ActionButton key={action} action={action} primary={i === 0} />
                     ))}
                   </div>
                 </>
               )}
-            </CardContent>
-          </Card>
+            </div>
+          </section>
 
-          <div className="-mt-4 mb-10 flex flex-col items-center gap-2 text-center">
+          <div className="-mt-4 mb-10 flex flex-col items-start gap-2">
             <Button variant="outline" data-event="Suwak budżetu: PDF" onClick={() => window.print()}>
               <FileDown className="mr-2 h-4 w-4" />
               Zapisz szacunek jako PDF
@@ -639,40 +632,36 @@ export default function CennikPage() {
             </p>
           </div>
 
-          <section id="koszt-calkowity" className="mb-12 scroll-mt-24">
-            <h2 className="mb-3 text-center text-3xl font-bold text-balance">Koszt całkowity na 3–5 lat</h2>
-            <p className="mx-auto mb-6 max-w-3xl text-center text-muted-foreground text-pretty">
+          <section id="koszt-calkowity" className="mb-12">
+            <h2 className="mb-3">Koszt całkowity na 3–5 lat</h2>
+            <p className="mb-6 max-w-3xl text-muted-foreground text-pretty">
               Do budżetu wniosku albo planu zamówień: wybierz okres i wariant, dopisz koszt serwera i skopiuj gotowy
               tekst.
             </p>
-            <Card>
-              <CardContent className="pt-6">
-                <KosztCalkowity />
-              </CardContent>
-            </Card>
+            <KosztCalkowity />
           </section>
 
-          <section className="mb-12 rounded-lg border bg-muted/50 p-6 text-center sm:p-8">
-            <h2 className="mb-3 text-2xl font-bold text-balance sm:text-3xl">Każda uczelnia pracuje inaczej</h2>
-            <p className="mx-auto mb-6 max-w-3xl text-pretty">
+          <section className="pasmo">
+            <h2 className="mb-3">Każda uczelnia pracuje inaczej</h2>
+            <p className="mb-6 max-w-3xl text-pretty">
               Progi to punkt wyjścia. Zapytamy, jak pracujecie, co już macie i co zrobi Wasz dział IT, a potem dopasujemy
               zakres, terminy i sposób rozliczenia. Nie płacicie za to, czego nie potrzebujecie.
             </p>
-            <p className="mx-auto mb-6 max-w-3xl text-sm text-muted-foreground text-pretty">
+            <p className="mb-6 max-w-3xl text-sm text-muted-foreground text-pretty">
               Nie macie własnego serwera? Na życzenie uruchomimy BPP na naszym serwerze w UE — hosting wyceniamy osobno.
             </p>
             <ActionButton action="book" primary />
           </section>
 
-          <section className="mb-12">
-            <h2 className="mb-3 text-center text-3xl font-bold text-balance">Ewaluacja? W każdym progu, także za 0 zł.</h2>
-            <p className="mx-auto mb-6 max-w-3xl text-center text-muted-foreground text-pretty">
+          <section id="ewaluacja" className="mb-12">
+            <h2 className="mb-3">Ewaluacja? W każdym progu, także za 0 zł.</h2>
+            <p className="mb-6 max-w-3xl text-muted-foreground text-pretty">
               BPP liczy punkty i sloty każdego autora w każdej dyscyplinie, pokazuje, kto ma wolne sloty, i dobiera
               prace w ramach limitów każdej dyscypliny. Zestawienia pobierzesz do Excela, a raport dla kierownika
               jednostki w PDF (wersja beta).
             </p>
             <Samples samples={EVALUATION_SAMPLES} />
-            <div className="mt-6 flex justify-center">
+            <div className="mt-6 flex">
               <Button asChild size="lg" variant="outline">
                 <a href="/pliki/przyklad-metryki-jednostki-dane-fikcyjne.pdf" target="_blank" rel="noopener noreferrer">
                   Pobierz przykładowy raport (PDF)
@@ -681,19 +670,19 @@ export default function CennikPage() {
             </div>
           </section>
 
-          <section className="mb-12 rounded-lg border border-amber-200 bg-amber-50 p-6 text-center text-amber-900 sm:p-8">
-            <h2 className="mb-2 text-2xl font-bold text-balance sm:text-3xl">Kiedy cena może być niższa</h2>
+          <section id="rabaty" className="pasmo">
+            <h2 className="mb-2">Kiedy cena może być niższa</h2>
             <p className="mb-6">Zadzwoń, dobierzemy wariant.</p>
             <dl className="mb-4 grid gap-4 sm:grid-cols-3">
               {DISCOUNTS.map((discount) => (
-                <div key={discount.percent} className="rounded-lg border border-amber-200 bg-white p-4">
-                  <dt className="text-3xl font-bold text-primary">{discount.percent}</dt>
+                <div key={discount.percent} className="border-t-[9px] border-[var(--pomarancz)] pt-4">
+                  <dt className="text-5xl font-[760] leading-none">{discount.percent}</dt>
                   <dd className="mt-1">{discount.condition}</dd>
                 </div>
               ))}
             </dl>
             <p className="mb-4 text-sm">Rabat od uzgodnionej wyceny, dla nowych umów. Rabaty nie łączą się.</p>
-            <div className="flex flex-wrap justify-center gap-3">
+            <div className="flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <Link href="tel:+48793668733">
                   <Phone className="mr-2 h-4 w-4" />

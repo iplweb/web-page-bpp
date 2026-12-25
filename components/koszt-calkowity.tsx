@@ -246,7 +246,7 @@ export function KosztCalkowity() {
 
       <p className="text-sm text-muted-foreground">{wariant.opis[0].toUpperCase() + wariant.opis.slice(1)}.</p>
 
-      <dl className="grid gap-3 rounded-lg border bg-muted/40 p-4 text-sm sm:grid-cols-3">
+      <dl className="grid gap-3 border bg-muted/40 p-4 text-sm sm:grid-cols-3">
         <div>
           <dt className="text-muted-foreground">Wdrożenie i opieka, {latSlownie}</dt>
           <dd className="mt-1 text-lg font-semibold tabular-nums">{przedzial(opiekaOd, opiekaDo)}</dd>

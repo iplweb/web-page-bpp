@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Zakladki } from "@/components/zakladki"
 
 // Typical BPP implementation. Durations are proposed typical ranges, to be
 // confirmed by the author; keep them in step with app/przetargi and the
@@ -40,9 +41,15 @@ const STEPS: Step[] = [
   },
   {
     title: "PBN",
-    time: "1–2 tygodnie",
-    we: "Połączenie z API PBN, pobranie danych instytucji z PBN, porównanie rozbieżności z danymi w BPP.",
+    time: "do 1 tygodnia",
+    we: "Połączenie z API PBN, pobranie danych instytucji z PBN, porównanie rozbieżności z danymi w BPP. Procedurę dopracowaliśmy na wielu kolejnych importach.",
     you: "Dostęp do API PBN dla instytucji i osoba, która zna Wasze konto w PBN.",
+  },
+  {
+    title: "POL-on",
+    time: "2–3 dni",
+    we: "Połączenie z API POL-on i pobranie danych pracowników: dyscypliny, zatrudnienie, ORCID, nieobecności, struktura uczelni. Zmiany widać w podglądzie, zanim trafią do bazy.",
+    you: "Konto w POL-on z prawem podglądu danych instytucji i włączonym logowaniem dwuskładnikowym.",
   },
   {
     title: "Testy i szkolenia",
@@ -64,49 +71,50 @@ const STEPS: Step[] = [
   },
 ]
 
-export function TimelineSection({ heading = "h2" }: { heading?: "h1" | "h2" }) {
-  const Heading = heading
+export function TimelineSection() {
   return (
-    <section id="harmonogram" className="scroll-mt-24">
-      <Heading className={heading === "h1" ? "text-4xl font-bold text-foreground text-balance" : "text-2xl font-semibold text-foreground sm:text-3xl"}>
-        Jak przebiega wdrożenie
-      </Heading>
-      <p className="mt-4 max-w-[75ch] leading-relaxed text-muted-foreground">
-        Typowy harmonogram nowej instalacji BPP. Część kroków idzie równolegle, a terminy liczymy od chwili, gdy mamy to,
-        czego potrzebujemy od Was.
-      </p>
-      <ol className="mt-8 border-t">
+    <>
+      <div className="pas">
+        <h1>Jak przebiega wdrożenie</h1>
+        <p>
+          Typowy harmonogram nowej instalacji BPP. Część kroków idzie równolegle, a terminy liczymy od chwili, gdy mamy to,
+          czego potrzebujemy od Was.
+        </p>
+      </div>
+      <Zakladki />
+      <section id="harmonogram">
+      <ol className="border-t">
         {STEPS.map((step) => (
           <li
-            key={step.title}
-            className="grid gap-3 border-b py-6 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_minmax(0,1fr)] md:gap-6"
+            key={step.title} className="grid gap-3 border-b py-6 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_minmax(0,1fr)] md:gap-6"
           >
             <div>
-              <h3 className="font-semibold text-foreground">{step.title}</h3>
+              <h3>{step.title}</h3>
               <p className="mt-1 text-sm font-medium text-amber-700">{step.time}</p>
               {step.optional && <p className="mt-1 text-xs text-muted-foreground">tylko przy zmianie systemu</p>}
             </div>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-muted-foreground">
               <span className="mr-2 font-semibold text-foreground">My:</span>
               {step.we}
             </p>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-muted-foreground">
               <span className="mr-2 font-semibold text-foreground">Wy:</span>
               {step.you}
             </p>
           </li>
         ))}
       </ol>
-      <p className="mt-8 max-w-[75ch] leading-relaxed text-foreground">
+      <p className="mt-8 max-w-[75ch] text-foreground">
         Sama instalacja trwa 1–2 tygodnie od udostępnienia serwera. Od pierwszej rozmowy do uruchomienia mijają zwykle 1–3
-        miesiące, bo dochodzą zamówienie, przeniesienie danych, PBN, testy i szkolenia.
+        miesiące, bo dochodzą zamówienie, przeniesienie danych, PBN, testy i szkolenia. Samo
+        pobranie danych z PBN i POL-on to już kwestia dni, a nie tygodni.
       </p>
       <Link
-        href="/kwestionariusz"
-        className="mt-6 inline-flex items-center rounded-md bg-primary px-4 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+        href="/kwestionariusz" className="mt-6 inline-flex min-h-12 items-center border-2 border-foreground bg-foreground px-5 py-2.5 font-semibold text-white hover:bg-[#4a240d]"
       >
         Wypełnij kwestionariusz wdrożeniowy
       </Link>
-    </section>
+      </section>
+    </>
   )
 }

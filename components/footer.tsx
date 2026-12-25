@@ -6,62 +6,62 @@ export function Footer() {
   const rok = new Date().getFullYear()
 
   return (
-    <footer className="border-t bg-muted/50">
-      <div className="container mx-auto px-4 py-12">
+    <footer className="bg-[var(--braz)] text-white">
+      <div className="container pb-14 pt-16">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
           <div className="space-y-4">
             <Image
-              src="/images/logo-bpp.webp"
+              src="/images/logo-bpp-biale.svg"
               alt="Bibliografia Publikacji Pracowników"
               width={200}
               height={40}
-              className="h-10 w-auto"
+              className="h-auto w-[170px]"
             />
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm">
               System bibliograficzny klasy CRIS do katalogowania publikacji pracowników jednostek naukowych.
             </p>
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">System</h3>
-            <ul className="space-y-2 text-sm">
+            <h3 className="mb-3 text-base">System</h3>
+            <ul className="text-sm">
               <li>
-                <Link href="/o-systemie" className="text-muted-foreground hover:text-foreground">
+                <Link href="/o-systemie" className="inline-block py-1 hover:underline">
                   O systemie
                 </Link>
               </li>
               <li>
-                <Link href="/mozliwosci" className="text-muted-foreground hover:text-foreground">
+                <Link href="/mozliwosci" className="inline-block py-1 hover:underline">
                   Możliwości
                 </Link>
               </li>
               <li>
-                <Link href="/wyszukiwanie-ai" className="text-muted-foreground hover:text-foreground">
+                <Link href="/wyszukiwanie-ai" className="inline-block py-1 hover:underline">
                   Wyszukiwanie AI
                 </Link>
               </li>
               <li>
-                <Link href="/bpp-ai" className="text-muted-foreground hover:text-foreground">
+                <Link href="/bpp-ai" className="inline-block py-1 hover:underline">
                   Asystent AI (serwer MCP)
                 </Link>
               </li>
               <li>
-                <Link href="/demo" className="text-muted-foreground hover:text-foreground">
+                <Link href="/demo" className="inline-block py-1 hover:underline">
                   Serwis demo
                 </Link>
               </li>
               <li>
-                <Link href="/wymagania" className="text-muted-foreground hover:text-foreground">
+                <Link href="/wymagania" className="inline-block py-1 hover:underline">
                   Wymagania systemowe
                 </Link>
               </li>
               <li>
-                <Link href="/bezpieczenstwo" className="text-muted-foreground hover:text-foreground">
+                <Link href="/bezpieczenstwo" className="inline-block py-1 hover:underline">
                   Bezpieczeństwo i RODO
                 </Link>
               </li>
               <li>
-                <Link href="/wdrozenia" className="text-muted-foreground hover:text-foreground">
+                <Link href="/wdrozenia" className="inline-block py-1 hover:underline">
                   Przykłady wdrożeń
                 </Link>
               </li>
@@ -69,35 +69,35 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Wdrożenie</h3>
-            <ul className="space-y-2 text-sm">
+            <h3 className="mb-3 text-base">Wdrożenie</h3>
+            <ul className="text-sm">
               <li>
-                <Link href="/cennik" className="text-muted-foreground hover:text-foreground">
+                <Link href="/cennik" className="inline-block py-1 hover:underline">
                   Cennik
                 </Link>
               </li>
               <li>
-                <Link href="/przetargi" className="text-muted-foreground hover:text-foreground">
+                <Link href="/przetargi" className="inline-block py-1 hover:underline">
                   Przetargi i wnioski
                 </Link>
               </li>
               <li>
-                <Link href="/harmonogram" className="text-muted-foreground hover:text-foreground">
+                <Link href="/harmonogram" className="inline-block py-1 hover:underline">
                   Harmonogram wdrożenia
                 </Link>
               </li>
               <li>
-                <Link href="/harmonogram#migracja" className="text-muted-foreground hover:text-foreground">
+                <Link href="/harmonogram#migracja" className="inline-block py-1 hover:underline">
                   Migracja danych
                 </Link>
               </li>
               <li>
-                <Link href="/kwestionariusz" className="text-muted-foreground hover:text-foreground">
+                <Link href="/kwestionariusz" className="inline-block py-1 hover:underline">
                   Kwestionariusz
                 </Link>
               </li>
               <li>
-                <Link href="/kontakt" className="text-muted-foreground hover:text-foreground">
+                <Link href="/kontakt" className="inline-block py-1 hover:underline">
                   Kontakt
                 </Link>
               </li>
@@ -105,20 +105,20 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Zasoby</h3>
-            <ul className="space-y-2 text-sm">
+            <h3 className="mb-3 text-base">Zasoby</h3>
+            <ul className="text-sm">
               <li>
-                <Link href="/zrodla" className="text-muted-foreground hover:text-foreground">
+                <Link href="/zrodla" className="inline-block py-1 hover:underline">
                   Pobierz BPP
                 </Link>
               </li>
               <li>
-                <Link href="/dane-z-pbn" className="text-muted-foreground hover:text-foreground">
-                  Dane z PBN
+                <Link href="/dane-z-pbn" className="inline-block py-1 hover:underline">
+                  Dane z PBN i POL-on
                 </Link>
               </li>
               <li>
-                <Link href="/deweloperzy" className="text-muted-foreground hover:text-foreground">
+                <Link href="/deweloperzy" className="inline-block py-1 hover:underline">
                   Kod źródłowy
                 </Link>
               </li>
@@ -127,13 +127,13 @@ export function Footer() {
                   href="https://iplweb.github.io/bpp/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground"
+                  className="inline-block py-1 hover:underline"
                 >
                   Dokumentacja
                 </a>
               </li>
               <li>
-                <Link href="/kontakt" className="text-muted-foreground hover:text-foreground">
+                <Link href="/kontakt" className="inline-block py-1 hover:underline">
                   Wsparcie
                 </Link>
               </li>
@@ -142,7 +142,7 @@ export function Footer() {
 
           <div>
             <Link href="https://www.iplweb.pl/" target="_blank" rel="noopener noreferrer">
-              <h3 className="font-semibold mb-4 hover:text-amber-600 transition-colors">Wsparcie komercyjne</h3>
+              <h3 className="mb-3 text-base hover:underline">Wsparcie komercyjne</h3>
             </Link>
             <div className="space-y-4">
               <Link href="https://www.iplweb.pl/" target="_blank" rel="noopener noreferrer">
@@ -151,30 +151,30 @@ export function Footer() {
                   alt="IPLWeb - oddychamy internetem"
                   width={150}
                   height={30}
-                  className="h-8 w-auto hover:opacity-80 transition-opacity"
+                  className="h-11 w-auto brightness-[2.1] grayscale"
                 />
               </Link>
-              <p className="text-xs text-muted-foreground">Profesjonalne wsparcie i rozwój oprogramowania</p>
+              <p className="text-xs">Profesjonalne wsparcie i rozwój oprogramowania</p>
             </div>
           </div>
         </div>
 
-        <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
+        <div className="mt-12 text-sm">
           <p suppressHydrationWarning>
             &copy; 2004-{rok} Bibliografia Publikacji Pracowników. Oprogramowanie na licencji MIT.
           </p>
-          <p className="mt-2 text-xs">
+          <p className="mt-2 max-w-[100ch] text-xs">
             Web of Science® jest znakiem towarowym Clarivate, PubMed® — U.S. Department of Health and Human
             Services, Primo® — Ex Libris. Pozostałe nazwy produktów i usług należą do ich właścicieli. Wymienione
             nazwy służą wyłącznie do opisu współpracy systemów; BPP nie jest powiązane z ich właścicielami. Dostęp do danych z płatnych baz wymaga własnej subskrypcji instytucji.
           </p>
           <p className="mt-2">
             {COMPANY_LINE} ·{" "}
-            <a href={`mailto:${COMPANY.email}`} className="hover:text-amber-600 transition-colors">
+            <a href={`mailto:${COMPANY.email}`} className="underline underline-offset-4">
               {COMPANY.email}
             </a>{" "}
             ·{" "}
-            <Link href="/prywatnosc" className="hover:text-amber-600 transition-colors">
+            <Link href="/prywatnosc" className="underline underline-offset-4">
               Polityka prywatności
             </Link>
           </p>
