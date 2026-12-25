@@ -4,6 +4,7 @@ import { BookingLink } from "@/components/booking-link"
 import { trackEvent } from "@/components/site-events"
 import type React from "react"
 import { Navigation } from "@/components/navigation"
+import { Powieksz } from "@/components/powieksz"
 import { Zakladki } from "@/components/zakladki"
 import { Footer } from "@/components/footer"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -324,14 +325,16 @@ export default function DemoPage() {
               </div>
             </div>
             <div>
-              <Image
-                src="/images/bpp-virtualbox-firefox.webp"
-                alt="Okno VirtualBoxa z konsolą maszyny wirtualnej BPP, a obok przeglądarka z BPP wypełnionym danymi demo"
-                width={2020}
-                height={902}
-                sizes="(max-width: 1024px) 100vw, 760px"
-                className="h-auto w-full border"
-              />
+              <Powieksz src="/images/bpp-virtualbox-firefox.webp" alt="Maszyna wirtualna BPP w VirtualBoxie i BPP w przeglądarce" width={2020} height={902}>
+                <Image
+                  src="/images/bpp-virtualbox-firefox.webp"
+                  alt="Okno VirtualBoxa z konsolą maszyny wirtualnej BPP, a obok przeglądarka z BPP wypełnionym danymi demo"
+                  width={2020}
+                  height={902}
+                  sizes="(max-width: 1024px) 100vw, 760px"
+                  className="h-auto w-full border"
+                />
+              </Powieksz>
               <ul className="kwadraty mt-5">
                 <li>VirtualBox, VMware albo Proxmox, na komputerze z procesorem Intel lub AMD (nie na Macu z procesorem Apple)</li>
                 <li>4 GB pamięci i 2 rdzenie dla maszyny, ok. 15 GB miejsca na dysku</li>

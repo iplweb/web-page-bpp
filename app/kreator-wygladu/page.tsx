@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Eye, History, MoonStar, Palette } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Navigation } from "@/components/navigation"
+import { Powieksz } from "@/components/powieksz"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -75,13 +76,15 @@ export default function KreatorWygladuPage() {
           </div>
 
           <figure className="mb-16">
-            <Image
-              src="/images/kreator-wygladu/kreator.webp"
-              alt="Kreator wyglądu: panel ustawień po lewej, podglądy stron po prawej"
-              width={1600}
-              height={1000}
-              sizes="(max-width: 1024px) 100vw, 992px" className="h-auto w-full border"
-            />
+            <Powieksz src="/images/kreator-wygladu/kreator.webp" alt="Kreator wyglądu: panel ustawień i podglądy stron" width={1600} height={1000}>
+              <Image
+                src="/images/kreator-wygladu/kreator.webp"
+                alt="Kreator wyglądu: panel ustawień po lewej, podglądy stron po prawej"
+                width={1600}
+                height={1000}
+                sizes="(max-width: 1024px) 100vw, 992px" className="h-auto w-full border"
+              />
+            </Powieksz>
             <figcaption className="mt-3 text-sm text-muted-foreground">
               Po lewej ustawienia, po prawej podgląd prawdziwych stron
             </figcaption>
@@ -103,14 +106,16 @@ export default function KreatorWygladuPage() {
             <div className="grid gap-6 md:grid-cols-2">
               {themes.map((theme) => (
                 <figure key={theme.src}>
-                  <Image
-                    src={theme.src}
-                    alt={`Strona główna BPP: ${theme.label}`}
-                    width={1600}
-                    height={1000}
-                    sizes="(max-width: 768px) 100vw, 490px"
-                    className="h-auto w-full rounded-lg border shadow-sm"
-                  />
+                  <Powieksz src={theme.src} alt={`Strona główna BPP: ${theme.label}`} width={1600} height={1000}>
+                    <Image
+                      src={theme.src}
+                      alt={`Strona główna BPP: ${theme.label}`}
+                      width={1600}
+                      height={1000}
+                      sizes="(max-width: 768px) 100vw, 490px"
+                      className="h-auto w-full rounded-lg border shadow-sm"
+                    />
+                  </Powieksz>
                   <figcaption className="mt-2 text-sm font-medium">{theme.label}</figcaption>
                 </figure>
               ))}
@@ -125,13 +130,15 @@ export default function KreatorWygladuPage() {
                 inny.
               </p>
             </div>
-            <Image
-              src="/images/kreator-wygladu/telefon.webp"
-              alt="BPP na telefonie w motywie przyrodniczym"
-              width={780}
-              height={1688}
-              sizes="280px" className="h-auto w-full max-w-[280px] border"
-            />
+            <Powieksz src="/images/kreator-wygladu/telefon.webp" alt="BPP na telefonie w motywie przyrodniczym" width={780} height={1688} className="max-w-[280px]">
+              <Image
+                src="/images/kreator-wygladu/telefon.webp"
+                alt="BPP na telefonie w motywie przyrodniczym"
+                width={780}
+                height={1688}
+                sizes="280px" className="h-auto w-full max-w-[280px] border"
+              />
+            </Powieksz>
           </section>
 
           <section id="dostepnosc" className="mb-16">

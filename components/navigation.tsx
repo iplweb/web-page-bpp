@@ -275,7 +275,7 @@ export function Navigation() {
                     id={`menu-${index}`}
                     hidden={!isOpen}
                     className={cn(
-                      "absolute top-full max-h-[calc(100dvh-64px)] w-[340px] overflow-y-auto overscroll-contain bg-white py-3 shadow-[0_14px_34px_#2a120440]",
+                      "absolute top-full z-20 max-h-[calc(100dvh-64px)] w-[340px] overflow-y-auto overscroll-contain bg-white py-3 shadow-[0_14px_34px_#2a120440]",
                       index < 2 ? "left-0" : "right-0",
                     )}
                   >
@@ -301,7 +301,7 @@ export function Navigation() {
           id="menu-telefon"
           aria-label="Menu główne"
           hidden={!mobileOpen}
-          className="absolute inset-x-0 top-16 max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain bg-[var(--pomarancz)] px-4 pb-6 pt-3 md:hidden"
+          className="absolute inset-x-0 top-16 z-20 max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain bg-[var(--pomarancz)] px-4 pb-6 pt-3 md:hidden"
         >
           <div className="bg-white py-4">
             {sekcje && (

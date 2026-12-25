@@ -3,6 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Footer } from "@/components/footer"
 import { Navigation } from "@/components/navigation"
+import { Powieksz } from "@/components/powieksz"
 import { Zakladki } from "@/components/zakladki"
 import { Nowosci } from "@/components/nowosci"
 import { SchematIntegracji } from "@/components/schemat-integracji"
@@ -131,15 +132,17 @@ export default function HomePage() {
               </div>
             </div>
             <div className="relative h-72 lg:h-auto">
-              <Image
-                src="/images/ewaluacja/szczegoly-autora.webp"
-                alt="Metryki autora w systemie BPP, dane fikcyjne"
-                width={1600}
-                height={1668}
-                sizes="900px"
-                priority
-                className="absolute left-0 top-0 w-[620px] max-w-none shadow-[-18px_18px_0_#c25e06] lg:w-[900px]"
-              />
+              <Powieksz src="/images/ewaluacja/szczegoly-autora.webp" alt="Metryki autora w systemie BPP, dane fikcyjne" width={1600} height={1668} className="absolute inset-0">
+                <Image
+                  src="/images/ewaluacja/szczegoly-autora.webp"
+                  alt="Metryki autora w systemie BPP, dane fikcyjne"
+                  width={1600}
+                  height={1668}
+                  sizes="900px"
+                  priority
+                  className="absolute left-0 top-0 w-[620px] max-w-none shadow-[-18px_18px_0_#c25e06] lg:w-[900px]"
+                />
+              </Powieksz>
               <span className="absolute bottom-0 left-0 bg-foreground px-3.5 py-1.5 text-xs text-white">Dane fikcyjne</span>
             </div>
           </div>
@@ -281,8 +284,8 @@ export default function HomePage() {
 /** Zrzut ekranu przycięty od dołu: na stronie głównej ma pokazać charakter strony, nie całość. */
 function Zrzut({ src, alt, height }: { src: string; alt: string; height: number }) {
   return (
-    <div className="max-h-[430px] overflow-hidden border">
+    <Powieksz src={src} alt={alt} width={1600} height={height} className="max-h-[430px] overflow-hidden border">
       <Image src={src} alt={alt} width={1600} height={height} sizes="(min-width: 1024px) 670px, 100vw" className="h-auto w-full" />
-    </div>
+    </Powieksz>
   )
 }

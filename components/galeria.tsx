@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import { Tabs } from "radix-ui"
+import { Powieksz } from "@/components/powieksz"
 import { useEffect, useRef, useState } from "react"
 
 export type Zrzut = {
@@ -18,7 +19,7 @@ export type Zrzut = {
 
 /**
  * Pytania po lewej, jedna odpowiedź po prawej. Zrzut ma najwyżej połowę swojej
- * szerokości w pikselach, więc tekst jest ostry; długie są ucięte, całość w nowej karcie.
+ * szerokości w pikselach, więc tekst jest ostry; długie są ucięte, całość w powiększeniu.
  */
 export function Galeria({ zrzuty, etykieta }: { zrzuty: Zrzut[]; etykieta: string }) {
   const [wybrany, setWybrany] = useState(zrzuty[0].id)
@@ -51,10 +52,11 @@ export function Galeria({ zrzuty, etykieta }: { zrzuty: Zrzut[]; etykieta: strin
           <Tabs.Content key={z.id} value={z.id} forceMount className="data-[state=inactive]:hidden">
             <blockquote className="text-xl font-semibold leading-snug text-pretty">„{z.pytanie}”</blockquote>
             <p className="mt-3 text-pretty">{z.opis}</p>
-            <a
-              href={z.src}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Powieksz
+              src={z.src}
+              alt={z.alt}
+              width={z.width}
+              height={z.height}
               className="mt-5 block max-h-[560px] max-w-[800px] overflow-hidden border border-[var(--input)] bg-white"
             >
               <Image
@@ -66,7 +68,7 @@ export function Galeria({ zrzuty, etykieta }: { zrzuty: Zrzut[]; etykieta: strin
                 quality={90}
                 className="h-auto w-full"
               />
-            </a>
+            </Powieksz>
             <p className="mt-3 text-sm">
               {z.podpis && <>{z.podpis} </>}
               <a href={z.src} target="_blank" rel="noopener noreferrer" className="odsylacz">

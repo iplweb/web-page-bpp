@@ -5,6 +5,7 @@ import Link from "next/link"
 import { BarChart3, FileText, Target, Users } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Navigation } from "@/components/navigation"
+import { Powieksz } from "@/components/powieksz"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -147,14 +148,16 @@ export default function MetrykiEwaluacyjnePage() {
                   <h2>{shot.title}</h2>
                   <p className="text-muted-foreground">{shot.text}</p>
                 </figcaption>
-                <Image
-                  src={shot.src}
-                  alt={`Zrzut ekranu BPP: ${shot.title}`}
-                  width={shot.width}
-                  height={shot.height}
-                  sizes="(max-width: 1024px) 100vw, 992px"
-                  className="h-auto w-full rounded-lg border shadow-sm"
-                />
+                <Powieksz src={shot.src} alt={`Zrzut ekranu BPP: ${shot.title}`} width={shot.width} height={shot.height}>
+                  <Image
+                    src={shot.src}
+                    alt={`Zrzut ekranu BPP: ${shot.title}`}
+                    width={shot.width}
+                    height={shot.height}
+                    sizes="(max-width: 1024px) 100vw, 992px"
+                    className="h-auto w-full rounded-lg border shadow-sm"
+                  />
+                </Powieksz>
               </figure>
             ))}
             <p className="text-sm text-muted-foreground">

@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { BookingLink } from "@/components/booking-link"
 import { Navigation } from "@/components/navigation"
+import { Powieksz } from "@/components/powieksz"
 import { PdfDoRekordu } from "@/components/pdf-do-rekordu"
 import { Zakladki } from "@/components/zakladki"
 import { Footer } from "@/components/footer"
@@ -18,15 +19,17 @@ export const metadata: Metadata = withSeo("/odczyt-pdf", {
 function Zrzut({ src, width, height, alt, podpis }: { src: string; width: number; height: number; alt: string; podpis: string }) {
   return (
     <figure>
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        sizes="(max-width: 1024px) 100vw, 760px"
-        quality={90}
-        className="h-auto w-full border border-[var(--input)]"
-      />
+      <Powieksz src={src} alt={alt} width={width} height={height}>
+        <Image
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          sizes="(max-width: 1024px) 100vw, 760px"
+          quality={90}
+          className="h-auto w-full border border-[var(--input)]"
+        />
+      </Powieksz>
       <figcaption className="mt-3">{podpis}</figcaption>
     </figure>
   )
