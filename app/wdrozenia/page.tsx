@@ -17,6 +17,12 @@ export const metadata: Metadata = withSeo("/wdrozenia", {
 
 type Klient = (typeof KLIENCI)[number]
 
+// Ramka federacji stoi w miejscu, w którym te uczelnie są na liście.
+const pierwsza = KLIENCI.findIndex((k) => k.federacja)
+const FEDERACJA = KLIENCI.filter((k) => k.federacja)
+const UCZELNIE = KLIENCI.slice(0, pierwsza)
+const INSTYTUTY = KLIENCI.slice(pierwsza + FEDERACJA.length)
+
 function Naglowek({ klient }: { klient: Klient }) {
   return (
     <div className="flex items-center gap-5">
@@ -48,6 +54,16 @@ function Odwiedz({ klient }: { klient: Klient }) {
   )
 }
 
+function Pozycja({ klient }: { klient: Klient }) {
+  return (
+    <li className="flex flex-col items-start border-t border-border py-9">
+      <Naglowek klient={klient} />
+      <p className="mb-6 mt-4 lg:mb-auto lg:pb-6">{klient.opis}</p>
+      {klient.adres && <Odwiedz klient={klient} />}
+    </li>
+  )
+}
+
 export default function WdrozeniaPage() {
   return (
     <div className="min-h-screen flex flex-col">
@@ -66,22 +82,27 @@ export default function WdrozeniaPage() {
 
           {/* Przykłady wdrożeń */}
           <ul className="mb-20 grid gap-x-10 md:grid-cols-2 lg:grid-cols-3">
-            {KLIENCI.map((k) => (
-              <li key={k.nazwa} className="flex flex-col items-start border-t border-border py-9">
-                <Naglowek klient={k} />
-                <p className="mb-6 mt-4 lg:mb-auto lg:pb-6">
-                  {k.opis}
-                  {k.federacja && (
-                    <>
-                      {" "}
-                      <Link href="/mozliwosci#federacje" className="odsylacz">
-                        Jak działa federacja
-                      </Link>
-                    </>
-                  )}
-                </p>
-                {k.adres && <Odwiedz klient={k} />}
-              </li>
+            {UCZELNIE.map((k) => (
+              <Pozycja key={k.nazwa} klient={k} />
+            ))}
+            <li className="mb-9 max-w-none border-[3px] border-[var(--pomarancz)] px-5 pb-6 pt-5 md:col-span-full xl:-mx-6 xl:px-[21px]">
+              <p>
+                <strong>Instalacja federacyjna:</strong> trzy uczelnie, jeden system BPP.{" "}
+                <Link href="/mozliwosci#federacje" className="odsylacz">
+                  Jak działa federacja
+                </Link>
+              </p>
+              <ul className="mt-6 grid gap-x-10 gap-y-9 lg:grid-cols-3">
+                {FEDERACJA.map((k) => (
+                  <li key={k.nazwa} className="flex flex-col items-start justify-between gap-6">
+                    <Naglowek klient={k} />
+                    <Odwiedz klient={k} />
+                  </li>
+                ))}
+              </ul>
+            </li>
+            {INSTYTUTY.map((k) => (
+              <Pozycja key={k.nazwa} klient={k} />
             ))}
           </ul>
 

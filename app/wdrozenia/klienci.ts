@@ -4,10 +4,10 @@ type Klient = {
   /** Bez pliku logo pokazujemy skrót. */
   logo?: string
   skrot: string
-  opis: string
+  opis?: string
   adres?: string
   link?: string
-  /** Wspólna instalacja kilku uczelni: dodajemy odnośnik do opisu federacji. */
+  /** Wspólna instalacja kilku uczelni: pokazujemy je razem, w jednej ramce. */
   federacja?: boolean
 }
 
@@ -41,30 +41,27 @@ export const KLIENCI: Klient[] = [
   },
   {
     nazwa: "Uniwersytet Andrzeja Frycza Modrzewskiego w Krakowie",
-    rodzaj: "Uczelnia w federacji",
+    rodzaj: "Uniwersytet",
     logo: "/images/logo-uafm-official.webp",
     skrot: "UAFM",
-    opis: "Instalacja federacyjna: jeden system BPP wspólnie z Uniwersytetem VIZJA i Uniwersytetem Zachodnim.",
     federacja: true,
     adres: "https://nauka.uafm.edu.pl",
     link: "Odwiedź bibliografię UAFM",
   },
   {
     nazwa: "Uniwersytet VIZJA",
-    rodzaj: "Uczelnia w federacji",
+    rodzaj: "Uniwersytet",
     logo: "/images/logo-vizja-official.webp",
     skrot: "VIZJA",
-    opis: "Instalacja federacyjna: jeden system BPP wspólnie z UAFM i Uniwersytetem Zachodnim.",
     federacja: true,
     adres: "https://nauka.vizja.pl",
     link: "Odwiedź bibliografię VIZJA",
   },
   {
     nazwa: "Uniwersytet Zachodni we Wrocławiu",
-    rodzaj: "Uczelnia w federacji, dawniej MWSLiT",
+    rodzaj: "dawniej MWSLiT",
     logo: "/images/logo-uzw-official.webp",
     skrot: "UZW",
-    opis: "Instalacja federacyjna: jeden system BPP wspólnie z UAFM i Uniwersytetem VIZJA.",
     federacja: true,
     adres: "https://nauka.mwsl.eu",
     link: "Odwiedź bibliografię UZW",
@@ -83,12 +80,12 @@ export const KLIENCI: Klient[] = [
     rodzaj: "Instytut Polskiej Akademii Nauk",
     logo: "/images/logo-ipis-official.webp",
     skrot: "IPIŚ",
-    opis: "Instytut Podstaw Inżynierii Środowiska Polskiej Akademii Nauk. System działa w sieci wewnętrznej, dlatego nie ma tu odnośnika.",
+    opis: "Instytut Podstaw Inżynierii Środowiska Polskiej Akademii Nauk. System działa w sieci wewnętrznej.",
   },
   {
     nazwa: "Instytut Hematologii i Transfuzjologii",
     rodzaj: "Instytut badawczy, medycyna",
     skrot: "IHiT",
-    opis: "Bibliografia instytutu w Warszawie. System działa w sieci wewnętrznej, dlatego nie ma tu odnośnika.",
+    opis: "Bibliografia instytutu w Warszawie. System działa w sieci wewnętrznej.",
   },
 ]
