@@ -237,7 +237,6 @@ export const kategorie: Kategoria[] = [
         title: "Wspólny system, wspólne koszty",
         description:
           "Zamiast kilku serwerów, wdrożeń i umów na opiekę jest jeden system, a koszty dzielicie między siebie. To dobre rozwiązanie dla uczelni, które rozsądnie gospodarują swoim budżetem i wolą wydać go na naukę i kształcenie niż na kilka kopii tego samego oprogramowania.",
-        uwagi: "Tak pracują razem UAFM, Uniwersytet VIZJA i Uniwersytet Zachodni we Wrocławiu.",
         href: "https://iplweb.github.io/bpp-deploy/konfiguracja/multi-host/",
         linkLabel: "Instalacja dla wielu uczelni w dokumentacji",
       },
