@@ -1,15 +1,13 @@
 import type { Metadata } from "next"
-import { withSeo } from "@/lib/seo"
-import { BookingLink } from "@/components/booking-link"
-import { Navigation } from "@/components/navigation"
-import { Footer } from "@/components/footer"
-import { AnnouncementBanner } from "@/components/announcement-banner"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import Link from "next/link"
-import { BookOpen, Bot, Users, BarChart3, Download, Upload, Network, Award, Globe, Shield, Calendar, Sparkles, ArrowRight, Search, Unlock, PencilLine } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
+import { Footer } from "@/components/footer"
+import { Navigation } from "@/components/navigation"
+import { Nowosci } from "@/components/nowosci"
+import { SchematIntegracji } from "@/components/schemat-integracji"
+import { Zaproszenie } from "@/components/zaproszenie"
+import { Button } from "@/components/ui/button"
+import { withSeo } from "@/lib/seo"
 import { latRozwojuBpp, odmienLata } from "@/lib/staz"
 
 export const metadata: Metadata = withSeo("/", {
@@ -18,37 +16,96 @@ export const metadata: Metadata = withSeo("/", {
     "Profesjonalny system bibliograficzny klasy CRIS do katalogowania publikacji pracowników jednostek naukowych. Oprogramowanie open source na licencji MIT.",
 })
 
+const FUNKCJE: { title: string; text: string; tags?: string; link?: { href: string; label: string } }[] = [
+  {
+    title: "Katalogowanie publikacji",
+    text: "Dokumentowanie różnego typu publikacji: książki, artykuły, materiały konferencyjne",
+  },
+  {
+    title: "Zarządzanie autorami",
+    text: "Tworzenie wykazów dorobku naukowego pracowników przy awansach i konkursach",
+  },
+  {
+    title: "Wyszukiwanie i przeglądanie",
+    text: "Pełnotekstowe wyszukiwanie, filtry i zaawansowane zapytania w publicznym katalogu",
+  },
+  {
+    title: "Import danych",
+    text: "Automatyczne pobieranie danych z krajowych i światowych źródeł",
+    tags: "PBN, DSpace, Crossref, Web of Science, BibTeX, Plik PDF, Zgłoszenia prac, Inne",
+    link: { href: "/harmonogram#migracja", label: "Przeniesiemy też dane z Waszego dotychczasowego systemu" },
+  },
+  {
+    title: "Eksport danych",
+    text: "Udostępnianie i wymiana danych z systemami zewnętrznymi",
+    tags: "PBN, DSpace, JSON API, OAI-PMH, Strona WWW, BibTeX",
+  },
+  {
+    title: "Asystent AI przez serwer MCP",
+    text: "Podłącz bazę do Claude, ChatGPT lub innego asystenta i pytaj o dorobek naukowy zwykłym językiem",
+    link: { href: "/bpp-ai", label: "Poznaj BPP-MCP" },
+  },
+  {
+    title: "Federacje",
+    text: "Obsługa wielu instytucji na jednej instalacji oprogramowania",
+  },
+  {
+    title: "Wsparcie ewaluacji",
+    text: "Automatyczna punktacja wg list MNiSW, analiza slotów i przygotowanie danych do ewaluacji",
+  },
+  {
+    title: "Open Access",
+    text: "Automatyczna klasyfikacja i monitorowanie publikacji w otwartym dostępie",
+  },
+  {
+    title: "Dostęp przez WWW",
+    text: "Interfejs webowy dostępny z każdego urządzenia i przeglądarki",
+  },
+  {
+    title: "Licencja MIT",
+    text: "Oprogramowanie open source bez dodatkowych opłat licencyjnych",
+  },
+]
+
+const REDAGOWANIE = [
+  "Wyszukiwanie po tytule, autorze, DOI i ISBN",
+  "Dodawanie po DOI, z PBN i BibTeX",
+  "Uzupełnianie z Crossref i PBN",
+  "Historia zmian z przywracaniem wersji",
+  "Wykrywanie duplikatów",
+  "Kosz",
+  "Uprawnienia przez grupy",
+]
+
+const PYTANIA = [
+  "„wspólne prace Kowalskiego i Nowaka”",
+  "„publikacje bez DOI z lat 2021–2022”",
+  "„najlepsi autorzy Wydziału Prawa”",
+  "„ile prac miał każdy wydział”",
+]
+
 export default function HomePage() {
   const latRozwoju = latRozwojuBpp()
+  const wSkrocie = [
+    [String(latRozwoju), `${odmienLata(latRozwoju)} rozwoju`],
+    ["MIT", "licencja open source"],
+    ["0 zł", "za licencję"],
+    ["7+", "aktywnych wdrożeń"],
+    ["15+", "integracji i standardów wymiany danych"],
+    ["AI", "natywny serwer MCP"],
+  ]
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex min-h-screen flex-col">
       <Navigation />
 
       <main className="flex-1">
-        {/* Kompaktowy, rotujący banner ogłoszeń (zamiast trzech dużych paneli) */}
-        <AnnouncementBanner />
-
-        {/* Hero Section */}
-        <section className="pt-20 pb-2 px-4 text-center bg-gradient-to-b from-background to-muted/20">
-          <div className="container mx-auto max-w-4xl">
-            {/* Logo jest nagłówkiem strony: wyszukiwarki czytają <h1> z tekstu alternatywnego. */}
-            <h1 className="mb-8 animate-fade-in">
-              <Image
-                src="/images/logo-bpp-large.webp"
-                alt="Bibliografia Publikacji Pracowników — system bibliograficzny klasy CRIS"
-                width={600}
-                height={200}
-                className="mx-auto"
-                priority
-              />
-            </h1>
-
-            <Badge variant="secondary" className="mb-6 animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              Oprogramowanie Open Source
-            </Badge>
-
-            <p className="text-xl text-muted-foreground mb-8 text-pretty max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.3s" }}>
+        <section className="overflow-hidden bg-[var(--pomarancz)]">
+          <div className="container grid gap-x-14 gap-y-10 pt-9 md:pt-[148px] lg:min-h-[640px] lg:grid-cols-2">
+            <div className="lg:pb-16">
+              <h1>Bibliografia Publikacji Pracowników</h1>
+              <p className="mt-6 font-semibold">Oprogramowanie Open Source</p>
+              <p className="mt-2.5 max-w-[52ch] text-[1.1875rem] font-medium">
               Profesjonalny system bibliograficzny klasy CRIS do katalogowania i zarządzania publikacjami pracowników jednostek
               naukowych. Modyfikowany pod najdrobniejsze zarządzenia Ministerstwa czy wahnięcia API PBN-u. Przez{" "}
               <span suppressHydrationWarning>
@@ -56,336 +113,174 @@ export default function HomePage() {
               </span>{" "}
               tworzony dla ludzi, zaś od 2026 również z myślą o maszynach. O dorobek uczelni zapytasz zwyczajnie —
               po polsku, wprost w BPP albo przez swojego asystenta AI, podłączonego natywnym serwerem MCP.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-4 animate-fade-in" style={{ animationDelay: "0.4s" }}>
-              <Button size="lg" asChild>
-                <Link href="/demo">Zamów serwis demo</Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <Link href="/o-systemie">Dowiedz się więcej</Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <Link href="/wyszukiwanie-ai">
-                  <Sparkles className="mr-2 h-5 w-5 text-primary" />
-                  Wyszukiwanie AI
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <Link href="/bpp-cris">
-                  <Globe className="mr-2 h-5 w-5 text-primary" />
-                  BPP-CRIS
-                </Link>
-              </Button>
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button size="lg" asChild>
+                  <Link href="/demo">Zamów serwis demo</Link>
+                </Button>
+                <Button size="lg" variant="outline" asChild>
+                  <Link href="/o-systemie">Dowiedz się więcej</Link>
+                </Button>
+                <Button size="lg" variant="outline" asChild>
+                  <Link href="/wyszukiwanie-ai">Wyszukiwanie AI</Link>
+                </Button>
+                <Button size="lg" variant="outline" asChild>
+                  <Link href="/bpp-cris">BPP-CRIS</Link>
+                </Button>
+              </div>
+            </div>
+            <div className="relative h-72 lg:h-auto">
+              <Image
+                src="/images/ewaluacja/szczegoly-autora.webp"
+                alt="Metryki autora w systemie BPP, dane fikcyjne"
+                width={1600}
+                height={1668}
+                sizes="900px"
+                priority
+                className="absolute left-0 top-0 w-[620px] max-w-none shadow-[-18px_18px_0_#c25e06] lg:w-[900px]"
+              />
+              <span className="absolute bottom-0 left-0 bg-foreground px-3.5 py-1.5 text-xs text-white">Dane fikcyjne</span>
             </div>
           </div>
         </section>
 
-        {/* Features Grid */}
-        <section className="pt-2 pb-20 px-4">
-          <div className="container mx-auto">
-            <div className="text-center mb-16 animate-fade-in">
-              <Image
-                src="/images/bpp-integracje.svg"
-                alt="Schemat wymiany danych BPP — wejścia (zgłoszenia przez formularz, PBN, Crossref, Web of Science, DSpace), BPP jako centralny hub informacji naukowej, wyjścia (PBN, OAI-PMH, API, serwer MCP dla modeli językowych, DSpace, raporty dla uczelni, ewaluacja z optymalizacją, wizualizacje, profile naukowców, strona WWW instytucji) oraz wyszukiwanie (zapytania QL, pełny tekst, formularz GUI, przeglądanie, język naturalny LLM, sztuczna inteligencja MCP)"
-                width={2000}
-                height={1800}
-                className="mx-auto mb-10 w-full max-w-4xl h-auto rounded-xl shadow-sm"
-              />
-              <h2 className="text-3xl font-bold mb-4">Kluczowe możliwości systemu</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
+        <section className="sekcja">
+          <div className="container">
+            <h2>BPP — centralny punkt przyjmowania i obróbki metadanych publikacji na uczelni</h2>
+            <SchematIntegracji />
+            <p className="mt-8 text-sm">
+              otwarte oprogramowanie, wsparcie komercyjne przez{" "}
+              <a href="https://www.iplweb.pl/" target="_blank" rel="noopener noreferrer" className="odsylacz">
+                iplweb.pl
+              </a>
+            </p>
+          </div>
+        </section>
+
+        <section className="sekcja bg-secondary">
+          <div className="container uklad">
+            <div>
+              <h2>Kluczowe możliwości systemu</h2>
+              <p className="mt-5 text-lg">
                 Kompleksowe rozwiązanie do zarządzania dorobkiem naukowym pracowników uczelni
               </p>
+              <Button size="lg" className="mt-7" asChild>
+                <Link href="/mozliwosci">Wszystkie możliwości systemu</Link>
+              </Button>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-stagger">
-              <Card>
-                <CardHeader>
-                  <BookOpen className="h-10 w-10 text-primary mb-2" />
-                  <CardTitle>Katalogowanie publikacji</CardTitle>
-                  <CardDescription>
-                    Dokumentowanie różnego typu publikacji: książki, artykuły, materiały konferencyjne
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <Users className="h-10 w-10 text-primary mb-2" />
-                  <CardTitle>Zarządzanie autorami</CardTitle>
-                  <CardDescription>
-                    Tworzenie wykazów dorobku naukowego pracowników przy awansach i konkursach
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-
-              <Link href="/mozliwosci#raporty" className="group block">
-                <Card className="card-hover h-full">
-                  <CardHeader>
-                    <BarChart3 className="h-10 w-10 text-primary mb-2" />
-                    <CardTitle>Raporty i analizy</CardTitle>
-                    <CardDescription>
-                      Generowanie raportów dla jednostek, wydziałów i indywidualnych autorów oraz metryki
-                      ewaluacyjne
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <span className="inline-flex items-center text-sm font-medium text-primary">
-                      Raporty i metryki ewaluacyjne
-                      <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </CardContent>
-                </Card>
-              </Link>
-
-              <Card>
-                <CardHeader>
-                  <Search className="h-10 w-10 text-primary mb-2" />
-                  <CardTitle>Wyszukiwanie i przeglądanie</CardTitle>
-                  <CardDescription>
-                    Pełnotekstowe wyszukiwanie, filtry i zaawansowane zapytania w publicznym katalogu
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <Download className="h-10 w-10 text-primary mb-2" />
-                  <CardTitle>Import danych</CardTitle>
-                  <CardDescription>
-                    Automatyczne pobieranie danych z krajowych i światowych źródeł
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2">
-                    <Badge variant="secondary">PBN</Badge>
-                    <Badge variant="secondary">DSpace</Badge>
-                    <Badge variant="secondary">Crossref</Badge>
-                    <Badge variant="secondary">Web of Science</Badge>
-                    <Badge variant="secondary">BibTeX</Badge>
-                    <Badge variant="secondary">Plik PDF</Badge>
-                    <Badge variant="secondary">Zgłoszenia prac</Badge>
-                    <Badge variant="secondary">Inne</Badge>
+            <ul className="spis">
+              {FUNKCJE.map(({ title, text, tags, link }) => (
+                <li key={title}>
+                  <h3>{title}</h3>
+                  <div>
+                    <p>{text}</p>
+                    {tags && <p className="mt-2">{tags}</p>}
+                    {link && (
+                      <p className="mt-2">
+                        <Link href={link.href} className="odsylacz">
+                          {link.label}
+                        </Link>
+                      </p>
+                    )}
                   </div>
-                  <Link
-                    href="/harmonogram#migracja"
-                    className="mt-4 inline-block text-sm font-medium text-primary hover:underline"
-                  >
-                    Przeniesiemy też dane z Waszego dotychczasowego systemu →
-                  </Link>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <Upload className="h-10 w-10 text-primary mb-2" />
-                  <CardTitle>Eksport danych</CardTitle>
-                  <CardDescription>
-                    Udostępnianie i wymiana danych z systemami zewnętrznymi
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2">
-                    <Badge variant="secondary">PBN</Badge>
-                    <Badge variant="secondary">DSpace</Badge>
-                    <Badge variant="secondary">JSON API</Badge>
-                    <Badge variant="secondary">OAI-PMH</Badge>
-                    <Badge variant="secondary">Strona WWW</Badge>
-                    <Badge variant="secondary">BibTeX</Badge>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Dwa kafle na całą szerokość: 12 pozostałych wypełnia rzędy po 2 i po 3. */}
-              <Link href="/mozliwosci#redagowanie" className="group block md:col-span-2 lg:col-span-3">
-                <Card className="card-hover h-full">
-                  <CardHeader>
-                    <PencilLine className="h-10 w-10 text-primary mb-2" />
-                    <CardTitle>Redagowanie</CardTitle>
-                    <CardDescription>
-                      Moduł dla bibliotekarzy i redaktorów: wprowadzanie, poprawianie i porządkowanie bazy publikacji
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex flex-wrap gap-2">
-                      <Badge variant="secondary">Wyszukiwanie po tytule, autorze, DOI i ISBN</Badge>
-                      <Badge variant="secondary">Dodawanie po DOI, z PBN i BibTeX</Badge>
-                      <Badge variant="secondary">Uzupełnianie z Crossref i PBN</Badge>
-                      <Badge variant="secondary">Historia zmian z przywracaniem wersji</Badge>
-                      <Badge variant="secondary">Wykrywanie duplikatów</Badge>
-                      <Badge variant="secondary">Kosz</Badge>
-                      <Badge variant="secondary">Uprawnienia przez grupy</Badge>
-                    </div>
-                    <span className="mt-4 inline-flex items-center text-sm font-medium text-primary">
-                      Możliwości redagowania
-                      <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </CardContent>
-                </Card>
-              </Link>
-
-              <Link href="/wyszukiwanie-ai" className="group block md:col-span-2 lg:col-span-3">
-                <Card className="card-hover h-full border-primary/40 bg-primary/5">
-                  <CardHeader>
-                    <Sparkles className="h-10 w-10 text-primary mb-2" />
-                    <CardTitle>Wyszukiwanie AI</CardTitle>
-                    <CardDescription>
-                      Redaktor pyta własnymi słowami, a BPP zamienia pytanie na zapytanie do bazy i pokazuje wynik
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex flex-wrap gap-2">
-                      <Badge variant="secondary">„wspólne prace Kowalskiego i Nowaka”</Badge>
-                      <Badge variant="secondary">„publikacje bez DOI z lat 2021–2022”</Badge>
-                      <Badge variant="secondary">„najlepsi autorzy Wydziału Prawa”</Badge>
-                      <Badge variant="secondary">„ile prac miał każdy wydział”</Badge>
-                    </div>
-                    <span className="mt-4 inline-flex items-center text-sm font-medium text-primary">
-                      Przykłady pytań i odpowiedzi
-                      <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </CardContent>
-                </Card>
-              </Link>
-
-              <Link href="/bpp-ai" className="group block">
-                <Card className="card-hover h-full">
-                  <CardHeader>
-                    <Bot className="h-10 w-10 text-primary mb-2" />
-                    <CardTitle>Asystent AI przez serwer MCP</CardTitle>
-                    <CardDescription>
-                      Podłącz bazę do Claude, ChatGPT lub innego asystenta i pytaj o dorobek naukowy zwykłym językiem
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <span className="inline-flex items-center text-sm font-medium text-primary">
-                      Poznaj BPP-MCP
-                      <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </CardContent>
-                </Card>
-              </Link>
-
-              <Card>
-                <CardHeader>
-                  <Network className="h-10 w-10 text-primary mb-2" />
-                  <CardTitle>Federacje</CardTitle>
-                  <CardDescription>
-                    Obsługa wielu instytucji na jednej instalacji oprogramowania
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <Award className="h-10 w-10 text-primary mb-2" />
-                  <CardTitle>Wsparcie ewaluacji</CardTitle>
-                  <CardDescription>
-                    Automatyczna punktacja wg list MNiSW, analiza slotów i przygotowanie danych do ewaluacji
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <Unlock className="h-10 w-10 text-primary mb-2" />
-                  <CardTitle>Open Access</CardTitle>
-                  <CardDescription>
-                    Automatyczna klasyfikacja i monitorowanie publikacji w otwartym dostępie
-                  </CardDescription>
-                </CardHeader>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <Globe className="h-10 w-10 text-primary mb-2" />
-                  <CardTitle>Dostęp przez WWW</CardTitle>
-                  <CardDescription>Interfejs webowy dostępny z każdego urządzenia i przeglądarki</CardDescription>
-                </CardHeader>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <Shield className="h-10 w-10 text-primary mb-2" />
-                  <CardTitle>Licencja MIT</CardTitle>
-                  <CardDescription>Oprogramowanie open source bez dodatkowych opłat licencyjnych</CardDescription>
-                </CardHeader>
-              </Card>
-            </div>
-
-            <div className="mt-10 text-center">
-              <Button size="lg" variant="outline" asChild>
-                <Link href="/mozliwosci">
-                  Wszystkie możliwości systemu
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        {/* Stats Section */}
-        <section className="py-20 px-4 bg-muted/20">
-          <div className="container mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-12 animate-fade-in">BPP w skrócie</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 animate-stagger">
-              <div className="bg-card p-8 rounded-lg border">
-                <div className="text-4xl font-bold text-primary mb-2" suppressHydrationWarning>
-                  {latRozwoju}
+        <section className="sekcja">
+          <div className="container grid items-center gap-x-16 gap-y-8 lg:grid-cols-[5fr_7fr]">
+            <div>
+              <h2>Raporty i analizy</h2>
+              <p className="mb-5 mt-4 text-lg">
+                Generowanie raportów dla jednostek, wydziałów i indywidualnych autorów oraz metryki ewaluacyjne
+              </p>
+              <Link href="/mozliwosci#raporty" className="odsylacz">
+                Raporty i metryki ewaluacyjne
+              </Link>
+            </div>
+            <Zrzut src="/images/ewaluacja/wykorzystanie-slotow.webp" alt="Wykorzystanie slotów w BPP, dane fikcyjne" height={1368} />
+          </div>
+        </section>
+
+        <section className="sekcja bg-foreground text-white">
+          <div className="container grid items-center gap-x-16 gap-y-8 lg:grid-cols-[5fr_7fr]">
+            <div>
+              <h2>Wyszukiwanie AI</h2>
+              <p className="mb-5 mt-4 text-lg">
+                Redaktor pyta własnymi słowami, a BPP zamienia pytanie na zapytanie do bazy i pokazuje wynik
+              </p>
+              <ul className="mb-6 text-[1.375rem] font-semibold leading-snug">
+                {PYTANIA.map((pytanie) => (
+                  <li key={pytanie} className="py-1.5">
+                    {pytanie}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/wyszukiwanie-ai" className="odsylacz">
+                Przykłady pytań i odpowiedzi
+              </Link>
+            </div>
+            <Zrzut src="/images/wyszukiwanie-ai/ranking.webp" alt="Ranking autorów Wydziału Prawa w BPP, dane fikcyjne" height={976} />
+          </div>
+        </section>
+
+        <section className="sekcja">
+          <div className="container grid items-center gap-x-16 gap-y-8 lg:grid-cols-[5fr_7fr]">
+            <div>
+              <h2>Redagowanie</h2>
+              <p className="mb-5 mt-4 text-lg">
+                Moduł dla bibliotekarzy i redaktorów: wprowadzanie, poprawianie i porządkowanie bazy publikacji
+              </p>
+              <ul className="mb-6">
+                {REDAGOWANIE.map((funkcja) => (
+                  <li key={funkcja} className="py-0.5">
+                    {funkcja}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/mozliwosci#redagowanie" className="odsylacz">
+                Możliwości redagowania
+              </Link>
+            </div>
+            <Zrzut src="/images/odczyt-pdf/importer-autorzy.webp" alt="Importer publikacji w BPP, dane fikcyjne" height={1313} />
+          </div>
+        </section>
+
+        <Nowosci />
+
+        <section className="sekcja">
+          <div className="container">
+            <h2>BPP w skrócie</h2>
+            <dl className="mt-10 grid grid-cols-2 justify-between gap-8 md:grid-cols-3 lg:grid-cols-[repeat(6,auto)]">
+              {wSkrocie.map(([liczba, opis]) => (
+                <div key={opis} className="flex flex-col">
+                  <dt className="order-2 mt-2 max-w-[15ch] leading-snug" suppressHydrationWarning>
+                    {opis}
+                  </dt>
+                  <dd className="text-[2.75rem] font-[760] leading-none lg:text-[3.5rem]" suppressHydrationWarning>
+                    {liczba}
+                  </dd>
                 </div>
-                <div className="text-muted-foreground" suppressHydrationWarning>
-                  {odmienLata(latRozwoju)} rozwoju
-                </div>
-              </div>
-              <div className="bg-card p-8 rounded-lg border">
-                <div className="text-4xl font-bold text-primary mb-2">MIT</div>
-                <div className="text-muted-foreground">licencja open source</div>
-              </div>
-              <div className="bg-card p-8 rounded-lg border">
-                <div className="text-4xl font-bold text-primary mb-2">0 zł</div>
-                <div className="text-muted-foreground">za licencję</div>
-              </div>
-              <div className="bg-card p-8 rounded-lg border">
-                <div className="text-4xl font-bold text-primary mb-2">7+</div>
-                <div className="text-muted-foreground">aktywnych wdrożeń</div>
-              </div>
-              <div className="bg-card p-8 rounded-lg border">
-                <div className="text-4xl font-bold text-primary mb-2">15+</div>
-                <div className="text-muted-foreground">integracji i standardów wymiany danych</div>
-              </div>
-              <div className="bg-card p-8 rounded-lg border">
-                <div className="text-4xl font-bold text-primary mb-2">AI</div>
-                <div className="text-muted-foreground">natywny serwer MCP</div>
-              </div>
-            </div>
+              ))}
+            </dl>
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section className="py-20 px-4">
-          <div className="container mx-auto text-center animate-fade-in">
-            <h2 className="text-3xl font-bold mb-4">Chcesz zobaczyć BPP u siebie?</h2>
-            <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Zamów serwis demonstracyjny lub skontaktuj się z nami w sprawie wdrożenia
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" asChild>
-                <BookingLink>
-                  <Calendar className="mr-2 h-5 w-5" />
-                  Umów spotkanie
-                </BookingLink>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <Link href="/demo">Zamów serwis demo</Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <Link href="/kontakt">Skontaktuj się</Link>
-              </Button>
-            </div>
-          </div>
-        </section>
+        <Zaproszenie>Zamów serwis demonstracyjny lub skontaktuj się z nami w sprawie wdrożenia</Zaproszenie>
       </main>
 
       <Footer />
+    </div>
+  )
+}
+
+/** Zrzut ekranu przycięty od dołu: na stronie głównej ma pokazać charakter strony, nie całość. */
+function Zrzut({ src, alt, height }: { src: string; alt: string; height: number }) {
+  return (
+    <div className="max-h-[430px] overflow-hidden border">
+      <Image src={src} alt={alt} width={1600} height={height} sizes="(min-width: 1024px) 670px, 100vw" className="h-auto w-full" />
     </div>
   )
 }

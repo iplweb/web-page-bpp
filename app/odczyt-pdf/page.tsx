@@ -86,10 +86,9 @@ function Shots({ shots }: { shots: typeof editorShots }) {
             alt={shot.alt}
             width={shot.width}
             height={shot.height}
-            sizes="(max-width: 1024px) 100vw, 992px"
-            className="h-auto w-full rounded-lg border shadow-sm"
+            sizes="(max-width: 1024px) 100vw, 992px" className="h-auto w-full border"
           />
-          <figcaption className="mt-3 text-center text-sm text-muted-foreground">{shot.caption}</figcaption>
+          <figcaption className="mt-3 text-sm text-muted-foreground">{shot.caption}</figcaption>
         </figure>
       ))}
     </div>
@@ -101,10 +100,10 @@ export default function OdczytPdfPage() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">
-        <div className="container mx-auto max-w-5xl px-4 py-12">
-          <div className="mb-12 text-center">
-            <h1 className="mb-6 text-4xl font-bold text-balance">Import publikacji z pliku PDF</h1>
-            <p className="mx-auto max-w-3xl text-xl text-muted-foreground text-pretty">
+        <div className="container pb-24">
+          <div className="pas">
+            <h1>Import publikacji z pliku PDF</h1>
+            <p>
               Przeciągnij plik — dane pracy wpiszą się same.
             </p>
           </div>
@@ -113,7 +112,6 @@ export default function OdczytPdfPage() {
             {points.map((point) => (
               <Card key={point.title}>
                 <CardHeader>
-                  <point.icon className="mb-2 h-10 w-10 text-primary" />
                   <CardTitle>{point.title}</CardTitle>
                   <CardDescription>{point.description}</CardDescription>
                 </CardHeader>
@@ -121,8 +119,8 @@ export default function OdczytPdfPage() {
             ))}
           </div>
 
-          <section id="przyklad" className="mb-16 scroll-mt-24">
-            <h2 className="mb-4 text-3xl font-bold text-balance">Od pliku do rekordu</h2>
+          <section id="przyklad" className="mb-16">
+            <h2 className="mb-4">Od pliku do rekordu</h2>
             <div className="grid items-center gap-8 md:grid-cols-2">
               <p className="text-lg text-muted-foreground text-pretty">
                 Tak wygląda pierwsza strona przykładowego artykułu. Nie ma w nim numeru DOI, więc tytuł, rok
@@ -133,24 +131,23 @@ export default function OdczytPdfPage() {
                 alt="Pierwsza strona przykładowego artykułu w PDF: tytuł, trzech autorów z afiliacjami, streszczenie i słowa kluczowe"
                 width={1075}
                 height={1021}
-                sizes="(max-width: 768px) 100vw, 480px"
-                className="h-auto w-full rounded-lg border shadow-sm"
+                sizes="(max-width: 768px) 100vw, 480px" className="h-auto w-full border"
               />
             </div>
 
-            <h3 className="mb-4 mt-12 text-2xl font-bold">Redaktor: importer publikacji</h3>
+            <h3 className="mb-4 mt-12">Redaktor: importer publikacji</h3>
             <Shots shots={editorShots} />
 
-            <h3 className="mb-4 mt-12 text-2xl font-bold">Autor: „Zgłoś publikację”</h3>
+            <h3 className="mb-4 mt-12">Autor: „Zgłoś publikację”</h3>
             <Shots shots={authorShots} />
 
-            <p className="mt-6 text-center text-sm text-muted-foreground">
+            <p className="mt-6 text-sm text-muted-foreground">
               Zrzuty z bazy demonstracyjnej. Artykuł i osoby są zmyślone.
             </p>
           </section>
 
-          <section id="technologia" className="mb-16 scroll-mt-24">
-            <h2 className="mb-4 text-3xl font-bold text-balance">Technologia</h2>
+          <section id="technologia" className="mb-16">
+            <h2 className="mb-4">Technologia</h2>
             <p className="text-lg text-muted-foreground text-pretty">
               <strong className="text-foreground">GROBID</strong> — otwarte oprogramowanie (licencja Apache 2.0), które
               rozpoznaje budowę artykułów naukowych za pomocą uczenia maszynowego. Działa jako osobna usługa obok BPP, na
@@ -158,8 +155,8 @@ export default function OdczytPdfPage() {
             </p>
           </section>
 
-          <section id="wymagania" className="mb-16 scroll-mt-24">
-            <h2 className="mb-4 text-3xl font-bold text-balance">Dodatkowe wymagania</h2>
+          <section id="wymagania" className="mb-16">
+            <h2 className="mb-4">Dodatkowe wymagania</h2>
             <p className="mb-4 text-lg text-muted-foreground text-pretty">
               Funkcja jest opcjonalna — włącza ją administrator. Potrzebuje dodatkowo ok. 5 GB pamięci RAM i 4 GB miejsca
               na dysku.
@@ -171,7 +168,7 @@ export default function OdczytPdfPage() {
             </p>
           </section>
 
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
               <BookingLink>Umów rozmowę</BookingLink>
             </Button>

@@ -1,7 +1,6 @@
 import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
 import Link from "next/link"
-import { Monitor, Server, Container } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { WymaganiaSerwera } from "@/components/wymagania-serwera"
@@ -18,16 +17,17 @@ export default function WymaganiaPage() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">
-        <div className="container mx-auto max-w-4xl px-4 py-12">
-          <h1 className="mb-4 text-center text-4xl font-bold text-balance">Wymagania systemowe</h1>
-          <p className="mx-auto mb-12 max-w-2xl text-center text-lg text-muted-foreground text-pretty">
+        <div className="container pb-24">
+          <div className="pas">
+          <h1>Wymagania systemowe</h1>
+          <p>
             Wybierz wielkość bazy, ilość plików i funkcje dodatkowe — wymagania serwera przeliczą się same. Gotowy opis skopiujesz jednym przyciskiem.
           </p>
+          </div>
 
           <div className="grid gap-6">
             <Card>
               <CardHeader>
-                <Container className="mb-2 h-8 w-8 text-primary" />
                 <CardTitle>System operacyjny</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3 text-sm text-muted-foreground">
@@ -48,7 +48,6 @@ export default function WymaganiaPage() {
             </Card>
             <Card>
               <CardHeader>
-                <Server className="mb-2 h-8 w-8 text-primary" />
                 <CardTitle>Serwer</CardTitle>
               </CardHeader>
               <CardContent>
@@ -59,7 +58,6 @@ export default function WymaganiaPage() {
 
             <Card>
               <CardHeader>
-                <Monitor className="mb-2 h-8 w-8 text-primary" />
                 <CardTitle>Użytkownicy</CardTitle>
               </CardHeader>
               <CardContent>

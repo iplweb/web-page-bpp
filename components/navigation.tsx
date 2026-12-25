@@ -1,21 +1,10 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu"
+import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
-import Image from "next/image"
-import { useState } from "react"
-import { Menu, X } from "lucide-react"
 
 type NavItem = {
   name: string
@@ -23,9 +12,9 @@ type NavItem = {
   description: string
 }
 
-type NavEntry = { name: string; href: string } | { name: string; items: NavItem[] }
+type NavGroup = { name: string; items: NavItem[] }
 
-const navigation: NavEntry[] = [
+const navigation: NavGroup[] = [
   {
     name: "O systemie",
     items: [
@@ -109,161 +98,163 @@ const navigation: NavEntry[] = [
   },
 ]
 
-const isGroup = (entry: NavEntry): entry is { name: string; items: NavItem[] } => "items" in entry
 // Links to other sites open in a new tab.
 const externalProps = (href: string) =>
   href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {}
-const lastGroup = navigation.filter(isGroup).at(-1)
+
+const CLOSE_DELAY_MS = 300
+
+// Zakładka z logo wysuwa się tylko przy pierwszym wejściu, nie przy każdej zmianie strony.
+let tabShown = false
+
+function GroupLinks({ items, pathname, onNavigate }: { items: NavItem[]; pathname: string; onNavigate: () => void }) {
+  return (
+    <ul>
+      {items.map((item) => (
+        <li key={item.href}>
+          <Link
+            href={item.href}
+            {...externalProps(item.href)}
+            onClick={onNavigate}
+            aria-current={pathname === item.href ? "page" : undefined}
+            className="block px-5 py-2.5 hover:bg-secondary aria-[current=page]:border-l-[6px] aria-[current=page]:border-[var(--pomarancz)] aria-[current=page]:pl-3.5"
+          >
+            <span className="block font-bold leading-tight">{item.name}</span>
+            <span className="mt-0.5 block text-xs leading-snug">{item.description}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export function Navigation() {
   const pathname = usePathname()
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [open, setOpen] = useState<string | null>(null)
+  // Menu otwarte najechaniem zamyka się po zjechaniu, a przypięte kliknięciem zostaje.
+  const [pinned, setPinned] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [animateTab] = useState(!tabShown)
+  const desktopRef = useRef<HTMLElement>(null)
+  const closeTimer = useRef<number | undefined>(undefined)
+
+  const close = () => {
+    window.clearTimeout(closeTimer.current)
+    setOpen(null)
+    setPinned(false)
+    setMobileOpen(false)
+  }
+
+  useEffect(() => {
+    tabShown = true
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close()
+    }
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && desktopRef.current && !desktopRef.current.contains(event.target)) {
+        setOpen(null)
+        setPinned(false)
+      }
+    }
+    document.addEventListener("keydown", onKeyDown)
+    document.addEventListener("pointerdown", onPointerDown)
+    return () => {
+      window.clearTimeout(closeTimer.current)
+      document.removeEventListener("keydown", onKeyDown)
+      document.removeEventListener("pointerdown", onPointerDown)
+    }
+  }, [])
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/90 backdrop-blur-[100px] backdrop-saturate-200">
-      <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center space-x-3 no-animation">
+    <header className="relative z-50 bg-[var(--pomarancz)]">
+      <div className="container">
+        <div className="relative flex min-h-[116px] items-center justify-end md:min-h-24">
+          <Link
+            href="/"
+            className={cn("absolute left-0 top-0 z-10 bg-white p-3 md:p-5 md:pb-[18px]", animateTab && "zakladka-wjazd")}
+          >
             <Image
-              src="/images/logo-bpp.webp"
+              src="/images/logo-bpp-pion.png"
               alt="Bibliografia Publikacji Pracowników"
-              width={200}
-              height={40}
-              className="h-10 w-auto"
+              width={400}
+              height={603}
+              priority
+              sizes="112px"
+              className="h-auto w-[74px] md:w-28"
             />
           </Link>
 
-          <div className="hidden md:flex items-center">
-            <NavigationMenu>
-              <NavigationMenuList>
-                {navigation.map((entry) => {
-                  if (!isGroup(entry)) {
-                    return (
-                      <NavigationMenuItem key={entry.href}>
-                        <NavigationMenuLink asChild>
-                          <Link
-                            href={entry.href}
-                            className={cn(
-                              navigationMenuTriggerStyle,
-                              pathname === entry.href && "bg-primary text-primary-foreground hover:bg-primary/90",
-                            )}
-                          >
-                            {entry.name}
-                          </Link>
-                        </NavigationMenuLink>
-                      </NavigationMenuItem>
-                    )
-                  }
+          <nav aria-label="Menu główne" ref={desktopRef} className="hidden gap-1 md:flex lg:gap-3">
+            {navigation.map((group, index) => {
+              const isOpen = open === group.name
+              const isActive = group.items.some((item) => item.href === pathname)
+              return (
+                <div
+                  key={group.name}
+                  className="relative"
+                  onPointerEnter={(event) => {
+                    if (event.pointerType !== "mouse") return
+                    window.clearTimeout(closeTimer.current)
+                    if (!pinned) setOpen(group.name)
+                  }}
+                  onPointerLeave={(event) => {
+                    if (event.pointerType !== "mouse" || pinned) return
+                    closeTimer.current = window.setTimeout(() => setOpen(null), CLOSE_DELAY_MS)
+                  }}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`menu-${index}`}
+                    onClick={() => {
+                      window.clearTimeout(closeTimer.current)
+                      const unpin = pinned && isOpen
+                      setOpen(unpin ? null : group.name)
+                      setPinned(!unpin)
+                    }}
+                    className={cn(
+                      "px-2.5 py-3 font-semibold decoration-[3px] underline-offset-[7px] hover:underline",
+                      (isOpen || isActive) && "underline",
+                    )}
+                  >
+                    {group.name}
+                  </button>
+                  <div
+                    id={`menu-${index}`}
+                    hidden={!isOpen}
+                    className={cn(
+                      "absolute top-full w-[340px] bg-white py-3 shadow-[0_14px_34px_#2a120440]",
+                      index < 2 ? "left-0" : "right-0",
+                    )}
+                  >
+                    <GroupLinks items={group.items} pathname={pathname} onNavigate={close} />
+                  </div>
+                </div>
+              )
+            })}
+          </nav>
 
-                  const isActiveGroup = entry.items.some((item) => item.href === pathname)
-
-                  return (
-                    <NavigationMenuItem key={entry.name}>
-                      <NavigationMenuTrigger
-                        className={cn(isActiveGroup && "bg-primary text-primary-foreground hover:bg-primary/90")}
-                      >
-                        {entry.name}
-                      </NavigationMenuTrigger>
-                      {/* the last group sits near the right edge: a centred panel would leave the screen */}
-                      <NavigationMenuContent
-                        className={cn(entry === lastGroup && "left-auto right-0 translate-x-0")}
-                      >
-                        <ul className="w-[320px] p-2">
-                          {entry.items.map((item) => (
-                            <li key={item.href}>
-                              <NavigationMenuLink asChild>
-                                <Link
-                                  href={item.href}
-                                  {...externalProps(item.href)}
-                                  className={cn(
-                                    "group/item block rounded-md p-3 transition-colors focus:outline-none",
-                                    "hover:bg-accent hover:text-accent-foreground",
-                                    "focus-visible:bg-accent focus-visible:text-accent-foreground",
-                                    pathname === item.href && "bg-accent/10",
-                                  )}
-                                >
-                                  <span className="text-sm font-medium leading-none">{item.name}</span>
-                                  <p
-                                    className={cn(
-                                      "mt-1.5 text-xs leading-snug text-muted-foreground transition-colors",
-                                      "group-hover/item:text-accent-foreground/85",
-                                      "group-focus-visible/item:text-accent-foreground/85",
-                                    )}
-                                  >
-                                    {item.description}
-                                  </p>
-                                </Link>
-                              </NavigationMenuLink>
-                            </li>
-                          ))}
-                        </ul>
-                      </NavigationMenuContent>
-                    </NavigationMenuItem>
-                  )
-                })}
-              </NavigationMenuList>
-            </NavigationMenu>
-          </div>
-
-          <div className="md:hidden">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2"
-              aria-label={isMobileMenuOpen ? "Zamknij menu" : "Otwórz menu"}
-              aria-expanded={isMobileMenuOpen}
-            >
-              {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
-          </div>
+          <button
+            type="button"
+            aria-expanded={mobileOpen}
+            aria-controls="menu-telefon"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="px-2 py-3 font-semibold underline-offset-[7px] aria-expanded:underline aria-expanded:decoration-[3px] md:hidden"
+          >
+            {mobileOpen ? "Zamknij menu" : "Menu"}
+          </button>
         </div>
 
-        {isMobileMenuOpen && (
-          <div className="md:hidden border-t bg-background/90 backdrop-blur-[100px] backdrop-saturate-200">
-            <nav className="flex flex-col gap-1 p-4">
-              {navigation.map((entry) => {
-                if (!isGroup(entry)) {
-                  return (
-                    <Link key={entry.href} href={entry.href} onClick={() => setIsMobileMenuOpen(false)}>
-                      <Button
-                        variant={pathname === entry.href ? "default" : "ghost"}
-                        size="sm"
-                        className="w-full justify-start text-sm font-medium"
-                      >
-                        {entry.name}
-                      </Button>
-                    </Link>
-                  )
-                }
-
-                return (
-                  <div key={entry.name} className="mt-2 first:mt-0">
-                    <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                      {entry.name}
-                    </p>
-                    {entry.items.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        {...externalProps(item.href)}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        <Button
-                          variant={pathname === item.href ? "default" : "ghost"}
-                          size="sm"
-                          className="w-full justify-start text-sm font-medium"
-                        >
-                          {item.name}
-                        </Button>
-                      </Link>
-                    ))}
-                  </div>
-                )
-              })}
-            </nav>
+        <nav id="menu-telefon" aria-label="Menu główne" hidden={!mobileOpen} className="pb-6 pt-6 md:hidden">
+          <div className="bg-white py-4">
+            {navigation.map((group) => (
+              <div key={group.name} className="mt-5 first:mt-0">
+                <p className="px-5 pb-1 text-sm font-semibold text-primary">{group.name}</p>
+                <GroupLinks items={group.items} pathname={pathname} onNavigate={close} />
+              </div>
+            ))}
           </div>
-        )}
+        </nav>
       </div>
     </header>
   )

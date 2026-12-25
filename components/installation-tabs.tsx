@@ -47,12 +47,11 @@ function CodeBlock({ children }: { children: React.ReactNode }) {
   }, [text])
 
   return (
-    <div className="bg-muted rounded-lg p-4 my-2 relative group">
+    <div className="bg-muted p-4 my-2 relative group">
       <code className="text-sm whitespace-pre-wrap break-words pr-10">{children}</code>
       <button
         data-event="Instalacja: kopia polecenia"
-        onClick={handleCopy}
-        className="absolute top-3 right-3 p-1.5 rounded-md bg-background/80 border border-border opacity-0 group-hover:opacity-100 transition-opacity"
+        onClick={handleCopy} className="absolute top-3 right-3 p-1.5 bg-background/80 border border-border opacity-0 group-hover:opacity-100"
         title="Kopiuj do schowka"
       >
         {copied ? <Check className="!h-4 !w-4 text-green-600" /> : <Copy className="!h-4 !w-4 text-muted-foreground" />}
@@ -77,7 +76,7 @@ function Step({ number, title, children }: { number: number; title: string; chil
 
 function AppShortcut({ src, label }: { src: string; label: string }) {
   return (
-    <div className="mt-3 flex items-center gap-3 rounded-lg border border-border bg-card p-3">
+    <div className="mt-3 flex items-center gap-3 border border-border bg-card p-3">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt={`Ikona ${label}`} className="h-12 w-12 shrink-0" />
       <span className="text-sm font-medium text-foreground">{label}</span>
@@ -103,17 +102,17 @@ function CloneAndRun({ stepStart, variant = "default" }: { stepStart: number; va
             <p>
               Git Bash startuje w katalogu domowym użytkownika, więc najpierw przejdź na
               pulpit — dzięki temu katalog{" "}
-              <code className="bg-muted px-1.5 py-0.5 rounded text-xs">bpp-deploy</code>{" "}
+              <code className="bg-muted px-1.5 py-0.5 text-xs">bpp-deploy</code>{" "}
               będziesz mieć zawsze pod ręką:
             </p>
             <CodeBlock>{"cd Desktop\ngit clone https://github.com/iplweb/bpp-deploy.git"}</CodeBlock>
             <p className="mt-2">
               Na dysku katalog pulpitu nazywa się{" "}
-              <code className="bg-muted px-1.5 py-0.5 rounded text-xs">Desktop</code> także
-              w polskiej wersji Windows. Jeśli <code className="bg-muted px-1.5 py-0.5 rounded text-xs">cd Desktop</code>{" "}
+              <code className="bg-muted px-1.5 py-0.5 text-xs">Desktop</code> także
+              w polskiej wersji Windows. Jeśli <code className="bg-muted px-1.5 py-0.5 text-xs">cd Desktop</code>{" "}
               zgłosi brak katalogu, pulpit przejął OneDrive — wpisz wtedy{" "}
-              <code className="bg-muted px-1.5 py-0.5 rounded text-xs">cd OneDrive/Desktop</code>{" "}
-              lub <code className="bg-muted px-1.5 py-0.5 rounded text-xs">cd OneDrive/Pulpit</code>.
+              <code className="bg-muted px-1.5 py-0.5 text-xs">cd OneDrive/Desktop</code>{" "}
+              lub <code className="bg-muted px-1.5 py-0.5 text-xs">cd OneDrive/Pulpit</code>.
             </p>
           </>
         ) : variant === "wsl" ? (
@@ -123,10 +122,10 @@ function CloneAndRun({ stepStart, variant = "default" }: { stepStart: number; va
               do tego najlepszym miejscem:
             </p>
             <CodeBlock>{"cd ~\ngit clone https://github.com/iplweb/bpp-deploy.git"}</CodeBlock>
-            <div className="mt-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg p-3">
+            <div className="mt-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 p-3">
               <p className="text-amber-800 dark:text-amber-200 font-medium text-xs">
                 Ważne: nie klonuj repozytorium do{" "}
-                <code className="bg-amber-100 dark:bg-amber-900 px-1 rounded">/mnt/c/…</code>,
+                <code className="bg-amber-100 dark:bg-amber-900 px-1">/mnt/c/…</code>,
                 czyli na dysk C:, pulpit czy do Dokumentów. Na granicy systemów plików Windows
                 i Linuksa kontenery działają bardzo wolno, a uprawnienia plików nie przenoszą
                 się poprawnie.
@@ -134,9 +133,9 @@ function CloneAndRun({ stepStart, variant = "default" }: { stepStart: number; va
             </div>
             <p className="mt-2">
               Do plików zajrzysz z Eksploratora — wpisz w Ubuntu{" "}
-              <code className="bg-muted px-1.5 py-0.5 rounded text-xs">explorer.exe .</code>{" "}
+              <code className="bg-muted px-1.5 py-0.5 text-xs">explorer.exe .</code>{" "}
               albo otwórz ścieżkę{" "}
-              <code className="bg-muted px-1.5 py-0.5 rounded text-xs">{"\\\\wsl$\\Ubuntu\\home"}</code>.
+              <code className="bg-muted px-1.5 py-0.5 text-xs">{"\\\\wsl$\\Ubuntu\\home"}</code>.
             </p>
           </>
         ) : (
@@ -147,7 +146,7 @@ function CloneAndRun({ stepStart, variant = "default" }: { stepStart: number; va
       <Step number={stepStart + 1} title="Przejdź do katalogu i uruchom system">
         <CodeBlock>{"cd bpp-deploy\nmake"}</CodeBlock>
         <p className="mt-2">
-          Komenda <code className="bg-muted px-1.5 py-0.5 rounded text-xs">make</code> automatycznie
+          Komenda <code className="bg-muted px-1.5 py-0.5 text-xs">make</code> automatycznie
           utworzy konfigurację, wygeneruje hasła i przygotuje system do uruchomienia.
         </p>
       </Step>
@@ -158,8 +157,7 @@ function CloneAndRun({ stepStart, variant = "default" }: { stepStart: number; va
           <Link
             href="https://iplweb.github.io/bpp-deploy/"
             target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary underline underline-offset-4 hover:text-primary/80"
+            rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
           >
             pełnej dokumentacji wdrożenia bpp-deploy
           </Link>
@@ -190,29 +188,25 @@ export function InstallationTabs() {
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
         <TabsList className="w-full grid grid-cols-2 sm:grid-cols-4 !h-auto bg-transparent gap-3 p-0">
           <TabsTrigger
-            value="windows"
-            className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card px-4 py-5 shadow-sm transition-colors data-[state=active]:border-primary data-[state=active]:bg-primary/5 data-[state=active]:shadow-md"
+            value="windows" className="flex flex-col items-start gap-2 border border-border bg-card px-4 py-5 data-[state=active]:border-primary data-[state=active]:bg-primary/5 data-[state=active]:shadow-md"
           >
             <WindowsLogo className="!h-16 !w-16" />
             <span className="text-sm font-semibold">Windows</span>
           </TabsTrigger>
           <TabsTrigger
-            value="linux"
-            className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card px-4 py-5 shadow-sm transition-colors data-[state=active]:border-primary data-[state=active]:bg-primary/5 data-[state=active]:shadow-md"
+            value="linux" className="flex flex-col items-start gap-2 border border-border bg-card px-4 py-5 data-[state=active]:border-primary data-[state=active]:bg-primary/5 data-[state=active]:shadow-md"
           >
             <TuxLogo className="!h-16 !w-16" />
             <span className="text-sm font-semibold">Linux</span>
           </TabsTrigger>
           <TabsTrigger
-            value="macos"
-            className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card px-4 py-5 shadow-sm transition-colors data-[state=active]:border-primary data-[state=active]:bg-primary/5 data-[state=active]:shadow-md"
+            value="macos" className="flex flex-col items-start gap-2 border border-border bg-card px-4 py-5 data-[state=active]:border-primary data-[state=active]:bg-primary/5 data-[state=active]:shadow-md"
           >
             <AppleLogo className="!h-16 !w-16" />
             <span className="text-sm font-semibold">macOS</span>
           </TabsTrigger>
           <TabsTrigger
-            value="virtualbox"
-            className="flex flex-col items-center gap-2 rounded-xl border border-border bg-card px-4 py-5 shadow-sm transition-colors data-[state=active]:border-primary data-[state=active]:bg-primary/5 data-[state=active]:shadow-md"
+            value="virtualbox" className="flex flex-col items-start gap-2 border border-border bg-card px-4 py-5 data-[state=active]:border-primary data-[state=active]:bg-primary/5 data-[state=active]:shadow-md"
           >
             <Box className="!h-16 !w-16" strokeWidth={1.25} />
             <span className="text-sm font-semibold">VirtualBox</span>
@@ -231,8 +225,7 @@ export function InstallationTabs() {
               <Link
                 href="https://www.docker.com/products/docker-desktop/"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-4 hover:text-primary/80"
+                rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
               >
                 Docker Desktop dla macOS
               </Link>
@@ -260,8 +253,7 @@ export function InstallationTabs() {
                   <Link
                     href="https://docs.docker.com/engine/install/debian/"
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary underline underline-offset-4 hover:text-primary/80"
+                    rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                   >
                     Debiana
                   </Link>{" "}
@@ -269,13 +261,12 @@ export function InstallationTabs() {
                   <Link
                     href="https://docs.docker.com/engine/install/ubuntu/"
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary underline underline-offset-4 hover:text-primary/80"
+                    rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                   >
                     Ubuntu
                   </Link>
                   . Możesz też teraz to pominąć: po kroku 3 wpisz w katalogu bpp-deploy{" "}
-                  <code className="bg-muted px-1.5 py-0.5 rounded text-xs">make install-docker</code>
+                  <code className="bg-muted px-1.5 py-0.5 text-xs">make install-docker</code>
                   {" "}i dopiero potem dodaj się do grupy docker (krok 2).
                 </p>
               </TabsContent>
@@ -289,8 +280,7 @@ export function InstallationTabs() {
                   <Link
                     href="https://docs.docker.com/engine/install/fedora/"
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary underline underline-offset-4 hover:text-primary/80"
+                    rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                   >
                     instrukcja Dockera dla Fedory
                   </Link>
@@ -323,13 +313,12 @@ export function InstallationTabs() {
         </TabsContent>
 
         <TabsContent value="windows" className="mt-4">
-          <div className="mb-6 rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm">
+          <div className="mb-6 border border-primary/30 bg-primary/5 p-4 text-sm">
             <p className="font-semibold text-foreground">Najprościej: gotowy instalator BPP dla Windows</p>
             <p className="mt-1 text-muted-foreground">
               Pobierz mały plik{" "}
               <Link
-                href="https://github.com/iplweb/bpp-wsl/releases/download/v0.5.0/BPP-Setup-0.5.0.exe"
-                className="text-primary underline underline-offset-4 hover:text-primary/80 font-medium"
+                href="https://github.com/iplweb/bpp-wsl/releases/download/v0.5.0/BPP-Setup-0.5.0.exe" className="text-primary underline underline-offset-4 hover:text-primary/80 font-medium"
               >
                 BPP-Setup-0.5.0.exe
               </Link>{" "}
@@ -337,8 +326,7 @@ export function InstallationTabs() {
               <Link
                 href="https://github.com/iplweb/bpp-wsl/releases/tag/v0.5.0"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-4 hover:text-primary/80"
+                rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
               >
                 BPP dla Windows 0.5.0
               </Link>{" "}
@@ -346,8 +334,7 @@ export function InstallationTabs() {
               <Link
                 href="https://github.com/iplweb/bpp-wsl"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-4 hover:text-primary/80"
+                rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
               >
                 iplweb/bpp-wsl
               </Link>{" "}
@@ -356,8 +343,7 @@ export function InstallationTabs() {
               <Link
                 href="https://github.com/iplweb/bpp-wsl#instalacja-krok-po-kroku"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-4 hover:text-primary/80"
+                rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
               >
                 README
               </Link>
@@ -372,7 +358,7 @@ export function InstallationTabs() {
             />
           </div>
 
-          <details className="rounded-lg border border-border bg-card p-4">
+          <details className="border border-border bg-card p-4">
             <summary className="cursor-pointer text-sm">
               <span className="font-semibold text-foreground">Alternatywnie: ręcznie przez WSL2</span>
               <span className="mt-1 block text-muted-foreground">
@@ -394,16 +380,15 @@ export function InstallationTabs() {
                   <Link
                     href="https://learn.microsoft.com/pl-pl/windows/wsl/install"
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary underline underline-offset-4 hover:text-primary/80"
+                    rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                   >
                     WSL2
                   </Link>
                   {" "}i instaluje dystrybucję Ubuntu, po czym prosi o restart komputera. Jeśli WSL
                   jest już włączony, nic nie zepsuje — po prostu to zgłosi (stan sprawdzisz też
-                  przez <code className="bg-muted px-1.5 py-0.5 rounded text-xs">wsl --status</code>).
+                  przez <code className="bg-muted px-1.5 py-0.5 text-xs">wsl --status</code>).
                 </p>
-                <div className="mt-3 bg-muted rounded-lg border border-border p-3 text-xs">
+                <div className="mt-3 bg-muted border border-border p-3 text-xs">
                   <p>
                     Wymagany jest Windows 11 albo Windows 10 w wersji 2004 (build 19041) lub
                     nowszej, z włączoną wirtualizacją w BIOS/UEFI — dokładnie te same wymagania,
@@ -411,8 +396,7 @@ export function InstallationTabs() {
                     <Link
                       href="https://learn.microsoft.com/pl-pl/windows/wsl/install-manual"
                       target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary underline underline-offset-4 hover:text-primary/80"
+                      rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                     >
                       ręcznie
                     </Link>
@@ -434,20 +418,19 @@ export function InstallationTabs() {
                   systemowym przestanie się animować. Następnie wejdź w{" "}
                   <strong>Settings → Resources → WSL Integration</strong> i włącz suwak przy
                   dystrybucji <strong>Ubuntu</strong> — dzięki temu komendy{" "}
-                  <code className="bg-muted px-1.5 py-0.5 rounded text-xs">docker</code> i{" "}
-                  <code className="bg-muted px-1.5 py-0.5 rounded text-xs">docker compose</code>{" "}
+                  <code className="bg-muted px-1.5 py-0.5 text-xs">docker</code> i{" "}
+                  <code className="bg-muted px-1.5 py-0.5 text-xs">docker compose</code>{" "}
                   zadziałają wprost w Ubuntu, korzystając z tego samego silnika.
                 </p>
-                <div className="mt-3 bg-muted rounded-lg border border-border p-3 text-xs">
+                <div className="mt-3 bg-muted border border-border p-3 text-xs">
                   <p>
-                    <code className="bg-background px-1 rounded">winget</code> jest wbudowany
+                    <code className="bg-background px-1">winget</code> jest wbudowany
                     w Windows 11 oraz w Windows 10 od wersji 1809 (build 17763). Jeśli komenda
                     nie zadziała, pobierz{" "}
                     <Link
                       href="https://www.docker.com/products/docker-desktop/"
                       target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary underline underline-offset-4 hover:text-primary/80"
+                      rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                     >
                       Docker Desktop for Windows
                     </Link>
@@ -462,7 +445,7 @@ export function InstallationTabs() {
                   Windows), wpisz <strong>ubuntu</strong> i kliknij aplikację:
                 </p>
                 <AppShortcut src="/ubuntu-icon.svg" label="Ubuntu" />
-                <div className="mt-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg p-3">
+                <div className="mt-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 p-3">
                   <p className="text-amber-800 dark:text-amber-200 font-medium text-xs">
                     Nie widzisz ikony Ubuntu? Zrestartuj komputer. Instalacja WSL2 z kroku 1
                     kończy się dopiero po ponownym uruchomieniu systemu — wcześniej Ubuntu nie
@@ -472,7 +455,7 @@ export function InstallationTabs() {
                 <p className="mt-3">
                   Przy pierwszym uruchomieniu Ubuntu poprosi o nazwę użytkownika i hasło — to
                   konto wewnątrz Linuksa, niezależne od konta Windows. Hasło zapamiętaj, będzie
-                  potrzebne przy <code className="bg-muted px-1.5 py-0.5 rounded text-xs">sudo</code>.
+                  potrzebne przy <code className="bg-muted px-1.5 py-0.5 text-xs">sudo</code>.
                 </p>
               </Step>
 
@@ -489,7 +472,7 @@ export function InstallationTabs() {
             </div>
           </details>
 
-          <details className="mt-8 rounded-lg border border-border bg-card p-4">
+          <details className="mt-8 border border-border bg-card p-4">
             <summary className="cursor-pointer text-sm font-semibold">
               Instalacja przez Git Bash
             </summary>
@@ -498,7 +481,7 @@ export function InstallationTabs() {
                 Ta ścieżka też wymaga WSL2 — Docker Desktop bez niego nie działa, więc
                 wykonaj również krok 1 (Włącz WSL2) z instrukcji w panelu powyżej.
                 Różnica polega na tym, że{" "}
-                <code className="bg-muted px-1.5 py-0.5 rounded text-xs">make</code> uruchamiasz
+                <code className="bg-muted px-1.5 py-0.5 text-xs">make</code> uruchamiasz
                 w Git Bashu po stronie Windows, a nie w Ubuntu.
               </p>
 
@@ -515,8 +498,7 @@ export function InstallationTabs() {
                   <Link
                     href="https://gitforwindows.org/"
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary underline underline-offset-4 hover:text-primary/80"
+                    rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                   >
                     Git for Windows
                   </Link>
@@ -524,8 +506,7 @@ export function InstallationTabs() {
                   <Link
                     href="https://www.docker.com/products/docker-desktop/"
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary underline underline-offset-4 hover:text-primary/80"
+                    rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                   >
                     Docker Desktop
                   </Link>
@@ -533,25 +514,23 @@ export function InstallationTabs() {
                   <Link
                     href="https://www.gnu.org/software/make/"
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary underline underline-offset-4 hover:text-primary/80"
+                    rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                   >
                     GNU Make
                   </Link>
                   {" "}4.4.
                 </p>
-                <div className="mt-3 bg-muted rounded-lg border border-border p-3 text-xs">
+                <div className="mt-3 bg-muted border border-border p-3 text-xs">
                   <p>
-                    <code className="bg-background px-1 rounded">winget</code> jest wbudowany
+                    <code className="bg-background px-1">winget</code> jest wbudowany
                     w Windows 11 oraz w Windows 10 od wersji 1809 (build 17763), gdzie dostarcza go
                     „Instalator aplikacji”. Sprawdź komendą{" "}
-                    <code className="bg-background px-1 rounded">winget --version</code>; jeśli
+                    <code className="bg-background px-1">winget --version</code>; jeśli
                     nie zadziała, zainstaluj lub zaktualizuj{" "}
                     <Link
                       href="https://apps.microsoft.com/detail/9nblggh4nns1"
                       target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary underline underline-offset-4 hover:text-primary/80"
+                      rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                     >
                       Instalator aplikacji
                     </Link>
@@ -568,8 +547,7 @@ export function InstallationTabs() {
                         <Link
                           href="https://gitforwindows.org/"
                           target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-primary underline underline-offset-4 hover:text-primary/80"
+                          rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                         >
                           Git for Windows
                         </Link>
@@ -577,8 +555,7 @@ export function InstallationTabs() {
                         <Link
                           href="https://www.docker.com/products/docker-desktop/"
                           target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-primary underline underline-offset-4 hover:text-primary/80"
+                          rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                         >
                           Docker Desktop for Windows
                         </Link>
@@ -590,17 +567,16 @@ export function InstallationTabs() {
                         <Link
                           href="https://downloads.sourceforge.net/project/ezwinports/make-4.4.1-without-guile-w32-bin.zip"
                           target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-primary underline underline-offset-4 hover:text-primary/80"
+                          rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                         >
                           make-4.4.1-without-guile-w32-bin.zip
                         </Link>
                         {" "}(392 KB, projekt ezwinports — ten sam plik, który instaluje winget),
                         rozpakuj i skopiuj{" "}
-                        <code className="bg-background px-1 rounded">{"bin\\make.exe"}</code> do{" "}
-                        <code className="bg-background px-1 rounded">{"C:\\Program Files\\Git\\usr\\bin\\"}</code>{" "}
+                        <code className="bg-background px-1">{"bin\\make.exe"}</code> do{" "}
+                        <code className="bg-background px-1">{"C:\\Program Files\\Git\\usr\\bin\\"}</code>{" "}
                         (Windows poprosi o potwierdzenie administratora). Ten katalog jest już
-                        w PATH Git Basha, a <code className="bg-background px-1 rounded">make.exe</code>{" "}
+                        w PATH Git Basha, a <code className="bg-background px-1">make.exe</code>{" "}
                         importuje wyłącznie systemowe biblioteki Windows, więc wystarczy ten jeden plik.
                       </p>
                       <p>
@@ -608,8 +584,7 @@ export function InstallationTabs() {
                         <Link
                           href="https://chocolatey.org/install"
                           target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-primary underline underline-offset-4 hover:text-primary/80"
+                          rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                         >
                           Chocolatey
                         </Link>
@@ -617,14 +592,13 @@ export function InstallationTabs() {
                         <Link
                           href="https://scoop.sh/"
                           target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-primary underline underline-offset-4 hover:text-primary/80"
+                          rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
                         >
                           Scoopa
                         </Link>
-                        {" "}— wystarczy <code className="bg-background px-1 rounded">choco install make</code>{" "}
+                        {" "}— wystarczy <code className="bg-background px-1">choco install make</code>{" "}
                         (PowerShell jako Administrator) lub{" "}
-                        <code className="bg-background px-1 rounded">scoop install make</code>.
+                        <code className="bg-background px-1">scoop install make</code>.
                       </p>
                     </div>
                   </details>
@@ -647,11 +621,11 @@ export function InstallationTabs() {
                   <strong>Git Bash</strong> — poznasz ją po kolorowym rombie:
                 </p>
                 <AppShortcut src="/git-bash-icon.png" label="Git Bash" />
-                <div className="mt-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg p-3">
+                <div className="mt-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 p-3">
                   <p className="text-amber-800 dark:text-amber-200 font-medium text-xs">
-                    Ważne: wszystkie komendy <code className="bg-amber-100 dark:bg-amber-900 px-1 rounded">make</code> uruchamiaj
+                    Ważne: wszystkie komendy <code className="bg-amber-100 dark:bg-amber-900 px-1">make</code> uruchamiaj
                     w <strong>Git Bash</strong>, nie w CMD ani PowerShell. Otwórz świeże okno —
-                    dopiero nowy terminal widzi <code className="bg-amber-100 dark:bg-amber-900 px-1 rounded">make</code> dopisany
+                    dopiero nowy terminal widzi <code className="bg-amber-100 dark:bg-amber-900 px-1">make</code> dopisany
                     do PATH przez winget.
                   </p>
                 </div>
@@ -664,7 +638,7 @@ export function InstallationTabs() {
         </TabsContent>
 
         <TabsContent value="virtualbox" className="mt-4">
-          <div className="mb-6 rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm">
+          <div className="mb-6 border border-primary/30 bg-primary/5 p-4 text-sm">
             <p className="font-semibold text-foreground">Pobierz BPP dla VirtualBoxa</p>
             <p className="mt-2 text-muted-foreground">
               Gotowa maszyna wirtualna z BPP — do testów, szkoleń i pokazów, nie do pracy
@@ -681,8 +655,7 @@ export function InstallationTabs() {
               <Link
                 href="https://github.com/iplweb/bpp-vm/releases/tag/v0.2.0"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-4 hover:text-primary/80"
+                rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
               >
                 BPP VM 0.2.0
               </Link>{" "}
@@ -690,8 +663,7 @@ export function InstallationTabs() {
               <Link
                 href="https://github.com/iplweb/bpp-vm/releases"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-4 hover:text-primary/80"
+                rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
               >
                 wszystkie wydania
               </Link>{" "}
@@ -699,8 +671,7 @@ export function InstallationTabs() {
               <Link
                 href="https://github.com/iplweb/bpp-vm#readme"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-4 hover:text-primary/80"
+                rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80"
               >
                 README
               </Link>
@@ -720,8 +691,7 @@ export function InstallationTabs() {
               <Link
                 href="https://www.virtualbox.org/wiki/Downloads"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary underline underline-offset-4 hover:text-primary/80 font-medium"
+                rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-primary/80 font-medium"
               >
                 virtualbox.org
               </Link>
@@ -736,7 +706,7 @@ export function InstallationTabs() {
                 najwyżej do 40 GB.
               </li>
             </ul>
-            <div className="mt-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg p-3">
+            <div className="mt-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 p-3">
               <p className="text-amber-800 dark:text-amber-200 font-medium text-xs">
                 Nie dla Maców z procesorem Apple M (M1, M2, …) — obraz maszyny jest
                 dla procesorów x86-64.
@@ -746,8 +716,7 @@ export function InstallationTabs() {
               Masz Windows 10 lub 11? Wygodniej będzie z gotowym{" "}
               <button
                 type="button"
-                onClick={() => setActiveTab("windows")}
-                className="text-primary underline underline-offset-4 hover:text-primary/80 font-medium"
+                onClick={() => setActiveTab("windows")} className="text-primary underline underline-offset-4 hover:text-primary/80 font-medium"
               >
                 instalatorem BPP dla Windows
               </button>{" "}
@@ -758,7 +727,7 @@ export function InstallationTabs() {
           <Step number={2} title="Zaimportuj maszynę">
             <p>
               W VirtualBoxie: <strong>Plik → Importuj urządzenie wirtualne…</strong>,
-              wskaż pobrany plik <code className="bg-muted px-1.5 py-0.5 rounded text-xs">.ova</code>,
+              wskaż pobrany plik <code className="bg-muted px-1.5 py-0.5 text-xs">.ova</code>,
               potem <strong>Dalej → Zakończ</strong>.
             </p>
           </Step>
@@ -774,7 +743,7 @@ export function InstallationTabs() {
             <p>
               Ekran konsoli maszyny pokazuje stan i adres BPP. W sieci lokalnej maszyna
               jest widoczna też jako{" "}
-              <code className="bg-muted px-1.5 py-0.5 rounded text-xs">https://bpp.local/</code>{" "}
+              <code className="bg-muted px-1.5 py-0.5 text-xs">https://bpp.local/</code>{" "}
               oraz w <strong>Eksploratorze Windows → Sieć</strong>.
             </p>
           </Step>
@@ -797,7 +766,7 @@ export function InstallationTabs() {
             <CodeBlock>{"VBoxManage modifyvm BPP --nic1 nat --natpf1 \"bpp,tcp,127.0.0.1,8443,,8443\""}</CodeBlock>
             <p>
               BPP będzie wtedy pod{" "}
-              <code className="bg-muted px-1.5 py-0.5 rounded text-xs">https://localhost:8443/</code>,
+              <code className="bg-muted px-1.5 py-0.5 text-xs">https://localhost:8443/</code>,
               tylko na tym komputerze.
             </p>
           </Step>
@@ -806,7 +775,7 @@ export function InstallationTabs() {
             <p>
               Przeglądarka na początku ostrzeże o certyfikacie — wystawia go sama maszyna.
               Kliknij <strong>Zaawansowane → Przejdź do…</strong> albo zainstaluj certyfikat CA
-              z <code className="bg-muted px-1.5 py-0.5 rounded text-xs">{"http://<adres>/bpp-ca.crt"}</code>{" "}
+              z <code className="bg-muted px-1.5 py-0.5 text-xs">{"http://<adres>/bpp-ca.crt"}</code>{" "}
               jako zaufany urząd.
             </p>
           </Step>

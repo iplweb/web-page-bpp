@@ -13,12 +13,11 @@ export function CodeBlock({ children }: { children: string }) {
   }, [children])
 
   return (
-    <div className="bg-muted rounded-lg p-4 relative group overflow-x-auto">
+    <div className="bg-muted p-4 relative group overflow-x-auto">
       <code className="text-sm block pr-10 whitespace-pre">{children}</code>
       <button
         data-event="Instalacja: kopia polecenia"
-        onClick={handleCopy}
-        className="absolute top-3 right-3 p-1.5 rounded-md bg-background/80 border border-border opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+        onClick={handleCopy} className="absolute top-3 right-3 p-1.5 bg-background/80 border border-border opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
         title="Kopiuj do schowka"
         aria-label="Kopiuj do schowka"
       >

@@ -53,7 +53,7 @@ export function SchematArchitektury() {
       {/* Telefon: ta sama treść jako pionowa lista */}
       <ol className="space-y-3 md:hidden">
         {boxes.map((b) => (
-          <li key={b.title} className="flex items-start gap-3 rounded-lg border p-3">
+          <li key={b.title} className="flex items-start gap-3 border p-3">
             <b.icon className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
             <div>
               <div className="font-semibold">{b.title}</div>

@@ -6,8 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import Image from "next/image"
-import { Mail, ExternalLink, Headphones, MessageCircle, Star, Clock, Users, CheckCircle } from "lucide-react"
+import { Mail, ExternalLink, MessageCircle, Star, Users } from "lucide-react"
 
 export const metadata: Metadata = withSeo("/wsparcie", {
   title: "Wsparcie - Bibliografia Publikacji Pracowników",
@@ -20,21 +19,18 @@ export default function SupportPage() {
       <Navigation />
 
       <main className="flex-1">
-        <div className="container mx-auto px-4 py-12">
-          <div className="mb-12 text-center">
-            <Badge variant="secondary" className="mb-4">
-              Wsparcie
-            </Badge>
-            <h1 className="text-4xl font-bold mb-6">Wsparcie techniczne</h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
+        <div className="container pb-24">
+          <div className="pas">
+            <h1>Wsparcie techniczne</h1>
+            <p>
               Klientom ze stałą opieką zapewniamy wsparcie techniczne w uzgodnionym zakresie. Użytkownikom wersji
               open source pomagają dokumentacja i społeczność.
             </p>
           </div>
 
           <div className="mb-16">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              <Card className="card-hover animate-fade-in">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <Card>
                 <CardHeader>
                   <div className="flex items-center gap-2 mb-2">
                     <Users className="h-6 w-6 text-primary" />
@@ -47,8 +43,7 @@ export default function SupportPage() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <Link
-                    href="mailto:support@iplweb.pl"
-                    className="flex items-center gap-3 p-3 rounded-lg bg-muted/30 card-hover hover:bg-muted/50 transition-colors"
+                    href="mailto:support@iplweb.pl" className="flex items-center gap-3 p-3 bg-muted/30 hover:bg-muted/50"
                   >
                     <Mail className="h-6 w-6 text-primary" />
                     <div>
@@ -60,8 +55,7 @@ export default function SupportPage() {
                   <Link
                     href="https://support.iplweb.pl/"
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-3 rounded-lg bg-muted/30 card-hover hover:bg-muted/50 transition-colors"
+                    rel="noopener noreferrer" className="flex items-center gap-3 p-3 bg-muted/30 hover:bg-muted/50"
                   >
                     <ExternalLink className="h-6 w-6 text-primary" />
                     <div>
@@ -70,7 +64,7 @@ export default function SupportPage() {
                     </div>
                   </Link>
 
-                  <div className="mt-4 p-4 bg-primary/5 rounded-lg">
+                  <div className="mt-4 p-4 bg-primary/5">
                     <div className="flex items-center gap-2 mb-2">
                       <Star className="h-5 w-5 text-primary" />
                       <span className="font-medium">Priorytetowe wsparcie</span>
@@ -82,7 +76,7 @@ export default function SupportPage() {
                 </CardContent>
               </Card>
 
-              <Card className="card-hover animate-fade-in">
+              <Card>
                 <CardHeader>
                   <div className="flex items-center gap-2 mb-2">
                     <MessageCircle className="h-6 w-6 text-primary" />
@@ -97,8 +91,7 @@ export default function SupportPage() {
                   <Link
                     href="https://github.com/iplweb/bpp/discussions"
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-3 rounded-lg bg-muted/30 card-hover hover:bg-muted/50 transition-colors"
+                    rel="noopener noreferrer" className="flex items-center gap-3 p-3 bg-muted/30 hover:bg-muted/50"
                   >
                     <MessageCircle className="h-6 w-6 text-primary" />
                     <div>
@@ -110,8 +103,7 @@ export default function SupportPage() {
                   <Link
                     href="https://github.com/iplweb/bpp/issues/new"
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-3 rounded-lg bg-muted/30 card-hover hover:bg-muted/50 transition-colors"
+                    rel="noopener noreferrer" className="flex items-center gap-3 p-3 bg-muted/30 hover:bg-muted/50"
                   >
                     <ExternalLink className="h-6 w-6 text-primary" />
                     <div>
@@ -123,8 +115,7 @@ export default function SupportPage() {
                   <Link
                     href="https://iplweb.github.io/bpp/"
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-3 rounded-lg bg-muted/30 card-hover hover:bg-muted/50 transition-colors"
+                    rel="noopener noreferrer" className="flex items-center gap-3 p-3 bg-muted/30 hover:bg-muted/50"
                   >
                     <ExternalLink className="h-6 w-6 text-primary" />
                     <div>
@@ -136,8 +127,7 @@ export default function SupportPage() {
                   <Link
                     href="https://iplweb.github.io/bpp-deploy/"
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-3 rounded-lg bg-muted/30 card-hover hover:bg-muted/50 transition-colors"
+                    rel="noopener noreferrer" className="flex items-center gap-3 p-3 bg-muted/30 hover:bg-muted/50"
                   >
                     <ExternalLink className="h-6 w-6 text-primary" />
                     <div>
@@ -146,7 +136,7 @@ export default function SupportPage() {
                     </div>
                   </Link>
 
-                  <div className="mt-4 p-4 bg-muted/5 rounded-lg">
+                  <div className="mt-4 p-4 bg-muted/5">
                     <div className="flex items-center gap-2 mb-2">
                       <Users className="h-5 w-5 text-primary" />
                       <span className="font-medium">Wsparcie społeczności</span>
@@ -161,11 +151,10 @@ export default function SupportPage() {
           </div>
 
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-center mb-8">Dlaczego warto skorzystać z naszego wsparcia?</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 animate-stagger max-w-6xl mx-auto">
-              <Card className="text-center card-hover">
+            <h2 className="mb-8">Dlaczego warto skorzystać z naszego wsparcia?</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <Card>
                 <CardHeader>
-                  <Clock className="h-12 w-12 text-primary mx-auto mb-3" />
                   <CardTitle className="text-lg">Uzgodniony zakres</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -175,9 +164,8 @@ export default function SupportPage() {
                 </CardContent>
               </Card>
 
-              <Card className="text-center card-hover">
+              <Card>
                 <CardHeader>
-                  <Headphones className="h-12 w-12 text-primary mx-auto mb-3" />
                   <CardTitle className="text-lg">Profesjonalna pomoc</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -187,9 +175,8 @@ export default function SupportPage() {
                 </CardContent>
               </Card>
 
-              <Card className="text-center card-hover">
+              <Card>
                 <CardHeader>
-                  <CheckCircle className="h-12 w-12 text-primary mx-auto mb-3" />
                   <CardTitle className="text-lg">Skuteczne rozwiązania</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -199,9 +186,8 @@ export default function SupportPage() {
                 </CardContent>
               </Card>
 
-              <Card className="text-center card-hover">
+              <Card>
                 <CardHeader>
-                  <Star className="h-12 w-12 text-primary mx-auto mb-3" />
                   <CardTitle className="text-lg">Wygodny kontakt</CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -213,13 +199,13 @@ export default function SupportPage() {
             </div>
           </div>
 
-          <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg p-8 text-center">
-            <h2 className="text-2xl font-bold mb-4">Potrzebujesz pomocy?</h2>
-            <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
+          <div className="pasmo">
+            <h2 className="mb-4">Potrzebujesz pomocy?</h2>
+            <p className="text-muted-foreground mb-6 max-w-2xl">
               Masz stałą opiekę? Napisz do nas lub zgłoś sprawę w portalu wsparcia. Dopiero się zastanawiasz? Napisz,
               a ustalimy, jaki zakres ma sens.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" asChild>
                 <Link href="mailto:support@iplweb.pl">
                   <Mail className="mr-2 h-5 w-5" />

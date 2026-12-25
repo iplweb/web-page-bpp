@@ -141,10 +141,10 @@ export default function BezpieczenstwoPage() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">
-        <div className="container mx-auto max-w-5xl px-4 py-12">
-          <div className="mb-12 text-center">
-            <h1 className="mb-6 text-4xl font-bold text-balance">Bezpieczeństwo i RODO</h1>
-            <p className="mx-auto max-w-3xl text-xl text-muted-foreground text-pretty">
+        <div className="container pb-24">
+          <div className="pas">
+            <h1>Bezpieczeństwo i RODO</h1>
+            <p>
               BPP działa na Waszym serwerze. Poniżej: gdzie są dane, jak są chronione i jakie dane osobowe system
               przechowuje.
             </p>
@@ -154,7 +154,6 @@ export default function BezpieczenstwoPage() {
             {SECTIONS.map((section) => (
               <Card key={section.title}>
                 <CardHeader>
-                  <section.icon className="mb-2 h-8 w-8 text-primary" />
                   <CardTitle>{section.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm text-muted-foreground">
@@ -175,9 +174,9 @@ export default function BezpieczenstwoPage() {
             ))}
           </div>
 
-          <section id="rodo" className="mb-16 scroll-mt-24">
-            <h2 className="mb-4 text-3xl font-bold text-balance">RODO: jakie dane osobowe są w BPP</h2>
-            <dl className="divide-y rounded-lg border">
+          <section id="rodo" className="mb-16">
+            <h2 className="mb-4">RODO: jakie dane osobowe są w BPP</h2>
+            <dl className="divide-y border">
               {DANE_OSOBOWE.map((row) => (
                 <div key={row.kto} className="grid gap-1 p-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
                   <dt className="font-medium">{row.kto}</dt>
@@ -194,9 +193,9 @@ export default function BezpieczenstwoPage() {
             </ul>
           </section>
 
-          <section id="dla-it" className="mb-16 scroll-mt-24">
-            <h2 className="mb-4 text-3xl font-bold text-balance">Dla działu IT</h2>
-            <details className="rounded-lg border p-4">
+          <section id="dla-it" className="mb-16">
+            <h2 className="mb-4">Dla działu IT</h2>
+            <details className="border p-4">
               <summary className="cursor-pointer font-medium">Szczegóły techniczne: narzędzia i konfiguracja</summary>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-muted-foreground">
                 {DLA_IT.map((point) => (
@@ -217,7 +216,7 @@ export default function BezpieczenstwoPage() {
             </p>
           </section>
 
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
               <BookingLink>Umów rozmowę</BookingLink>
             </Button>

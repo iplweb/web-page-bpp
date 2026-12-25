@@ -2,7 +2,7 @@ import { withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { Bot, Coins, MessageSquare, Search, ShieldCheck, SlidersHorizontal, Sparkles, UserCheck } from "lucide-react"
+import { Coins, MessageSquare, Search, ShieldCheck, SlidersHorizontal, Sparkles, UserCheck } from "lucide-react"
 import { BookingLink } from "@/components/booking-link"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -127,10 +127,10 @@ export default function WyszukiwanieAiPage() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">
-        <div className="container mx-auto max-w-5xl px-4 py-12">
-          <div className="mb-12 text-center">
-            <h1 className="mb-6 text-4xl font-bold text-balance">Wyszukiwanie AI: pytaj własnymi słowami</h1>
-            <p className="mx-auto max-w-3xl text-xl text-muted-foreground text-pretty">
+        <div className="container pb-24">
+          <div className="pas">
+            <h1>Wyszukiwanie AI: pytaj własnymi słowami</h1>
+            <p>
               Napisz, czego szukasz, zwykłym zdaniem. BPP zamieni je na zapytanie do bazy i pokaże listę prac, ranking
               autorów albo tabelę.
             </p>
@@ -143,22 +143,20 @@ export default function WyszukiwanieAiPage() {
               width={1600}
               height={903}
               priority
-              sizes="(max-width: 1024px) 100vw, 992px"
-              className="h-auto w-full rounded-lg border shadow-sm"
+              sizes="(max-width: 1024px) 100vw, 992px" className="h-auto w-full border"
             />
-            <figcaption className="mt-3 text-center text-sm text-muted-foreground">
+            <figcaption className="mt-3 text-sm text-muted-foreground">
               Przykład można kliknąć, a potem wpisać własne nazwisko, jednostkę i lata
             </figcaption>
           </figure>
 
-          <section id="jak-dziala" className="mb-16 scroll-mt-24">
-            <h2 className="mb-6 text-3xl font-bold text-balance">Jak to działa</h2>
+          <section id="jak-dziala" className="mb-16">
+            <h2 className="mb-6">Jak to działa</h2>
             <ol className="grid gap-6 md:grid-cols-3">
               {steps.map((step, index) => (
                 <li key={step.title}>
                   <Card className="h-full">
                     <CardHeader>
-                      <step.icon className="mb-2 h-10 w-10 text-primary" aria-hidden />
                       <CardTitle>
                         {index + 1}. {step.title}
                       </CardTitle>
@@ -174,8 +172,8 @@ export default function WyszukiwanieAiPage() {
             </p>
           </section>
 
-          <section id="pytania" className="mb-16 scroll-mt-24">
-            <h2 className="mb-6 text-3xl font-bold text-balance">O co można zapytać</h2>
+          <section id="pytania" className="mb-16">
+            <h2 className="mb-6">O co można zapytać</h2>
             <div className="grid gap-6 md:grid-cols-2">
               {questions.map((group) => (
                 <Card key={group.title}>
@@ -194,36 +192,34 @@ export default function WyszukiwanieAiPage() {
             </div>
           </section>
 
-          <section id="odpowiedzi" className="mb-16 scroll-mt-24">
-            <h2 className="mb-6 text-3xl font-bold text-balance">Cztery pytania i odpowiedzi</h2>
+          <section id="odpowiedzi" className="mb-16">
+            <h2 className="mb-6">Cztery pytania i odpowiedzi</h2>
             <div className="space-y-12">
               {answers.map((answer) => (
                 <article key={answer.src}>
-                  <h3 className="mb-2 text-xl font-semibold text-balance">„{answer.question}”</h3>
+                  <h3 className="mb-2">„{answer.question}”</h3>
                   <p className="mb-4 text-muted-foreground text-pretty">{answer.text}</p>
                   <Image
                     src={answer.src}
                     alt={answer.alt}
                     width={answer.width}
                     height={answer.height}
-                    sizes="(max-width: 1024px) 100vw, 992px"
-                    className="h-auto w-full rounded-lg border shadow-sm"
+                    sizes="(max-width: 1024px) 100vw, 992px" className="h-auto w-full border"
                   />
                 </article>
               ))}
             </div>
-            <p className="mt-6 text-center text-sm text-muted-foreground">
+            <p className="mt-6 text-sm text-muted-foreground">
               Prawdziwe odpowiedzi systemu na bazie demonstracyjnej. Osoby i prace są zmyślone.
             </p>
           </section>
 
-          <section id="dane-i-koszty" className="mb-16 scroll-mt-24">
-            <h2 className="mb-6 text-3xl font-bold text-balance">Dostęp, dane i koszty</h2>
+          <section id="dane-i-koszty" className="mb-16">
+            <h2 className="mb-6">Dostęp, dane i koszty</h2>
             <div className="grid gap-6 md:grid-cols-2">
               {facts.map((fact) => (
                 <Card key={fact.title}>
                   <CardHeader>
-                    <fact.icon className="mb-2 h-10 w-10 text-primary" aria-hidden />
                     <CardTitle>{fact.title}</CardTitle>
                     <CardDescription>{fact.description}</CardDescription>
                   </CardHeader>
@@ -236,8 +232,7 @@ export default function WyszukiwanieAiPage() {
             </p>
           </section>
 
-          <section className="mb-12 flex gap-4 rounded-lg border border-primary/30 bg-primary/5 p-6">
-            <Bot className="mt-1 h-8 w-8 shrink-0 text-primary" aria-hidden />
+          <section className="mb-12 flex gap-4 border border-primary/30 bg-primary/5 p-6">
             <div>
               <h2 className="mb-2 text-xl font-bold">Masz już asystenta AI?</h2>
               <p className="mb-3 text-muted-foreground text-pretty">
@@ -250,7 +245,7 @@ export default function WyszukiwanieAiPage() {
             </div>
           </section>
 
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
               <BookingLink>Umów rozmowę</BookingLink>
             </Button>

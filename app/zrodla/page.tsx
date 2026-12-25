@@ -3,7 +3,6 @@ import type { Metadata } from "next"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { InstallationTabs } from "@/components/installation-tabs"
@@ -19,18 +18,15 @@ export default function SourcesPage() {
       <Navigation />
 
       <main className="flex-1">
-        <div className="container mx-auto px-4 py-12">
-          <div className="mb-12 text-center">
-            <Badge variant="secondary" className="mb-4">
-              Pobierz
-            </Badge>
-            <h1 className="text-4xl font-bold mb-6">Zainstaluj system BPP</h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty">
+        <div className="container pb-24">
+          <div className="pas">
+            <h1>Zainstaluj system BPP</h1>
+            <p>
               Wybierz swój system operacyjny i uruchom BPP w kilku prostych krokach.
             </p>
           </div>
 
-          <Card className="mb-12 animate-fade-in">
+          <Card className="mb-12">
             <CardHeader>
               <CardTitle>Instrukcja instalacji krok po kroku</CardTitle>
               <CardDescription>
@@ -42,7 +38,7 @@ export default function SourcesPage() {
             </CardContent>
           </Card>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-4">
             <Button variant="outline" asChild>
               <Link href="/dane-z-pbn">Pobierz dane z PBN</Link>
             </Button>

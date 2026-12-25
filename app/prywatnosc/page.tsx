@@ -75,17 +75,21 @@ export default function PrywatnoscPage() {
     <div className="min-h-screen flex flex-col">
       <Navigation />
       <main className="flex-1">
-        <div className="container mx-auto max-w-3xl px-4 py-12">
-          <h1 className="text-4xl font-bold">Polityka prywatności</h1>
-          <p className="mt-3 text-sm text-muted-foreground">Stan na 22 grudnia 2026 r.</p>
+        <div className="container pb-24">
+          <div className="pas">
+          <h1>Polityka prywatności</h1>
+          <p>Stan na 22 grudnia 2026 r.</p>
+          </div>
           {SECTIONS.map((section) => (
-            <section key={section.title} className="mt-10 border-t pt-8">
-              <h2 className="text-xl font-semibold">{section.title}</h2>
+            <section key={section.title} className="uklad border-t py-8 !gap-y-3">
+              <h2 className="!text-2xl">{section.title}</h2>
+              <div>
               {section.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="mt-3 leading-relaxed text-muted-foreground">
+                <p key={paragraph} className="mb-3 text-muted-foreground">
                   {paragraph}
                 </p>
               ))}
+              </div>
             </section>
           ))}
         </div>

@@ -32,23 +32,20 @@ export function CollapsibleFigure({ image }: { image: FigureImage }) {
       <figcaption className="mb-2 text-xs font-medium uppercase tracking-wider text-muted-foreground/80">
         {image.fictional ? FICTIONAL_CAPTION : CAPTION}
       </figcaption>
-      <div className="relative overflow-hidden rounded-lg border bg-card shadow-sm">
-        <div
-          className="overflow-hidden transition-[max-height] duration-500 ease-in-out"
+      <div className="relative overflow-hidden border bg-card">
+        <div className="overflow-hidden duration-500 ease-in-out"
           style={{ maxHeight: !collapsible || open ? `${fullHeight}px` : `${COLLAPSED_HEIGHT}px` }}
         >
           <Image
             src={image.src}
             alt={image.alt}
             width={image.width}
-            height={image.height}
-            className="h-auto w-full"
+            height={image.height} className="h-auto w-full"
             sizes="(max-width: 896px) 100vw, 896px"
           />
         </div>
         {collapsible && !open && (
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-card to-transparent"
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
             aria-hidden="true"
           />
         )}
@@ -58,8 +55,7 @@ export function CollapsibleFigure({ image }: { image: FigureImage }) {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            className="inline-flex items-center gap-1.5 rounded-full border bg-background px-4 py-1.5 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted"
+            aria-expanded={open} className="inline-flex items-center gap-1.5 rounded-full border bg-background px-4 py-1.5 text-sm font-medium text-foreground hover:bg-muted"
           >
             {open ? (
               <>

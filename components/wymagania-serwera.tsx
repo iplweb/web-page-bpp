@@ -68,7 +68,7 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
   return (
     <div className="space-y-6" data-event-used="Wymagania serwera: użyty">
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-md bg-muted/40 p-4">
+        <div className="bg-muted/40 p-4">
           <h4 className="mb-2 text-sm font-semibold">Minimalne</h4>
           <ul className="space-y-1 text-sm text-muted-foreground">
             <li><span aria-hidden="true">• </span>procesor: {CPU.min} rdzenie (vCPU), PassMark CPU Mark ≥ {fmtPkt(CPU.passmarkMin)} pkt</li>
@@ -76,7 +76,7 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
             <li><span aria-hidden="true">• </span>{dyskMin} GB przestrzeni dyskowej</li>
           </ul>
         </div>
-        <div className="rounded-md bg-muted/40 p-4">
+        <div className="bg-muted/40 p-4">
           <h4 className="mb-2 text-sm font-semibold">Zalecane</h4>
           <ul className="space-y-1 text-sm text-muted-foreground">
             <li><span aria-hidden="true">• </span>procesor: {CPU.zalecane} rdzeni (vCPU), PassMark CPU Mark ≥ {fmtPkt(CPU.passmarkZalecane)} pkt</li>
@@ -87,15 +87,14 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
         </div>
       </div>
 
-      <fieldset className="rounded-md border p-4">
+      <fieldset className="border p-4">
         <legend className="px-1 text-sm font-semibold">Wielkość bazy danych</legend>
         <div className="grid gap-2 sm:grid-cols-3">
           {ROZMIARY_BAZY.map((b) => (
             <label key={b.id} className="flex cursor-pointer items-start gap-2 text-sm">
               <input
                 type="radio"
-                name="baza"
-                className="mt-1 accent-[var(--primary)]"
+                name="baza" className="mt-1 accent-[var(--primary)]"
                 checked={bazaId === b.id}
                 onChange={() => setBazaId(b.id)}
               />
@@ -110,7 +109,7 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
         </div>
       </fieldset>
 
-      <fieldset className="rounded-md border p-4">
+      <fieldset className="border p-4">
         <legend className="px-1 text-sm font-semibold">Pliki zgłaszanych prac</legend>
         <label className="flex flex-wrap items-center gap-3 text-sm">
           <input
@@ -120,8 +119,7 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
             step={0.5}
             value={plikiTekst}
             onChange={(e) => setPlikiTekst(e.target.value)}
-            aria-label="Pliki zgłaszanych prac (GB)"
-            className="w-24 rounded-md border bg-background px-2 py-1"
+            aria-label="Pliki zgłaszanych prac (GB)" className="w-24 border bg-background px-2 py-1"
           />
           <span>GB</span>
         </label>
@@ -131,13 +129,12 @@ export function WymaganiaSerwera({ zaznaczone = [] }: { zaznaczone?: string[] })
         </p>
       </fieldset>
 
-      <fieldset className="rounded-md border p-4">
+      <fieldset className="border p-4">
         <legend className="px-1 text-sm font-semibold">Funkcje dodatkowe</legend>
         {OPCJE.map((o) => (
           <label key={o.id} className="flex cursor-pointer items-start gap-2 text-sm">
             <input
-              type="checkbox"
-              className="mt-1 accent-[var(--primary)]"
+              type="checkbox" className="mt-1 accent-[var(--primary)]"
               checked={wybrane.includes(o.id)}
               onChange={(e) =>
                 setWybrane((prev) => (e.target.checked ? [...prev, o.id] : prev.filter((x) => x !== o.id)))

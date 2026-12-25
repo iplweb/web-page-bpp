@@ -65,10 +65,10 @@ export default function KreatorWygladuPage() {
       <Navigation />
 
       <main className="flex-1">
-        <div className="container mx-auto max-w-5xl px-4 py-12">
-          <div className="mb-12 text-center">
-            <h1 className="mb-6 text-4xl font-bold text-balance">Kreator wyglądu</h1>
-            <p className="mx-auto max-w-3xl text-xl text-muted-foreground text-pretty">
+        <div className="container pb-24">
+          <div className="pas">
+            <h1>Kreator wyglądu</h1>
+            <p>
               Ta sama bibliografia, a wygląda jak Twoja uczelnia. Dopasuj BPP do swoich potrzeb samodzielnie, w
               przeglądarce, bez programisty i bez czekania na aktualizację.
             </p>
@@ -80,10 +80,9 @@ export default function KreatorWygladuPage() {
               alt="Kreator wyglądu: panel ustawień po lewej, podglądy stron po prawej"
               width={1600}
               height={1000}
-              sizes="(max-width: 1024px) 100vw, 992px"
-              className="h-auto w-full rounded-lg border shadow-sm"
+              sizes="(max-width: 1024px) 100vw, 992px" className="h-auto w-full border"
             />
-            <figcaption className="mt-3 text-center text-sm text-muted-foreground">
+            <figcaption className="mt-3 text-sm text-muted-foreground">
               Po lewej ustawienia, po prawej podgląd prawdziwych stron
             </figcaption>
           </figure>
@@ -92,7 +91,6 @@ export default function KreatorWygladuPage() {
             {points.map((point) => (
               <Card key={point.title}>
                 <CardHeader>
-                  <point.icon className="mb-2 h-10 w-10 text-primary" />
                   <CardTitle>{point.title}</CardTitle>
                   <CardDescription>{point.description}</CardDescription>
                 </CardHeader>
@@ -101,7 +99,7 @@ export default function KreatorWygladuPage() {
           </div>
 
           <section className="mb-16">
-            <h2 className="mb-6 text-center text-3xl font-bold text-balance">Jeden system, wiele twarzy</h2>
+            <h2 className="mb-6">Jeden system, wiele twarzy</h2>
             <div className="grid gap-6 md:grid-cols-2">
               {themes.map((theme) => (
                 <figure key={theme.src}>
@@ -113,7 +111,7 @@ export default function KreatorWygladuPage() {
                     sizes="(max-width: 768px) 100vw, 490px"
                     className="h-auto w-full rounded-lg border shadow-sm"
                   />
-                  <figcaption className="mt-2 text-center text-sm font-medium">{theme.label}</figcaption>
+                  <figcaption className="mt-2 text-sm font-medium">{theme.label}</figcaption>
                 </figure>
               ))}
             </div>
@@ -121,7 +119,7 @@ export default function KreatorWygladuPage() {
 
           <section className="mb-12 grid items-center gap-8 md:grid-cols-2">
             <div>
-              <h2 className="mb-3 text-3xl font-bold text-balance">Na telefonie też</h2>
+              <h2 className="mb-3">Na telefonie też</h2>
               <p className="text-lg text-muted-foreground text-pretty">
                 Motyw działa na każdym ekranie. Wygląd telefonu sprawdzisz w kreatorze, zanim zobaczy go ktokolwiek
                 inny.
@@ -132,13 +130,12 @@ export default function KreatorWygladuPage() {
               alt="BPP na telefonie w motywie przyrodniczym"
               width={780}
               height={1688}
-              sizes="280px"
-              className="mx-auto h-auto w-full max-w-[280px] rounded-2xl border shadow-sm"
+              sizes="280px" className="h-auto w-full max-w-[280px] border"
             />
           </section>
 
-          <section id="dostepnosc" className="mb-16 scroll-mt-24">
-            <h2 className="mb-4 text-3xl font-bold text-balance">Dostępność: WCAG 2.2 AA</h2>
+          <section id="dostepnosc" className="mb-16">
+            <h2 className="mb-4">Dostępność: WCAG 2.2 AA</h2>
             <p className="mb-6 text-lg text-muted-foreground text-pretty">
               Domyślny, zielony wygląd BPP projektujemy według WCAG 2.2 na poziomie AA. Oto co i jak w nim sprawdzamy.
             </p>
@@ -187,10 +184,10 @@ export default function KreatorWygladuPage() {
             </p>
           </section>
 
-          <p className="mb-6 text-center text-sm text-muted-foreground">
+          <p className="mb-6 text-sm text-muted-foreground">
             Zrzuty z bazy demonstracyjnej, dane są fikcyjne.
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
               <BookingLink>Umów rozmowę</BookingLink>
             </Button>

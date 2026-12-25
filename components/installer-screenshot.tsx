@@ -35,7 +35,7 @@ export function InstallerScreenshot({ src, alt, subject, caption, width, height 
   const dialog = useRef<HTMLDialogElement>(null)
 
   return (
-    <figure className="mx-auto mt-6 w-4/5">
+    <figure className="mt-6 w-4/5">
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
@@ -47,11 +47,10 @@ export function InstallerScreenshot({ src, alt, subject, caption, width, height 
           alt={alt}
           width={width}
           height={height}
-          sizes={SIZES}
-          className="h-auto w-full"
+          sizes={SIZES} className="h-auto w-full"
         />
       </button>
-      <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+      <figcaption className="mt-2 text-xs text-muted-foreground">
         {caption} Kliknij, aby powiększyć.
       </figcaption>
       <dialog
@@ -63,8 +62,7 @@ export function InstallerScreenshot({ src, alt, subject, caption, width, height 
         <button
           type="button"
           onClick={() => dialog.current?.close()}
-          aria-label="Zamknij powiększenie"
-          className="fixed right-4 top-4 rounded-full bg-background p-2 text-foreground shadow-lg"
+          aria-label="Zamknij powiększenie" className="fixed right-4 top-4 rounded-full bg-background p-2 text-foreground"
         >
           <X className="h-6 w-6" />
         </button>
@@ -72,8 +70,7 @@ export function InstallerScreenshot({ src, alt, subject, caption, width, height 
         <img
           src={src}
           alt={alt}
-          loading="lazy"
-          className="block max-h-[95vh] max-w-[95vw] cursor-zoom-out object-contain"
+          loading="lazy" className="block max-h-[95vh] max-w-[95vw] cursor-zoom-out object-contain"
         />
       </dialog>
     </figure>

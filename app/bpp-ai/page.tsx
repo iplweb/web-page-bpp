@@ -10,9 +10,7 @@ import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { CollapsibleFigure } from "@/components/collapsible-figure"
 import {
-  Sparkles,
   Bot,
-  Plug,
   Search,
   Users,
   Building2,
@@ -284,7 +282,7 @@ const privacyPoints = [
 ]
 
 function Code({ children }: { children: ReactNode }) {
-  return <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.9em] text-foreground">{children}</code>
+  return <code className="bg-muted px-1.5 py-0.5 font-mono text-[0.9em] text-foreground">{children}</code>
 }
 
 export default function BppAiPage() {
@@ -294,23 +292,20 @@ export default function BppAiPage() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="pt-16 pb-12 px-4 text-center bg-gradient-to-b from-primary/5 to-background">
-          <div className="container mx-auto max-w-3xl">
-            <Badge variant="secondary" className="mb-6 animate-fade-in">
-              <Sparkles className="mr-1 inline h-3.5 w-3.5" />
-              Serwer MCP wbudowany w BPP
-            </Badge>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
-              BPP w Twoim <span className="text-primary">asystencie AI</span>
+        <section>
+          <div className="container">
+            <div className="pas !mb-0">
+            <h1>
+              BPP w Twoim asystencie AI
             </h1>
-            <p className="text-xl text-muted-foreground text-pretty animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              Wasza bibliografia ma własny serwer MCP. Dopisz <strong className="text-foreground">/mcp</strong> do jej
+            <p>
+              Wasza bibliografia ma własny serwer MCP. Dopisz <strong>/mcp</strong> do jej
               adresu — znajdziesz tam gotową instrukcję podłączenia do asystenta AI. Bez instalacji, bez konfigurowania
               serwerów.
             </p>
 
-            <div className="mt-8 animate-fade-in" style={{ animationDelay: "0.25s" }}>
-              <div className="inline-flex max-w-full items-center gap-2 rounded-full border bg-background px-4 py-3 font-mono text-sm shadow-sm sm:px-6 sm:text-lg">
+            <div className="mt-8">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full border bg-background px-4 py-3 font-mono text-sm sm:px-6 sm:text-lg">
                 <Globe className="h-4 w-4 shrink-0 text-muted-foreground sm:h-5 sm:w-5" aria-hidden="true" />
                 <span className="min-w-0 break-all text-left">
                   <span className="text-muted-foreground">https://bpp.twoja-uczelnia.pl</span>
@@ -319,9 +314,8 @@ export default function BppAiPage() {
               </div>
             </div>
 
-            <div
-              className="mt-8 flex flex-col sm:flex-row gap-4 justify-center animate-fade-in"
-              style={{ animationDelay: "0.3s" }}
+            <div className="mt-8 flex flex-col sm:flex-row gap-4"
+             
             >
               <Button size="lg" asChild>
                 <Link href="#podlaczenie">
@@ -340,26 +334,26 @@ export default function BppAiPage() {
               </Link>
             </p>
           </div>
+          </div>
         </section>
 
         {/* Podłączenie przez /mcp */}
-        <section id="podlaczenie" className="scroll-mt-20 px-4 py-12 bg-muted/20">
-          <div className="container mx-auto max-w-6xl">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl font-bold mb-3">Podłączenie w trzech krokach</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto text-pretty">
+        <section id="podlaczenie" className="sekcja bg-secondary">
+          <div className="container">
+            <div className="mb-10">
+              <h2 className="mb-3">Podłączenie w trzech krokach</h2>
+              <p className="text-muted-foreground max-w-2xl text-pretty">
                 Serwer MCP to cienka warstwa między danymi BPP a modelem językowym. Sam nie jest sztuczną inteligencją —
                 daje jej dostęp do danych, o które pytacie. W aktualnych wersjach BPP jest częścią systemu, więc nie
                 trzeba niczego instalować.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 animate-stagger">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {steps.map((step, index) => (
-                <Card key={step.title} className="card-hover relative">
+                <Card key={step.title} className="relative">
                   <CardHeader>
                     <div className="flex items-center justify-between">
-                      <step.icon className="h-10 w-10 text-primary mb-2" />
                       <span className="text-3xl font-bold text-muted-foreground/25">{index + 1}</span>
                     </div>
                     <CardTitle>{step.title}</CardTitle>
@@ -370,9 +364,8 @@ export default function BppAiPage() {
             </div>
 
             <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="card-hover">
+              <Card>
                 <CardHeader>
-                  <Bot className="h-9 w-9 text-primary mb-2" />
                   <CardTitle className="text-lg">Asystent przeczyta instrukcję sam</CardTitle>
                   <CardDescription className="text-pretty">
                     Strona pod <Code>/mcp</Code> jest pisana także dla maszyn: parametry serwera, gotowe polecenia
@@ -383,9 +376,8 @@ export default function BppAiPage() {
                 </CardHeader>
               </Card>
 
-              <Card className="card-hover">
+              <Card>
                 <CardHeader>
-                  <Plug className="h-9 w-9 text-primary mb-2" />
                   <CardTitle className="text-lg">Dwa adresy, jeden serwer</CardTitle>
                   <CardDescription>
                     <ul className="space-y-2 text-pretty">
@@ -403,25 +395,25 @@ export default function BppAiPage() {
               </Card>
             </div>
 
-            <div className="mt-8 text-center">
+            <div className="mt-8">
               <p className="text-sm font-medium text-muted-foreground mb-3">Instrukcje pod /mcp obejmują m.in.:</p>
-              <div className="flex flex-wrap justify-center gap-2">
+              <div className="flex flex-wrap gap-2">
                 {clients.map((client) => (
                   <Badge key={client} variant="outline" className="bg-background">
                     {client}
                   </Badge>
                 ))}
               </div>
-              <p className="mt-4 text-xs text-muted-foreground max-w-2xl mx-auto text-pretty">
+              <p className="mt-4 text-xs text-muted-foreground max-w-2xl text-pretty">
                 Claude w przeglądarce i ChatGPT łączą się z serwerem z chmury swojego dostawcy — wtedy instalacja BPP
                 musi być dostępna z internetu.
               </p>
             </div>
 
-            <div className="mt-8 max-w-3xl mx-auto rounded-lg border border-primary/30 bg-primary/5 p-5 flex gap-4">
+            <div className="mt-8 max-w-3xl border border-foreground p-5 flex gap-4">
               <Network className="h-6 w-6 text-primary shrink-0 mt-0.5" />
               <p className="text-sm text-muted-foreground text-pretty">
-                <strong className="text-foreground">Wasz serwer BPP jest tylko w intranecie?</strong> Część uczelni
+                <strong>Wasz serwer BPP jest tylko w intranecie?</strong> Część uczelni
                 nie udostępnia bibliografii publicznie. W takim przypadku konieczne jest
                 uruchomienie lokalnie pakietu{" "}
                 <Link href="#bpp-mcp" className="font-medium text-primary underline underline-offset-4">
@@ -434,21 +426,20 @@ export default function BppAiPage() {
         </section>
 
         {/* Po co to komu */}
-        <section className="px-4 py-12">
-          <div className="container mx-auto max-w-5xl">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl font-bold mb-3">Po co i w jakim celu?</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
+        <section className="sekcja">
+          <div className="container">
+            <div className="mb-10">
+              <h2 className="mb-3">Po co i w jakim celu?</h2>
+              <p className="text-muted-foreground max-w-2xl">
                 Pytanie w pełni zasadne — system ma przecież raporty i wyszukiwarkę. Oto sześć sytuacji, w których AI
                 naprawdę oszczędza czas.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-stagger">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {whyPoints.map((point) => (
-                <Card key={point.title} className="card-hover">
+                <Card key={point.title}>
                   <CardHeader>
-                    <point.icon className="h-9 w-9 text-primary mb-2" />
                     <CardTitle className="text-lg">{point.title}</CardTitle>
                     <CardDescription>{point.description}</CardDescription>
                   </CardHeader>
@@ -459,19 +450,19 @@ export default function BppAiPage() {
         </section>
 
         {/* Przykład */}
-        <section id="przyklady" className="scroll-mt-20 px-4 py-12 bg-muted/20">
-          <div className="container mx-auto max-w-4xl">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl font-bold mb-3">Przykładowe zapytania</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
+        <section id="przyklady" className="sekcja bg-secondary">
+          <div className="container">
+            <div className="mb-10">
+              <h2 className="mb-3">Przykładowe zapytania</h2>
+              <p className="text-muted-foreground max-w-2xl">
                 Od gotowej sylwetki naukowca czy całej jednostki po szybki wykres i tabelę — wszystko zwykłym zdaniem,
                 bez znajomości struktury bazy i bez jednego eksportu do arkusza.
               </p>
             </div>
 
-            <div className="space-y-4 animate-stagger">
+            <div className="space-y-4">
               {examples.map((example) => (
-                <Card key={example.prompt} className="card-hover">
+                <Card key={example.prompt}>
                   <CardHeader>
                     <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
                       <Quote className="h-4 w-4 text-primary" />
@@ -492,7 +483,7 @@ export default function BppAiPage() {
               ))}
             </div>
 
-            <p className="mt-8 text-center text-muted-foreground text-pretty">
+            <p className="mt-8 text-muted-foreground text-pretty">
               Każdą z tych analiz da się rzecz jasna wykonać ręcznie — porównując tabele i podpierając się Excelem.
               Pytanie brzmi raczej: ile to zajmie i czy zrobimy ją w ogóle. Zapytania są wyłącznie przykładami; równie
               dobrze mogą dotyczyć roku, dyscypliny, punktacji czy dowolnego innego przekroju danych.
@@ -501,21 +492,20 @@ export default function BppAiPage() {
         </section>
 
         {/* Co potrafi */}
-        <section className="px-4 py-12">
-          <div className="container mx-auto max-w-6xl">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl font-bold mb-3">Co serwer udostępnia asystentowi</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
+        <section className="sekcja">
+          <div className="container">
+            <div className="mb-10">
+              <h2 className="mb-3">Co serwer udostępnia asystentowi</h2>
+              <p className="text-muted-foreground max-w-2xl">
                 Zestaw narzędzi, z których model korzysta samodzielnie, dobierając je do zadanego pytania — ten sam pod
                 adresem /mcp i w samodzielnym BPP-MCP.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-stagger">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {capabilities.map((capability) => (
-                <Card key={capability.title} className="card-hover">
+                <Card key={capability.title}>
                   <CardHeader>
-                    <capability.icon className="h-10 w-10 text-primary mb-2" />
                     <CardTitle className="text-lg">{capability.title}</CardTitle>
                     <CardDescription>{capability.description}</CardDescription>
                   </CardHeader>
@@ -526,20 +516,19 @@ export default function BppAiPage() {
         </section>
 
         {/* Bezpieczeństwo */}
-        <section className="px-4 py-12 bg-muted/20">
-          <div className="container mx-auto max-w-5xl">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl font-bold mb-3">Dane i bezpieczeństwo</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
+        <section className="sekcja bg-secondary">
+          <div className="container">
+            <div className="mb-10">
+              <h2 className="mb-3">Dane i bezpieczeństwo</h2>
+              <p className="text-muted-foreground max-w-2xl">
                 Najczęstsze pytanie działów IT — odpowiadamy na nie wprost.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 animate-stagger">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {privacyPoints.map((point) => (
-                <Card key={point.title} className="card-hover">
+                <Card key={point.title}>
                   <CardHeader>
-                    <point.icon className="h-9 w-9 text-primary mb-2" />
                     <CardTitle className="text-lg">{point.title}</CardTitle>
                     <CardDescription>{point.description}</CardDescription>
                   </CardHeader>
@@ -550,21 +539,20 @@ export default function BppAiPage() {
         </section>
 
         {/* BPP-MCP — samodzielny serwer */}
-        <section id="bpp-mcp" className="scroll-mt-20 px-4 py-12">
-          <div className="container mx-auto max-w-6xl">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl font-bold mb-3">BPP-MCP — gdy serwer BPP jest tylko w intranecie</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto text-pretty">
+        <section id="bpp-mcp" className="sekcja">
+          <div className="container">
+            <div className="mb-10">
+              <h2 className="mb-3">BPP-MCP — gdy serwer BPP jest tylko w intranecie</h2>
+              <p className="text-muted-foreground max-w-2xl text-pretty">
                 Część uczelni nie udostępnia serwera BPP publicznie. W takim przypadku konieczne jest uruchomienie
                 lokalnie pakietu BPP-MCP.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto animate-stagger">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {bppMcpPoints.map((point) => (
-                <Card key={point.title} className="card-hover">
+                <Card key={point.title}>
                   <CardHeader>
-                    <point.icon className="h-10 w-10 text-primary mb-2" />
                     <CardTitle className="text-lg">{point.title}</CardTitle>
                     <CardDescription>{point.description}</CardDescription>
                   </CardHeader>
@@ -572,7 +560,7 @@ export default function BppAiPage() {
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <Button size="lg" variant="outline" asChild>
                 <Link href="https://github.com/iplweb/bpp-mcp" target="_blank" rel="noopener noreferrer">
                   <Github className="mr-2 h-5 w-5" />
@@ -590,21 +578,20 @@ export default function BppAiPage() {
         </section>
 
         {/* Czym jest umiejętność (skill) */}
-        <section className="px-4 py-12 bg-muted/20">
-          <div className="container mx-auto max-w-6xl">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl font-bold mb-3">Czym jest umiejętność (skill) dla asystenta</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
+        <section className="sekcja bg-secondary">
+          <div className="container">
+            <div className="mb-10">
+              <h2 className="mb-3">Czym jest umiejętność (skill) dla asystenta</h2>
+              <p className="text-muted-foreground max-w-2xl">
                 Inna droga niż serwer MCP. Umiejętność (ang. <em>skill</em>) to nie program, lecz zestaw instrukcji,
                 który wręczasz asystentowi. Czyta go w locie i pracę wykonuje sam — bez niczego uruchomionego w tle.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 animate-stagger">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {skillPoints.map((point) => (
-                <Card key={point.title} className="card-hover">
+                <Card key={point.title}>
                   <CardHeader>
-                    <point.icon className="h-10 w-10 text-primary mb-2" />
                     <CardTitle className="text-lg">{point.title}</CardTitle>
                     <CardDescription>{point.description}</CardDescription>
                   </CardHeader>
@@ -612,7 +599,7 @@ export default function BppAiPage() {
               ))}
             </div>
 
-            <div className="mt-8 flex justify-center">
+            <div className="mt-8 flex">
               <Button size="lg" variant="outline" asChild>
                 <Link href="https://github.com/iplweb/bpp-skills" target="_blank" rel="noopener noreferrer">
                   <Github className="mr-2 h-5 w-5" />
@@ -624,13 +611,13 @@ export default function BppAiPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-16 px-4">
-          <div className="container mx-auto text-center animate-fade-in">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4">Chcecie to przetestować?</h2>
-            <p className="text-muted-foreground mb-8 max-w-2xl mx-auto text-pretty">
+        <section className="sekcja">
+          <div className="container">
+            <h2 className="mb-4">Chcecie to przetestować?</h2>
+            <p className="text-muted-foreground mb-8 max-w-2xl text-pretty">
               Pomożemy podłączyć asystenta do Waszej bibliografii i zadać mu pierwsze pytania. Chętnie też posłuchamy, jakich analiz szukacie — to one wyznaczają kierunek dalszego rozwoju.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" asChild>
                 <BookingLink>
                   <Calendar className="mr-2 h-5 w-5" />
