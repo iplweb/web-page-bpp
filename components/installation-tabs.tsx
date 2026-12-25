@@ -17,7 +17,7 @@ function AppleLogo({ className }: { className?: string }) {
 
 function TuxLogo({ className }: { className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/tux.svg" alt="Linux" className={className} />
+  return <img src="/tux.svg" alt="" className={className} />
 }
 
 function WindowsLogo({ className }: { className?: string }) {

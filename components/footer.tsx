@@ -7,6 +7,7 @@ export function Footer() {
 
   return (
     <footer className="bg-[var(--braz)] text-white">
+      <h2 className="sr-only">Stopka serwisu</h2>
       <div className="container pb-14 pt-16">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
           <div className="space-y-4">
@@ -166,7 +167,9 @@ export function Footer() {
           <p className="mt-2 max-w-[100ch] text-xs">
             Web of Science® jest znakiem towarowym Clarivate, PubMed® — U.S. Department of Health and Human
             Services, Primo® — Ex Libris. Pozostałe nazwy produktów i usług należą do ich właścicieli. Wymienione
-            nazwy służą wyłącznie do opisu współpracy systemów; BPP nie jest powiązane z ich właścicielami. Dostęp do danych z płatnych baz wymaga własnej subskrypcji instytucji.
+            nazwy służą wyłącznie do opisu współpracy systemów; BPP nie jest powiązane z ich właścicielami. Dostęp do danych z
+            płatnych baz wymaga własnej subskrypcji instytucji. Niektóre funkcje sztucznej inteligencji wymagają własnego
+            modelu językowego albo abonamentu u jego dostawcy.
           </p>
           <p className="mt-2">
             {COMPANY_LINE} ·{" "}

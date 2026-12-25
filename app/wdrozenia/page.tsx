@@ -1,4 +1,4 @@
-import { withSeo } from "@/lib/seo"
+import { SITE_URL, withSeo } from "@/lib/seo"
 import type { Metadata } from "next"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -9,10 +9,11 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { ROK_STARTU } from "@/lib/staz"
 import { cn } from "@/lib/utils"
+import { JsonLd } from "@/components/json-ld"
 import { LiczbaZData } from "@/components/liczba-z-data"
 import { WykresPrac } from "@/components/wykres-prac"
 import { KLIENCI, ZAPAS_Z_DNIA } from "./klienci"
-import { EWALUACJE, HISTORIA, INSTALACJE, OPEN_SOURCE } from "./historia"
+import { EWALUACJE, HISTORIA, INSTALACJE, OPEN_SOURCE, WSPARCIE_AI } from "./historia"
 import { liczbaPrac, type Wynik } from "./liczba-prac"
 
 export const metadata: Metadata = withSeo("/wdrozenia", {
@@ -105,15 +106,42 @@ export default async function WdrozeniaPage() {
   const suma = [...wyniki.values()].reduce((razem, w) => razem + (w?.prace ?? 0), 0)
   const punkty = [...HISTORIA, { rok: new Date().getFullYear(), prace: suma }]
 
+  const daneStrukturalne = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${SITE_URL}/wdrozenia#lista`,
+    name: "Wdrożenia systemu Bibliografia Publikacji Pracowników (BPP)",
+    numberOfItems: KLIENCI.length,
+    itemListElement: KLIENCI.map((k, i) => {
+      const wynik = wyniki.get(k.skrot)
+      return {
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "DataCatalog",
+          name: `Bibliografia publikacji: ${k.nazwa}`,
+          ...(k.adres && { url: k.adres }),
+          ...(wynik && {
+            description: `${liczba.format(wynik.prace)} ${odmiana(wynik.prace)} w bazie BPP`,
+            dateModified: new Date(wynik.pobrano).toISOString(),
+          }),
+          provider: { "@type": "Organization", name: k.nazwa, description: k.opis },
+          isBasedOn: { "@id": `${SITE_URL}/#software` },
+        },
+      }
+    }),
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
+      <JsonLd data={daneStrukturalne} />
       <Navigation />
 
       <main className="flex-1">
         <div className="container pb-24">
           {/* Header */}
           <div className="pas relative">
-            <WykresPrac punkty={punkty} instalacje={INSTALACJE} openSource={OPEN_SOURCE} ewaluacje={EWALUACJE}>
+            <WykresPrac punkty={punkty} instalacje={INSTALACJE} openSource={OPEN_SOURCE} wsparcieAi={WSPARCIE_AI} ewaluacje={EWALUACJE}>
               <h1>Przykłady wdrożeń</h1>
               <p>
                 System Bibliografia Publikacji Pracowników jest z powodzeniem wykorzystywany w polskich instytucjach
@@ -122,7 +150,7 @@ export default async function WdrozeniaPage() {
             </WykresPrac>
           </div>
 
-          {/* Przykłady wdrożeń */}
+          <h2 className="sr-only">Uczelnie i instytuty</h2>
           <ul className="grid gap-x-10 lg:grid-cols-3">
             {UCZELNIE.map((k) => (
               <Pozycja key={k.nazwa} klient={k} wynik={wyniki.get(k.skrot)} className="border-t border-border py-9" />

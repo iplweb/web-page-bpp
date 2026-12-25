@@ -1,5 +1,6 @@
 "use client"
 
+import { Pause } from "lucide-react"
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react"
 
 /** Najpierw licznik szybko dobiega od zera do początku wykresu, potem rośnie razem z nim. */
@@ -27,6 +28,10 @@ const kiedy = (u: number) => (u < 0.5 ? Math.cbrt(u / 4) : 1 - Math.cbrt(2 * (1 
 /** Kartki na wykresie, jednostki jak w SVG: 70 stosów obok siebie, każdy na kilka kartek w głąb. */
 const KARTKA = { szer: 8, wys: 5, odstep: 1 }
 const WARSTWY = 9
+/** Na słabszym sprzęcie kartek jest mniej, za to większych: kolejne powiększenia i próg średniego czasu klatki (ms). */
+const POWIEKSZENIA = [1, 2, 3.5]
+const ZA_WOLNO = 36
+const PROBA_KLATEK = 10
 /** Ile przed linią wykresu ląduje pierwsza kartka stosu i ile trwa lot najszybszej. */
 const WYPRZEDZENIE = 550
 const LOT = 700
@@ -36,9 +41,12 @@ const FALA = 1100
 const SPREZYNA = 38
 const OPOR = 5.5
 /** Zasięg podmuchu kursora, wybuchu po kliknięciu i błysku nowej instalacji, w jednostkach SVG. */
-const PODMUCH = 46
+const PODMUCH = 38
 const WYBUCH = 190
 const BLYSK = 62
+/** Gdzie na przedniej ścianie układa się logo BPP (kwadrat; lewy i górny brzeg). */
+const LOGO = { x: 340, y: WYS - 274, bok: 216 }
+
 /** Scena 3D: odległość oka, pomniejszenie i kąty (stopnie) na początku i na końcu rysowania. */
 const OKO = 1400
 const POMNIEJSZENIE = 0.92
@@ -47,8 +55,10 @@ const DO_KATA = { a: -13, b: -27 }
 /** Kolejne widoki pod przyciskiem „Obróć”: na wprost, z lewej i wyjściowy z prawej. */
 const WIDOKI = [{ a: 0, b: 0 }, { a: -22, b: 38 }, DO_KATA]
 
+/** Górny brzeg SVG: nad wykresem stoją podpisy kresek. */
+const GORA = -70
 /** Środek SVG: wokół niego obraca się scena. */
-const SRODEK = { x: SZER / 2, y: (WYS + 104) / 2 - 44 }
+const SRODEK = { x: SZER / 2, y: GORA + (WYS + 60 - GORA) / 2 }
 const ROGI = [
   [-1, -1],
   [1, -1],
@@ -83,6 +93,8 @@ type Kartka = {
   vz: number
   vkat: number
   niebieska: boolean
+  /** Kawałek logo BPP na tej kartce: lewy i górny róg wycinka w obrazku. */
+  wycinek?: [number, number]
 }
 
 const naMiejsce = (k: Kartka) => {
@@ -95,18 +107,39 @@ export function WykresPrac({
   punkty,
   instalacje,
   openSource,
+  wsparcieAi,
   ewaluacje,
   children,
 }: {
   punkty: Punkt[]
   instalacje: Instalacje[]
   openSource: number
+  wsparcieAi: number
   ewaluacje: { od: number; do: number }[]
   children: ReactNode
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const akcje = useRef<{ stopLubOdNowa: () => void; obroc: () => void; rozsyp: () => void } | null>(null)
   const [gra, setGra] = useState(true)
+  /** Menu pod prawym przyciskiem myszy; z klawiatury pokazuje się samo, gdy dostanie fokus. */
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null)
+  useEffect(() => {
+    if (!menu) return
+    const zamknij = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !(e.target as Element).closest?.(".sterowanie"))
+        setMenu(null)
+    }
+    document.addEventListener("pointerdown", zamknij)
+    document.addEventListener("keydown", zamknij)
+    return () => {
+      document.removeEventListener("pointerdown", zamknij)
+      document.removeEventListener("keydown", zamknij)
+    }
+  }, [menu])
+  const wybierz = (akcja: "stopLubOdNowa" | "obroc" | "rozsyp") => () => {
+    akcje.current?.[akcja]()
+    setMenu(null)
+  }
   const pierwszy = punkty[0]
   const ostatni = punkty[punkty.length - 1]
   const cyfry = String(ostatni.prace).length
@@ -122,6 +155,8 @@ export function WykresPrac({
   const kreski = [
     { rok: openSource - 1, podpis: `Open source od ${openSource}`, y: 32 },
     ...ewaluacje.map((o, i) => ({ rok: o.do, podpis: `${["I", "II", "III"][i]} ewaluacja`, y: 6 - 26 * i })),
+    // W środku roku, bo na jego początku stoi już kreska drugiej ewaluacji.
+    { rok: wsparcieAi - 0.5, podpis: `Wsparcie AI od ${wsparcieAi}`, y: -46 },
   ]
   const dzis = instalacje[instalacje.length - 1]
 
@@ -162,7 +197,9 @@ export function WykresPrac({
       return ((p.prace + ((q.prace - p.prace) * (rok - p.rok)) / (q.rok - p.rok)) / z.prace) * WYS
     }
     const KONIEC = ROZBIEG + CZAS
-    const kartki: Kartka[] = []
+    let kartki: Kartka[] = []
+    let poziom = 0
+    let rozmiarKartki = KARTKA
     const poloz = (sciana: Sciana, x: number, y: number, z: number, wysoko: number, laduje: number) =>
       kartki.push({
         sciana,
@@ -185,24 +222,61 @@ export function WykresPrac({
         vkat: 0,
         niebieska: false,
       })
-    for (let kx = 0; kx < SZER; kx += KARTKA.szer) {
-      const ile = Math.floor(naWysokosc(kx + KARTKA.szer / 2) / KARTKA.wys)
-      const czolo = ROZBIEG - WYPRZEDZENIE + kiedy(kx / SZER) * CZAS
-      const x = kx + KARTKA.szer / 2
-      for (let n = 0; n < ile; n++) {
-        const [y, wysoko] = [WYS - (n + 0.5) * KARTKA.wys, n / ile]
-        const laduje = czolo + wysoko * (WYPRZEDZENIE - 100)
-        poloz("przod", x, y, 0, wysoko, laduje)
-        // Środka bryły nie widać, więc w głąb idą tylko skrajne stosy i wierzch.
-        const krawedz = kx === 0 ? 0 : kx + KARTKA.szer >= SZER ? SZER : null
-        if (krawedz === null) continue
-        for (let w = 0; w < WARSTWY; w++) poloz("bok", krawedz, y, -(w + 0.5) * KARTKA.szer, wysoko, laduje)
+    const uloz = () => {
+      const razy = POWIEKSZENIA[poziom]
+      rozmiarKartki = { szer: KARTKA.szer * razy, wys: KARTKA.wys * razy, odstep: KARTKA.odstep }
+      const warstwy = Math.round(WARSTWY / razy)
+      kartki = []
+      for (let kx = 0; kx < SZER; kx += rozmiarKartki.szer) {
+        const ile = Math.floor(naWysokosc(kx + rozmiarKartki.szer / 2) / rozmiarKartki.wys)
+        const czolo = ROZBIEG - WYPRZEDZENIE + kiedy(kx / SZER) * CZAS
+        const x = kx + rozmiarKartki.szer / 2
+        for (let n = 0; n < ile; n++) {
+          const [y, wysoko] = [WYS - (n + 0.5) * rozmiarKartki.wys, n / ile]
+          const laduje = czolo + wysoko * (WYPRZEDZENIE - 100)
+          poloz("przod", x, y, 0, wysoko, laduje)
+          // Środka bryły nie widać, więc w głąb idą tylko skrajne stosy i wierzch.
+          const krawedz = kx === 0 ? 0 : kx + rozmiarKartki.szer >= SZER ? SZER : null
+          if (krawedz === null) continue
+          for (let w = 0; w < warstwy; w++) poloz("bok", krawedz, y, -(w + 0.5) * rozmiarKartki.szer, wysoko, laduje)
+        }
+        for (let w = 0; w < warstwy; w++)
+          poloz("gora", x, WYS - ile * rozmiarKartki.wys, -(w + 0.5) * rozmiarKartki.szer, 1, czolo + WYPRZEDZENIE - 100)
       }
-      for (let w = 0; w < WARSTWY; w++)
-        poloz("gora", x, WYS - ile * KARTKA.wys, -(w + 0.5) * KARTKA.szer, 1, czolo + WYPRZEDZENIE - 100)
+      kartki.sort((k, l) => SCIANY.indexOf(k.sciana) - SCIANY.indexOf(l.sciana))
+      potnijLogo()
     }
-    kartki.sort((k, l) => SCIANY.indexOf(k.sciana) - SCIANY.indexOf(l.sciana))
+    const logo = new window.Image()
+    /** Ile pikseli obrazka przypada na jednostkę SVG. */
+    let pikseli = 0
+    /** Przydziela kartkom z przedniej ściany ich kawałki logo. Poza rysunkiem kartka zostaje zwykła, biała. */
+    const potnijLogo = () => {
+      if (!pikseli) return
+      const probka = document.createElement("canvas")
+      probka.width = probka.height = LOGO.bok
+      const p = probka.getContext("2d", { willReadFrequently: true })
+      if (!p) return
+      p.drawImage(logo, 0, 0, LOGO.bok, LOGO.bok)
+      const piksele = p.getImageData(0, 0, LOGO.bok, LOGO.bok).data
+      const { szer, wys } = rozmiarKartki
+      for (const k of kartki) {
+        if (k.sciana !== "przod") continue
+        const [lewy, gorny] = [k.x - szer / 2 - LOGO.x, k.y - wys / 2 - LOGO.y]
+        let rysunek = false
+        for (let y = Math.max(Math.ceil(gorny), 0); y < Math.min(gorny + wys, LOGO.bok) && !rysunek; y++)
+          for (let x = Math.max(Math.ceil(lewy), 0); x < Math.min(lewy + szer, LOGO.bok) && !rysunek; x++)
+            rysunek = piksele[(y * LOGO.bok + x) * 4 + 3] >= 12
+        if (rysunek) k.wycinek = [lewy * pikseli, gorny * pikseli]
+      }
+    }
+    logo.onload = () => {
+      pikseli = logo.naturalWidth / LOGO.bok
+      potnijLogo()
+      if (!dziala) rysujKartki(czas)
+    }
+    logo.src = "/images/logo-bpp-ikona.png"
     const nowe = [...el.querySelectorAll<SVGGElement>("[data-nowa]")]
+    uloz()
     let klatka = 0
     let start: number | null = null
 
@@ -215,7 +289,12 @@ export function WykresPrac({
       const px = e * SZER
       const rok = Math.floor(a.rok + (z.rok - a.rok) * e + 0.001)
       odslona?.setAttribute("width", String(px))
-      for (const podpis of podpisy) podpis.style.opacity = px >= Number(podpis.dataset.od) ? "1" : "0"
+      for (const podpis of podpisy) {
+        const widac = px >= Number(podpis.dataset.od)
+        // Łagodnie tylko się pojawia; na starcie znika od razu, bez mrugnięcia.
+        podpis.style.transition = widac ? "" : "none"
+        podpis.style.opacity = widac ? "1" : "0"
+      }
       // Bieżący rok jedzie pod osią; stały napis z pierwszym rokiem czeka, aż zwolni się miejsce.
       if (napisPoczatku) napisPoczatku.style.opacity = px > 4 * POL_ROKU ? "1" : "0"
       if (napisRoku) {
@@ -240,7 +319,7 @@ export function WykresPrac({
     /** Kartki w locie i w stosach. Płótno leży pod tekstem i osią, więc niczego nie zasłania. */
     const rysujKartki = (t: number) => {
       const ramka = plotno.getBoundingClientRect()
-      const gestosc = Math.min(window.devicePixelRatio || 1, 2)
+      const gestosc = Math.min(window.devicePixelRatio || 1, poziom ? 1 : 2)
       const [w, h] = [Math.round(ramka.width * gestosc), Math.round(ramka.height * gestosc)]
       if (plotno.width !== w || plotno.height !== h) {
         plotno.width = w
@@ -261,9 +340,10 @@ export function WykresPrac({
       const zrodlo = liczba.getBoundingClientRect()
       const [zx, zy] = [(zrodlo.left - ramka.left - x0) / skala, (zrodlo.top - ramka.top - y0) / skala]
       const [zw, zh] = [zrodlo.width / skala, zrodlo.height / skala]
-      const [ps, pw] = [(KARTKA.szer - KARTKA.odstep) / 2, (KARTKA.wys - KARTKA.odstep) / 2]
+      const [ps, pw] = [(rozmiarKartki.szer - rozmiarKartki.odstep) / 2, (rozmiarKartki.wys - rozmiarKartki.odstep) / 2]
 
       const niebieskie = new Path2D()
+      const zLogo: { rogi: [number, number][]; wycinek: [number, number] }[] = []
       const wLocie = new Path2D()
       const czworokat = (gdzie: Path2D, rogi: [number, number][]) => {
         gdzie.moveTo(...rogi[0])
@@ -286,10 +366,12 @@ export function WykresPrac({
             const ly = sy + (cy - sy) * p - Math.sin(p * Math.PI) * 140 * k.luk
             const duza = (1 + 1.6 * (1 - p)) * Math.min(postep * 6, 1)
             const [c, s] = [Math.cos(k.obrot * (1 - p)) * duza, Math.sin(k.obrot * (1 - p)) * duza]
-            czworokat(
-              wLocie,
-              ROGI.map(([u, v]) => [lx + u * ps * c - v * pw * s, ly + u * ps * s + v * pw * c]),
-            )
+            const rogi = ROGI.map(([u, v]): [number, number] => [
+              lx + u * ps * c - v * pw * s,
+              ly + u * ps * s + v * pw * c,
+            ])
+            czworokat(wLocie, rogi)
+            if (k.wycinek) zLogo.push({ rogi, wycinek: k.wycinek })
             continue
           }
           const wychylona = k.dx !== 0 || k.dy !== 0 || k.dz !== 0
@@ -300,14 +382,15 @@ export function WykresPrac({
           const [x, y, z] = [k.x + k.dx, k.y + k.dy - skok, k.z + k.dz]
           const blisko = wychylona ? 1 + Math.min(Math.hypot(k.dx, k.dy) / 90, 1) : 1
           const [c, s] = [Math.cos(k.kat) * blisko, Math.sin(k.kat) * blisko]
-          czworokat(
-            k.niebieska ? niebieskie : lezace,
-            ROGI.map(([u, v]) => {
-              if (sciana === "przod") return naEkran(x + u * ps * c - v * pw * s, y + u * ps * s + v * pw * c, z)
-              if (sciana === "gora") return naEkran(x + u * ps * c - v * ps * s, y, z + u * ps * s + v * ps * c)
-              return naEkran(x, y + u * ps * s + v * pw * c, z + u * ps * c - v * pw * s)
-            }),
-          )
+          // Kartki z logo stykają się bez odstępów, żeby obrazek był czytelny.
+          const [hs, hw] = k.wycinek ? [rozmiarKartki.szer / 2 + 0.15, rozmiarKartki.wys / 2 + 0.15] : [ps, pw]
+          const rogi = ROGI.map(([u, v]) => {
+            if (sciana === "przod") return naEkran(x + u * hs * c - v * hw * s, y + u * hs * s + v * hw * c, z)
+            if (sciana === "gora") return naEkran(x + u * ps * c - v * ps * s, y, z + u * ps * s + v * ps * c)
+            return naEkran(x, y + u * ps * s + v * pw * c, z + u * ps * c - v * pw * s)
+          })
+          czworokat(k.niebieska ? niebieskie : lezace, rogi)
+          if (k.wycinek && !k.niebieska) zLogo.push({ rogi, wycinek: k.wycinek })
         }
         ctx.fillStyle = KOLOR[sciana]
         ctx.fill(lezace)
@@ -316,6 +399,21 @@ export function WykresPrac({
       ctx.fill(niebieskie)
       ctx.fillStyle = "#fff"
       ctx.fill(wLocie)
+      // Wycinki logo: trzy rogi kartki wyznaczają przekształcenie, które nakłada na nią obrazek.
+      const [ws, hs] = [rozmiarKartki.szer * pikseli, rozmiarKartki.wys * pikseli]
+      const m = gestosc * skala
+      for (const { rogi, wycinek } of zLogo) {
+        const [[ax, ay], [bx, by], , [dx, dy]] = rogi
+        ctx.setTransform(
+          (m * (bx - ax)) / ws,
+          (m * (by - ay)) / ws,
+          (m * (dx - ax)) / hs,
+          (m * (dy - ay)) / hs,
+          m * ax + gestosc * x0,
+          m * ay + gestosc * y0,
+        )
+        ctx.drawImage(logo, wycinek[0], wycinek[1], ws, hs, 0, 0, ws, hs)
+      }
     }
 
     /** Jeden krok ruchu wychylonych kartek i sceny. Zwraca, czy coś jeszcze się rusza. */
@@ -395,6 +493,21 @@ export function WykresPrac({
         k.vkat += (Math.random() - 0.5) * 40 * moc
       }
     }
+    let proba = { klatek: 0, suma: 0 }
+    /** Gdy komputer nie nadąża, przechodzi na mniejszą liczbę większych kartek (i już przy niej zostaje). */
+    const pilnujTempa = (dt: number) => {
+      // Długa przerwa to uśpiona karta przeglądarki, a nie wolny komputer.
+      if (dt > 1000 || poziom === POWIEKSZENIA.length - 1) return
+      proba.klatek++
+      proba.suma += dt
+      if (proba.klatek < PROBA_KLATEK) return
+      const srednio = proba.suma / proba.klatek
+      proba = { klatek: 0, suma: 0 }
+      if (srednio <= ZA_WOLNO) return
+      poziom++
+      el.dataset.poziom = String(poziom)
+      uloz()
+    }
     const krok = (teraz: number) => {
       start ??= teraz
       const t = (czas = teraz - start)
@@ -409,6 +522,7 @@ export function WykresPrac({
           if (t > ROZBIEG && e * SZER >= Number(g.dataset.nowa) && g.dataset.pokaz === undefined) blysk(g)
       }
       if (t >= KONIEC + FALA * 0.85 && el.dataset.final === undefined) tapnij()
+      if (poprzednio) pilnujTempa(teraz - poprzednio)
       const ruch = porusz(Math.min((teraz - poprzednio) / 1000, 0.03))
       poprzednio = teraz
       rysujKartki(t)
@@ -433,10 +547,11 @@ export function WykresPrac({
     }
     let chwyt: { x: number; y: number; a: number; b: number; obraca: boolean } | null = null
     const chwyc = (e: PointerEvent) => {
+      if (e.button !== 0) return
       chwyt = { x: e.clientX, y: e.clientY, a: kamera.a, b: kamera.b, obraca: false }
     }
     const przesun = (e: PointerEvent) => {
-      if (chwyt && e.buttons) {
+      if (chwyt && e.buttons & 1) {
         const [mx, my] = [e.clientX - chwyt.x, e.clientY - chwyt.y]
         if (!chwyt.obraca && Math.hypot(mx, my) < 6) return
         if (!chwyt.obraca) scena.setPointerCapture(e.pointerId)
@@ -448,12 +563,12 @@ export function WykresPrac({
         return
       }
       if (e.pointerType !== "mouse") return
-      const ped = (v: number) => Math.min(Math.max(v, -25), 25) * 9
+      const ped = (v: number) => Math.min(Math.max(v, -20), 20) * 4.5
       odepchnij(miejsce(e), PODMUCH, (k, b, wx, wy) => {
-        k.vx += (wx * 90 + ped(e.movementX)) * b
-        k.vy += (wy * 90 + ped(e.movementY)) * b - 25 * b
-        k.vz += Math.random() * 160 * b
-        k.vkat += (Math.random() - 0.5) * 16 * b
+        k.vx += (wx * 45 + ped(e.movementX)) * b
+        k.vy += (wy * 45 + ped(e.movementY)) * b - 12 * b
+        k.vz += Math.random() * 80 * b
+        k.vkat += (Math.random() - 0.5) * 7 * b
       })
     }
     const wybuch = (gdzie: [number, number]) =>
@@ -520,6 +635,7 @@ export function WykresPrac({
     scena.addEventListener("click", klik)
     liczba.addEventListener("click", odNowa)
     return () => {
+      logo.onload = null
       cancelAnimationFrame(klatka)
       akcje.current = null
       rozmiar.disconnect()
@@ -570,16 +686,26 @@ export function WykresPrac({
         </div>
       </div>
       <figure className="relative w-full max-w-[640px] lg:justify-self-end">
-        <div data-scena className="touch-pan-y select-none">
+        <div
+          data-scena
+          className="touch-pan-y select-none"
+          onContextMenu={(e) => {
+            if (!akcje.current) return
+            e.preventDefault()
+            const ramka = e.currentTarget.getBoundingClientRect()
+            // Przy prawym brzegu menu otwiera się w lewo, żeby nie wyszło poza ekran.
+            setMenu({ x: Math.min(e.clientX - ramka.left, ramka.width - 230), y: e.clientY - ramka.top })
+          }}
+        >
           <svg
-            viewBox={`-10 -44 ${SZER + 20} ${WYS + 104}`}
+            viewBox={`-10 ${GORA} ${SZER + 20} ${WYS + 60 - GORA}`}
             role="img"
-            aria-label={`Prace w bazach BPP według roku wydania, narastająco: ${zapis(pierwszy.prace)} do ${pierwszy.rok} roku, ${zapis(ostatni.prace)} do ${ostatni.rok} roku. Działające instalacje: ${instalacje.map((s) => `${s.ile} od ${s.rok} roku (${s.doszly})`).join(", ")}. Open source od ${openSource} roku. Okresy ewaluacji: ${ewaluacje.map((o) => `${o.od}–${o.do}`).join(", ")}.`}
+            aria-label={`Prace w bazach BPP według roku wydania, narastająco: ${zapis(pierwszy.prace)} do ${pierwszy.rok} roku, ${zapis(ostatni.prace)} do ${ostatni.rok} roku. Działające instalacje: ${instalacje.map((s) => `${s.ile} od ${s.rok} roku (${s.doszly})`).join(", ")}. Open source od ${openSource} roku. Wsparcie AI od ${wsparcieAi} roku. Okresy ewaluacji: ${ewaluacje.map((o) => `${o.od}–${o.do}`).join(", ")}.`}
             className="block h-auto w-full overflow-visible fill-[var(--braz)]"
           >
             <defs>
               <clipPath id="odslona-wykresu">
-                <rect data-odslona x="0" y="-44" width={SZER} height={WYS + 84} />
+                <rect data-odslona x="0" y={GORA} width={SZER} height={WYS + 40 - GORA} />
               </clipPath>
               <pattern id="kartki" width={KARTKA.szer} height={KARTKA.wys} patternUnits="userSpaceOnUse">
                 <rect width={KARTKA.szer - KARTKA.odstep} height={KARTKA.wys - KARTKA.odstep} fill="#fff" />
@@ -675,15 +801,33 @@ export function WykresPrac({
             <span className="h-[15px] w-6 bg-[var(--braz)]" />
             Okresy ewaluacji
           </span>
+          {/* Dla myszy i dotyku; z klawiatury ten sam wybór jest w menu wykresu. */}
+          {gra && (
+            <button
+              type="button"
+              tabIndex={-1}
+              onClick={wybierz("stopLubOdNowa")}
+              aria-label="Zatrzymaj animację wykresu"
+              className="zatrzymaj-wykres"
+            >
+              <Pause className="h-4 w-4" />
+            </button>
+          )}
         </figcaption>
-        <div className="sterowanie mt-5 flex flex-wrap gap-3">
-          <button type="button" onClick={() => akcje.current?.stopLubOdNowa()}>
+        <div
+          role="group"
+          aria-label="Animacja wykresu"
+          data-otwarte={menu ? "" : undefined}
+          style={menu ? { left: menu.x, top: menu.y } : undefined}
+          className="sterowanie"
+        >
+          <button type="button" onClick={wybierz("stopLubOdNowa")}>
             {gra ? "Zatrzymaj animację" : "Odtwórz jeszcze raz"}
           </button>
-          <button type="button" onClick={() => akcje.current?.obroc()}>
+          <button type="button" onClick={wybierz("obroc")}>
             Obróć wykres
           </button>
-          <button type="button" onClick={() => akcje.current?.rozsyp()}>
+          <button type="button" onClick={wybierz("rozsyp")}>
             Rozsyp kartki
           </button>
         </div>
