@@ -4,22 +4,15 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { Badge } from "@/components/ui/badge"
 import { kategorie } from "./content"
 import type { Nowosc } from "./content"
 
 const ids = kategorie.map((k) => k.id)
 
-// Etykieta „nowość” tylko przy naprawdę nowych funkcjach.
-const NOWE = new Set(["import-pdf", "sztuczna-inteligencja"])
-
 function NowoscBox({ nowosc }: { nowosc: Nowosc }) {
   return (
     <div className="mb-4 rounded-lg border border-primary/30 bg-primary/5 p-4">
-      <div className="mb-1 flex flex-wrap items-center gap-2">
-        <h4 className="font-semibold">{nowosc.title}</h4>
-        <Badge variant="secondary">nowość</Badge>
-      </div>
+      <h4 className="mb-1 font-semibold">{nowosc.title}</h4>
       <p className="text-sm text-muted-foreground text-pretty">{nowosc.description}</p>
       {nowosc.technologia && (
         <p className="mt-2 text-sm text-pretty">
@@ -92,10 +85,7 @@ export function FeatureAccordion() {
               <span className="flex items-start gap-4">
                 <kategoria.icon className="mt-0.5 h-8 w-8 shrink-0 text-primary" aria-hidden />
                 <span>
-                  <span className="flex flex-wrap items-center gap-2">
-                    <span className="kat-tytul text-lg font-semibold">{kategoria.title}</span>
-                    {NOWE.has(kategoria.id) && <Badge variant="secondary">nowość</Badge>}
-                  </span>
+                  <span className="kat-tytul block text-lg font-semibold">{kategoria.title}</span>
                   <span className="mt-0.5 block text-sm font-normal text-muted-foreground">
                     {kategoria.description}
                   </span>

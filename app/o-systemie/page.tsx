@@ -294,13 +294,13 @@ export default function AboutPage() {
               </div>
 
               <p className="mt-8 text-sm text-muted-foreground text-pretty">
-                <strong>Nowość:</strong> przez serwer <strong>MCP</strong> dane BPP udostępnisz asystentom AI (Claude,
+                Przez serwer <strong>MCP</strong> dane BPP udostępnisz asystentom AI (Claude,
                 ChatGPT) — pytania zwykłym językiem zamiast eksportu do arkusza.{" "}
                 <Link
                   href="/bpp-ai"
                   className="font-medium text-primary underline underline-offset-2 hover:no-underline"
                 >
-                  Sztuczna inteligencja w BPP →
+                  Asystent AI w BPP →
                 </Link>
               </p>
             </CardContent>

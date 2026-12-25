@@ -172,20 +172,27 @@ export const kategorie: Kategoria[] = [
   {
     id: "sztuczna-inteligencja",
     icon: Sparkles,
-    title: "Integracja ze sztuczną inteligencją",
-    description: "Dostęp do bazy dla asystentów AI przez serwer MCP",
+    title: "Sztuczna inteligencja",
+    description: "Wyszukiwanie własnymi słowami w BPP i serwer MCP dla asystentów AI",
     nowosci: [
+      {
+        title: "Wyszukiwanie własnymi słowami (AI)",
+        description:
+          "Redaktor pisze pytanie po polsku, a BPP zamienia je na zapytanie do bazy i pokazuje listę prac, ranking autorów albo tabelę. Zapytanie widać nad wynikami i można je poprawić.",
+        href: "/wyszukiwanie-ai",
+        linkLabel: "Przykłady pytań i odpowiedzi",
+      },
       {
         title: "Serwer BPP-MCP",
         description:
-          "O dorobek uczelni zapytasz po polsku, a modele językowe mają własne drzwi do danych — natywny serwer MCP i otwarte API.",
+          "Podłącza bibliografię do asystenta AI, którego już używasz, np. Claude lub ChatGPT.",
         href: "/bpp-ai",
-        linkLabel: "Poznaj BPP-AI",
+        linkLabel: "Jak podłączyć asystenta",
       },
     ],
     details: [
       "Serwer BPP-MCP łączy bazę z asystentami AI (Claude, ChatGPT)",
-      "Pytania o dorobek naukowy zadawane zwykłym językiem",
+      "Pytania o dorobek naukowy zadawane zwykłym językiem, w BPP albo w asystencie",
       "Zestawienia, tabele i wykresy bez gotowego raportu",
       "Połączenie przez API: odczyt, a po włączeniu przez administratora także redagowanie prac",
     ],
@@ -279,7 +286,9 @@ export const kategorie: Kategoria[] = [
       "Konfigurowalny, dostosowany do potrzeb uczelni",
       "Profesjonalny, spełnia standardy akademickie",
       "Szybkie wyszukiwanie spod klawisza „/” i wyszukiwanie precyzyjne z zapisywanymi formularzami",
-      "Przycisk dostępności UserWay, włączany w kreatorze wyglądu",
+      "Panel „Ułatwienia dostępu”: wysoki kontrast, większy tekst, odstępy, czytelna czcionka, wyłączenie animacji",
+      "Domyślny wygląd projektowany według WCAG 2.2 AA, z automatycznym testem przy każdej zmianie",
     ],
+    link: { href: "/kreator-wygladu#dostepnosc", label: "Dostępność i WCAG" },
   },
 ]

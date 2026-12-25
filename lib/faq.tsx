@@ -24,7 +24,12 @@ export const faqs: { question: string; answer: React.ReactNode }[] = [
     question: "Czy BPP współpracuje ze sztuczną inteligencją (AI)?",
     answer: (
       <>
-        Tak. Serwer <strong>BPP-MCP</strong> podłącza bazę do asystenta AI — np. Claude lub ChatGPT — dzięki czemu o
+        Tak, na dwa sposoby. Pierwszy to{" "}
+        <Link href="/wyszukiwanie-ai" className={LINK}>
+          wyszukiwanie AI
+        </Link>{" "}
+        w samym BPP: redaktor pisze pytanie po polsku i dostaje zwykłe wyniki wyszukiwania. Drugi to serwer{" "}
+        <strong>BPP-MCP</strong>, który podłącza bazę do asystenta AI — np. Claude lub ChatGPT — dzięki czemu o
         dorobek naukowy można pytać zwykłym językiem i otrzymywać zestawienia oraz wykresy tam, gdzie nie ma gotowego
         raportu. Asystent łączy się z bazą przez publiczne API, na Twoim koncie i z Twoimi uprawnieniami. Domyślnie
         tylko czyta dane; redagowanie prac przez asystenta administrator może włączyć osobno, a każda taka zmiana trafia
@@ -33,7 +38,7 @@ export const faqs: { question: string; answer: React.ReactNode }[] = [
           href="/bpp-ai"
           className="font-medium text-primary underline underline-offset-2 hover:no-underline"
         >
-          Sztuczna inteligencja w BPP
+          Asystent AI w BPP
         </Link>
         .
       </>

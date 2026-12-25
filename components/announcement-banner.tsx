@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { Badge } from "@/components/ui/badge"
-import { ArrowRight, BarChart3, FileScan, Globe, MonitorDown, Palette, Sparkles } from "lucide-react"
+import { ArrowRight, BarChart3, Bot, FileScan, Globe, MonitorDown, Palette, Sparkles } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 /**
@@ -24,6 +23,17 @@ interface Announcement {
 // Najnowsze na górze. Nowości prowadzą do odpowiedniej kategorii na stronie
 // „Możliwości” (/mozliwosci#…), skąd jest link do podstrony, jeśli ją ma.
 const announcements: Announcement[] = [
+  {
+    icon: Sparkles,
+    title: (
+      <>
+        Wyszukiwanie <span className="text-primary">własnymi słowami (AI)</span>
+      </>
+    ),
+    description: "Napisz pytanie po polsku, a BPP zamieni je na zapytanie i pokaże listę prac, ranking albo tabelę.",
+    href: "/wyszukiwanie-ai",
+    cta: "Zobacz przykłady",
+  },
   {
     icon: FileScan,
     title: (
@@ -59,15 +69,15 @@ const announcements: Announcement[] = [
     cta: "Zobacz metryki",
   },
   {
-    icon: Sparkles,
+    icon: Bot,
     title: (
       <>
-        Sztuczna inteligencja w <span className="text-primary">BPP</span>
+        BPP w Twoim <span className="text-primary">asystencie AI</span>
       </>
     ),
-    description: "O dorobek uczelni zapytasz po polsku — natywny serwer MCP i otwarte API.",
-    href: "/mozliwosci#sztuczna-inteligencja",
-    cta: "Poznaj BPP-AI",
+    description: "Wbudowany serwer MCP podłącza bibliografię do Claude, ChatGPT i innych asystentów.",
+    href: "/bpp-ai",
+    cta: "Zobacz, jak podłączyć",
   },
   {
     icon: Globe,
@@ -128,10 +138,7 @@ export function AnnouncementBanner() {
               <Icon className="h-5 w-5" aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-base font-bold sm:text-lg">{current.title}</h2>
-                <Badge variant="secondary">nowość</Badge>
-              </div>
+              <h2 className="text-base font-bold sm:text-lg">{current.title}</h2>
               <p className="mt-0.5 text-sm text-muted-foreground text-pretty">
                 {current.description}
               </p>

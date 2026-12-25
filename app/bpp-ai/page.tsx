@@ -298,10 +298,10 @@ export default function BppAiPage() {
           <div className="container mx-auto max-w-3xl">
             <Badge variant="secondary" className="mb-6 animate-fade-in">
               <Sparkles className="mr-1 inline h-3.5 w-3.5" />
-              Nowość · serwer MCP wbudowany w BPP
+              Serwer MCP wbudowany w BPP
             </Badge>
             <h1 className="text-4xl md:text-5xl font-bold mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
-              Sztuczna inteligencja <span className="text-primary">w BPP</span>
+              BPP w Twoim <span className="text-primary">asystencie AI</span>
             </h1>
             <p className="text-xl text-muted-foreground text-pretty animate-fade-in" style={{ animationDelay: "0.2s" }}>
               Wasza bibliografia ma własny serwer MCP. Dopisz <strong className="text-foreground">/mcp</strong> do jej
@@ -333,6 +333,12 @@ export default function BppAiPage() {
                 <Link href="/kontakt">Poproś o pomoc we wdrożeniu</Link>
               </Button>
             </div>
+            <p className="mt-6 text-sm text-muted-foreground text-pretty">
+              Nie masz asystenta AI? Pytanie własnymi słowami zadasz też w samym BPP:{" "}
+              <Link href="/wyszukiwanie-ai" className="font-medium text-primary hover:underline">
+                wyszukiwanie AI →
+              </Link>
+            </p>
           </div>
         </section>
 
