@@ -77,12 +77,12 @@ const FAKTY = [
   {
     title: "Tylko odczyt",
     description:
-      "Czat tylko odczytuje dane. Niczego w bazie nie doda, nie zmieni ani nie usunie. Zanim odpowie, może w kilku krokach sprawdzić w BPP potrzebne nazwy i osoby.",
+      "Zanim odpowie, model może w kilku krokach dopytać BPP, np. jak w bazie zapisano nazwę czasopisma albo o którego autora chodzi. BPP sprawdza to w bazie i odsyła mu wynik. Czat niczego w bazie nie doda, nie zmieni ani nie usunie.",
   },
   {
     title: "Co trafia do modelu",
     description:
-      "Wiadomości z rozmowy, ułożone zapytania, liczba wyników, opis budowy bazy i podobne nazwy, np. czasopism lub jednostek. Login, znalezione prace i lista osób do wyboru nie są wysyłane.",
+      "Wiadomości z rozmowy, ułożone zapytania, liczba wyników, opis budowy bazy i odpowiedzi BPP na dopytania modelu: pasujące nazwy, np. czasopism lub jednostek, i numer wskazanej osoby w bazie. Login, znalezione prace i lista osób do wyboru nie są wysyłane.",
   },
   {
     title: "Model do wyboru",
