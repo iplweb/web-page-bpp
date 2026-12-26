@@ -246,6 +246,10 @@ export const FRAGMENTS: Fragment[] = [
     text: "Dostęp do systemu będzie chroniony logowaniem dwuskładnikowym (2FA). Przy logowaniu hasłem użytkownik potwierdzi tożsamość jednorazowym kodem z aplikacji w telefonie (TOTP) albo sprzętowym kluczem bezpieczeństwa w standardzie FIDO2/WebAuthn lub równoważnym, który chroni także przed wyłudzeniem hasła na fałszywej stronie. Administrator będzie mógł wymagać drugiego składnika od wybranych kont albo od wszystkich użytkowników logujących się hasłem w systemie. Przy logowaniu kontem instytucji drugi składnik zapewnia jej system logowania, jeśli go wymaga.",
   },
   {
+    title: "Sztuczna inteligencja w dostępie do danych",
+    text: "System umożliwi korzystanie z danych o dorobku naukowym z pomocą sztucznej inteligencji na trzy sposoby. Zapytania przez AI: użytkownik zada pytanie zwykłym zdaniem, a system zamieni je na zapytanie do bazy i pokaże listę prac, ranking autorów albo zestawienie. Czat AI: użytkownik w rozmowie doprecyzuje pytanie i zawęzi wyniki kolejnymi wiadomościami. Integracja przez otwarty protokół MCP (Model Context Protocol) lub równoważny: zewnętrzny asystent AI połączy się z systemem z uprawnieniami zalogowanego użytkownika, domyślnie tylko do odczytu. Wyniki zapytań i czatu będą pochodzić z bazy systemu, a użytkownik zobaczy zapytanie, na podstawie którego powstały. [nazwa instytucji] wybierze model językowy, także działający na własnym serwerze, ustali limit kosztów i będzie mogła wyłączyć te funkcje.",
+  },
+  {
     title: "Ryzyka i ich ograniczenie",
     text: "Utrata danych: codzienne kopie zapasowe poza serwerem i okresowy test odtworzenia. Zmiany przepisów o ewaluacji i API PBN: aktualizacje w ramach umowy serwisowej. Uzależnienie od dostawcy: otwarte oprogramowanie, eksport danych w otwartym formacie. Opóźnienie uruchomienia: próbka danych analizowana przed rozpoczęciem prac, raport z liczbą rekordów przed i po przeniesieniu.",
   },
