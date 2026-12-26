@@ -42,6 +42,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/rozmowa-z-baza" className="inline-block py-1 hover:underline">
+                  Rozmowa z bazą (AI)
+                </Link>
+              </li>
+              <li>
                 <Link href="/bpp-ai" className="inline-block py-1 hover:underline">
                   Asystent AI (serwer MCP)
                 </Link>

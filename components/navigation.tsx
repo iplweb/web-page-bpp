@@ -60,6 +60,11 @@ const navigation: NavGroup[] = [
         description: "Pytanie własnymi słowami, w samym BPP",
       },
       {
+        name: "Rozmowa z bazą (AI)",
+        href: "/rozmowa-z-baza",
+        description: "Czat, który dopytuje i zawęża wyniki",
+      },
+      {
         name: "Asystent AI (serwer MCP)",
         href: "/bpp-ai",
         description: "Podłącz BPP do Claude, ChatGPT i innych",

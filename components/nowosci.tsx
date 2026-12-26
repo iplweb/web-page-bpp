@@ -11,6 +11,12 @@ interface Nowosc {
 // „Możliwości” (/mozliwosci#…), skąd jest link do podstrony, jeśli ją ma.
 const nowosci: Nowosc[] = [
   {
+    title: "Rozmowa z bazą (AI)",
+    description: "Czat, który dopyta, o którego Kowalskiego chodzi, i zawęzi wynik kolejną wiadomością.",
+    href: "/rozmowa-z-baza",
+    cta: "Zobacz rozmowę",
+  },
+  {
     title: "Wyszukiwanie własnymi słowami (AI)",
     description: "Napisz pytanie po polsku, a BPP zamieni je na zapytanie i pokaże listę prac, ranking albo tabelę.",
     href: "/wyszukiwanie-ai",

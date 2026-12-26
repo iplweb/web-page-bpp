@@ -85,7 +85,7 @@ const facts = [
     icon: ShieldCheck,
     title: "Co trafia do modelu",
     description:
-      "Pytanie dokładnie tak, jak je wpisano, opis budowy bazy (nazwy pól, wartości list, np. języki) oraz podobne nazwy czasopism, jednostek, wydawców i konferencji, gdy pytanie ich dotyczy. W czacie z bazą model może też odpytywać publiczne API BPP, tylko do odczytu, więc mogą do niego trafić dane publikacji, w tym nazwiska autorów i tytuły prac. Login nie jest wysyłany.",
+      "Pytanie dokładnie tak, jak je wpisano, opis budowy bazy (nazwy pól, wartości list, np. języki) oraz podobne nazwy czasopism, jednostek, wydawców i konferencji, gdy pytanie ich dotyczy. Wyniki i login nie są wysyłane, a nazwisko tylko wtedy, gdy jest w pytaniu.",
   },
   {
     icon: SlidersHorizontal,
@@ -97,7 +97,7 @@ const facts = [
     icon: Coins,
     title: "Koszty pod kontrolą",
     description:
-      "Jedno pytanie kosztuje zwykle mniej niż grosz. Administrator ustawia limit dzienny i miesięczny i widzi dziennik pytań z kosztami.",
+      "Jedno pytanie kosztuje zwykle mniej niż grosz. Administrator ustawia limity: dzienny na osobę, dzienny i miesięczny, i widzi dziennik pytań z kosztami.",
   },
 ]
 
@@ -253,6 +253,9 @@ and rok >= 2022`}</code>
                 To osobna możliwość: serwer MCP podłącza BPP do Claude, ChatGPT i innych asystentów. Rozmawiasz wtedy
                 w asystencie, a on sam sięga do bazy, składa zestawienia i rysuje wykresy.
               </p>
+              <Link href="/rozmowa-z-baza" className="mr-6 font-medium text-primary hover:underline">
+                Rozmowa z bazą (AI) →
+              </Link>
               <Link href="/bpp-ai" className="font-medium text-primary hover:underline">
                 Asystent AI przez serwer MCP →
               </Link>

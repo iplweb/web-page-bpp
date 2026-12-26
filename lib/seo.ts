@@ -20,6 +20,7 @@ export const PAGES: { path: string; name: string; priority: number }[] = [
   { path: "/odczyt-pdf", name: "Import z pliku PDF", priority: 0.8 },
   { path: "/bpp-cris", name: "BPP-CRIS", priority: 0.9 },
   { path: "/wyszukiwanie-ai", name: "Wyszukiwanie AI", priority: 0.9 },
+  { path: "/rozmowa-z-baza", name: "Rozmowa z bazą (AI)", priority: 0.9 },
   { path: "/bpp-ai", name: "Asystent AI (serwer MCP)", priority: 0.9 },
   { path: "/wdrozenia", name: "Wdrożenia", priority: 0.7 },
   { path: "/zrodla", name: "Pobierz BPP", priority: 0.7 },

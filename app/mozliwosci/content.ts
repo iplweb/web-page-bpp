@@ -213,6 +213,13 @@ export const kategorie: Kategoria[] = [
         linkLabel: "Przykłady pytań i odpowiedzi",
       },
       {
+        title: "Rozmowa z bazą (AI)",
+        description:
+          "Czat w BPP, w wersji beta. Dopytuje, o którą osobę chodzi, pokazuje prace i zawęża wynik kolejnymi wiadomościami.",
+        href: "/rozmowa-z-baza",
+        linkLabel: "Jak wygląda rozmowa",
+      },
+      {
         title: "Serwer BPP-MCP",
         description:
           "Podłącza bibliografię do asystenta AI, którego już używasz, np. Claude lub ChatGPT.",

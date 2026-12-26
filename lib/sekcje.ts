@@ -40,6 +40,12 @@ export const SEKCJE: Record<string, [id: string, nazwa: string][]> = {
     ["poprawki", "4. Poprawki"],
     ["dane-i-koszty", "Dostęp, dane i koszty"],
   ],
+  "/rozmowa-z-baza": [
+    ["przebieg", "Przebieg rozmowy"],
+    ["pytania", "O co zapytać"],
+    ["wyniki-rozmowy", "Wyniki"],
+    ["dane-i-koszty", "Dostęp, dane i koszty"],
+  ],
   "/bpp-ai": [
     ["podlaczenie", "Podłączenie"],
     ["po-co", "Po co"],
