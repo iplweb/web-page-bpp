@@ -85,7 +85,7 @@ const facts = [
     icon: ShieldCheck,
     title: "Co trafia do modelu",
     description:
-      "Treść pytania i opis budowy bazy: nazwy pól i wartości list, np. języki. Wyniki i login nie są wysyłane, a nazwisko tylko wtedy, gdy jest w pytaniu.",
+      "Pytanie dokładnie tak, jak je wpisano, opis budowy bazy (nazwy pól, wartości list, np. języki) oraz podobne nazwy czasopism, jednostek, wydawców i konferencji, gdy pytanie ich dotyczy. W czacie z bazą model może też odpytywać publiczne API BPP, tylko do odczytu, więc mogą do niego trafić dane publikacji, w tym nazwiska autorów i tytuły prac. Login nie jest wysyłany.",
   },
   {
     icon: SlidersHorizontal,
@@ -240,8 +240,9 @@ and rok >= 2022`}</code>
               ))}
             </div>
             <p className="mt-6 text-muted-foreground text-pretty">
-              Funkcja jest opcjonalna i domyślnie wyłączona. Model może źle zrozumieć pytanie, dlatego przed użyciem
-              wyników warto spojrzeć na zapytanie nad nimi.
+              Funkcja jest włączona, ale zaczyna działać dopiero po skonfigurowaniu modelu. Administrator może ją
+              wyłączyć w ustawieniach uczelni. Model może źle zrozumieć pytanie, dlatego przed użyciem wyników warto
+              spojrzeć na zapytanie nad nimi.
             </p>
           </section>
 
