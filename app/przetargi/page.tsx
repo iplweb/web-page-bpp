@@ -218,7 +218,11 @@ export default function PrzetargiPage() {
               </p>
               <p>
                 Jeśli przed postępowaniem korzystacie z naszej pomocy (wycena, kwestionariusz, rozmowa o zakresie, serwis demo),
-                odnotujcie to w dokumentacji i przekażcie te same informacje wszystkim wykonawcom (art. 85 Pzp).
+                sprawdźcie, czy nasz udział nie zakłóci konkurencji. Przekażcie pozostałym wykonawcom istotne informacje, które
+                nam daliście albo od nas dostaliście, wyznaczcie odpowiedni termin składania ofert i opiszcie te środki w
+                protokole postępowania. Jeśli przewagi nie da się usunąć inaczej, nasza oferta podlega wykluczeniu (art. 85 i
+                art. 108 ust. 1 pkt 6 Pzp). Rozmowy z kilkoma wykonawcami najprościej poprowadzić jako wstępne konsultacje
+                rynkowe (art. 84 Pzp).
               </p>
               <p className="flex flex-wrap gap-x-6 gap-y-2 pt-2">
                 {POWIAZANE.map(([href, text]) => (
@@ -324,7 +328,8 @@ export default function PrzetargiPage() {
                 >
                   kalkulator kosztu całkowitego
                 </Link>
-                . To szacunek orientacyjny.
+                . To szacunek orientacyjny i ceny jednej firmy:
+                do ustalenia wartości zamówienia zbierzcie też ceny innych dostawców i policzcie cały okres umowy.
               </p>
               <p>
                 Jeśli potrzebna jest oferta do rozeznania rynku, napiszcie na{" "}

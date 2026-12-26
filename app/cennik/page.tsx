@@ -268,7 +268,7 @@ const UNKNOWN = {
     "Podłączenie asystenta AI do bibliografii (bliżej 50 tys.)",
   ],
   paste:
-    "Instalacja, wdrożenie (z konwersją danych z dotychczasowego systemu) i roczna opieka technologiczna nad systemem BPP: wsparcie ewaluacji, raportowania i wymiany danych z PBN, aktualizacje, kopie zapasowe, szkolenia oraz, opcjonalnie, asystent AI. Szacunkowo 30 000–50 000 zł netto + VAT wg obowiązującej stawki.",
+    "Instalacja, wdrożenie (z konwersją danych z dotychczasowego systemu) i roczna opieka technologiczna nad systemem do ewidencji publikacji pracowników: wsparcie ewaluacji, raportowania i wymiany danych z PBN, aktualizacje, kopie zapasowe, szkolenia oraz, opcjonalnie, asystent AI. Szacunkowo 30 000–50 000 zł netto + VAT wg obowiązującej stawki.",
 }
 
 const DISCOUNTS = [
@@ -628,7 +628,7 @@ export default function CennikPage() {
             </Button>
             <p className="max-w-xl text-sm text-muted-foreground text-pretty">
               Do dokumentacji szacowania wartości zamówienia albo budżetu wniosku: wydruk z datą, wybraną kwotą i
-              zakresem. W oknie drukowania wybierz „Zapisz jako PDF”.
+              zakresem. To ceny jednej firmy, więc do ustalenia wartości zamówienia zbierzcie też ceny innych dostawców. W oknie drukowania wybierz „Zapisz jako PDF”.
             </p>
           </div>
 
