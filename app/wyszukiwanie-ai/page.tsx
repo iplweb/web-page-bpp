@@ -85,7 +85,7 @@ const facts = [
     icon: ShieldCheck,
     title: "Co trafia do modelu",
     description:
-      "Pytanie dokładnie tak, jak je wpisano, opis budowy bazy (nazwy pól, wartości list, np. języki) oraz podobne nazwy czasopism, jednostek, wydawców i konferencji, gdy pytanie ich dotyczy. Wyniki i login nie są wysyłane, a nazwisko tylko wtedy, gdy jest w pytaniu.",
+      "Pytanie i informacje pomocnicze z BPP potrzebne do ułożenia zapytania, np. nazwy pól, czasopism i jednostek. Login i wyniki nie są wysyłane.",
   },
   {
     icon: SlidersHorizontal,
