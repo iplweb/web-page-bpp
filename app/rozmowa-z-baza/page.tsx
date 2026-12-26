@@ -17,6 +17,26 @@ export const metadata: Metadata = withSeo("/rozmowa-z-baza", {
 
 const ROZMOWA: Zrzut[] = [
   {
+    id: "dialog",
+    nazwa: "Cała rozmowa",
+    pytanie: "ile prac miał każdy wydział w latach 2021–2024",
+    opis: "Po lewej Twoje rozmowy, po prawej dialog. „A impactu ile mieli?” wystarczy: BPP pamięta wydziały i lata z poprzedniego pytania i otwiera gotową tabelę.",
+    src: "/images/rozmowa-z-baza/dialog-tabele.webp",
+    width: 1600,
+    height: 1119,
+    alt: "Czat z bazą: po lewej lista rozmów, po prawej trzy pytania o prace, Impact Factor i punkty wydziałów z odpowiedziami BPP",
+  },
+  {
+    id: "najlepsze",
+    nazwa: "Pytanie bez jednej odpowiedzi",
+    pytanie: "pokaż najlepsze prace",
+    opis: "„Najlepsze” może znaczyć różne rzeczy, więc BPP pyta, według czego wybrać. Po wyborze pokazuje prace w tej samej rozmowie.",
+    src: "/images/rozmowa-z-baza/dialog-dopytanie.webp",
+    width: 1600,
+    height: 1119,
+    alt: "Czat z bazą: po lewej lista rozmów, po prawej pytanie o najlepsze prace, dopytanie BPP z trzema możliwościami i lista znalezionych prac",
+  },
+  {
     id: "start",
     nazwa: "Początek rozmowy",
     pytanie: "Od czego zacząć?",
