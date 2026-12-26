@@ -77,7 +77,7 @@ const FAKTY = [
   {
     title: "Tylko odczyt",
     description:
-      "Model nie loguje się do BPP i nie ma dostępu do jego API. Zwraca tekst zapytania, a sprawdza je i wykonuje BPP. Niczego w bazie nie doda, nie zmieni ani nie usunie.",
+      "Czat tylko odczytuje dane. Niczego w bazie nie doda, nie zmieni ani nie usunie. Zanim odpowie, może w kilku krokach sprawdzić w BPP potrzebne nazwy i osoby.",
   },
   {
     title: "Co trafia do modelu",
